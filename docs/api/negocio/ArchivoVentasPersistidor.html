@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase ArchivoVentasPersistidor</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <strong>Concesionaria Multimarcas</strong>
+    <span>Referencia de la API · TFI Java</span>
+  </div>
+  <nav>
+    <a href="../index.html">Resumen</a>
+    <a href="../diseno/paquete.html">Paquete diseno</a>
+    <a href="paquete.html" class="activo">Paquete negocio</a>
+    <a href="../relaciones.html">Relaciones</a>
+    <a href="../arbol-jerarquia.html">Árbol de jerarquía</a>
+    <a href="../indice-general.html">Índice general</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h2>Paquetes</h2>
+<ul>
+<li><a href="../index.html">Resumen general</a></li>
+<li class="pkg"><span class="dot diseno"></span>diseno<span style="font-weight:400"> (20)</span></li>
+<li><ul>
+<li><a href="../diseno/Cliente.html">Cliente</a></li>
+<li><a href="../diseno/ClienteDuplicadoException.html">ClienteDuplicadoException</a></li>
+<li><a href="../diseno/ClienteNoEncontradoException.html">ClienteNoEncontradoException</a></li>
+<li><a href="../diseno/Color.html">Color</a></li>
+<li><a href="../diseno/ConcesionariaException.html">ConcesionariaException</a></li>
+<li><a href="../diseno/CondicionVehiculo.html">CondicionVehiculo</a></li>
+<li><a href="../diseno/DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></li>
+<li><a href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
+<li><a href="../diseno/IDescriptibleDirectivo.html">IDescriptibleDirectivo</a></li>
+<li><a href="../diseno/IGestionConcesionaria.html">IGestionConcesionaria</a></li>
+<li><a href="../diseno/IPersistibleArchivo.html">IPersistibleArchivo</a></li>
+<li><a href="../diseno/Marca.html">Marca</a></li>
+<li><a href="../diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
+<li><a href="../diseno/TipoCarroceria.html">TipoCarroceria</a></li>
+<li><a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a></li>
+<li><a href="../diseno/Vehiculo.html">Vehiculo</a></li>
+<li><a href="../diseno/VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
+<li><a href="../diseno/VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
+<li><a href="../diseno/Venta.html">Venta</a></li>
+<li><a href="../diseno/VentaInvalidaException.html">VentaInvalidaException</a></li>
+</ul></li>
+<li class="pkg"><span class="dot negocio"></span>negocio<span style="font-weight:400"> (10)</span></li>
+<li><ul>
+<li><a href="ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a></li>
+<li><a href="ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a></li>
+<li><a href="ArchivoVentasPersistidor.html" class="activo">ArchivoVentasPersistidor</a></li>
+<li><a href="Automovil.html">Automovil</a></li>
+<li><a href="Camioneta.html">Camioneta</a></li>
+<li><a href="GestorConcesionaria.html">GestorConcesionaria</a></li>
+<li><a href="Main.html">Main</a></li>
+<li><a href="MenuConsola.html">MenuConsola</a></li>
+<li><a href="Motocicleta.html">Motocicleta</a></li>
+<li><a href="ValidadorDataEntry.html">ValidadorDataEntry</a></li>
+</ul></li>
+</ul>
+<div class="extra"><h2>Referencia</h2><ul>
+<li><a href="../relaciones.html">Mapa de relaciones</a></li>
+<li><a href="../arbol-jerarquia.html">Árbol de jerarquía</a></li>
+<li><a href="../indice-general.html">Índice general</a></li>
+</ul></div>
+<div class="extra"><h2>Otros documentos</h2><ul>
+<li><a href="../../../explicacion/index.html">Explicación interactiva</a></li>
+<li><a href="../../../README.md">README técnico</a></li>
+<li><a href="../../../ayuda.md">Guía de uso</a></li>
+</ul></div>
+</aside>
+<main>
+
+<div class="miga"><a href="../index.html">Resumen</a> ›
+<a href="paquete.html">negocio</a> › ArchivoVentasPersistidor</div>
+<h1>ArchivoVentasPersistidor</h1>
+<div class="meta">
+  <span class="badge negocio">negocio</span>
+  <span class="badge tipo">Clase</span>
+</div>
+<div class="firma">public class ArchivoVentasPersistidor implements IPersistibleArchivo&lt;Venta&gt;</div>
+<p>Implementacion concreta del contrato <a href="../diseno/IPersistibleArchivo.html">IPersistibleArchivo</a> para almacenar
+y recuperar el historial de ventas en un archivo de texto estructurado (CSV),
+sin recurrir a motores de bases de datos.</p>
+<p style="font-size:.82rem;color:var(--muted)">Autor: Concesionaria Multimarcas TFI · Versión: 1.0</p>
+
+<h2>Jerarquía de clases</h2>
+<div class="diagrama"><ul class="arbol"><li><code>java.lang.Object</code><ul><li><a href="ArchivoVentasPersistidor.html">negocio.ArchivoVentasPersistidor</a></li></ul></li></ul></div>
+
+<h2>Relaciones</h2>
+<div class="relaciones"><div style="margin:8px 0"><strong>Implementa:</strong> <a href="../diseno/IPersistibleArchivo.html">IPersistibleArchivo&amp;lt;Venta&amp;gt;</a></div><div style="margin:8px 0"><strong>Crea instancias de:</strong> <a class="chip diseno" href="../diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></div><div style="margin:8px 0"><strong>Lanza:</strong> <a class="chip diseno" href="../diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></div></div>
+
+
+<h2>Resumen de campos</h2>
+<table class="tabla"><thead><tr><th>Tipo</th><th>Campo</th><th>Descripción</th></tr></thead>
+<tbody><tr><td>private static final String</td><td><a href="#campo-encabezado-csv"><strong>ENCABEZADO_CSV</strong></a></td><td>Encabezado informativo del archivo CSV de ventas.</td></tr><tr><td>private final String</td><td><a href="#campo-rutaarchivo"><strong>rutaArchivo</strong></a></td><td>—</td></tr></tbody></table>
+
+<h2>Resumen de constructores</h2>
+<table class="tabla"><thead><tr><th>Constructor</th><th>Descripción</th></tr></thead>
+<tbody><tr><td><a href="#constructor-archivoventaspersistidor"><strong>ArchivoVentasPersistidor</strong></a>(String rutaArchivo)</td><td>Construye un persistidor de ventas vinculado a la ruta indicada.</td></tr></tbody></table>
+
+<h2>Resumen de métodos</h2>
+<table class="tabla"><thead><tr>
+<th>Tipo de retorno</th><th>Método</th><th>Descripción</th>
+</tr></thead><tbody><tr><td>String</td><td><a href="#metodo-getrutaarchivo"><strong>getRutaArchivo</strong></a>()</td><td>—</td></tr><tr><td>void</td><td><a href="#metodo-guardartodos"><strong>guardarTodos</strong></a>(List&lt;Venta&gt; elementos)</td><td>Guarda la totalidad del historial de ventas en el archivo CSV.</td></tr><tr><td>List&lt;Venta&gt;</td><td><a href="#metodo-cargartodos"><strong>cargarTodos</strong></a>()</td><td>Lee y reconstruye el historial de ventas desde el archivo CSV.</td></tr><tr><td>void</td><td><a href="#metodo-exportartexto"><strong>exportarTexto</strong></a>(String rutaDestino, String contenido)</td><td>Exporta un informe textual hacia la ruta indicada.</td></tr><tr><td>void</td><td><a href="#metodo-reemplazararchivo"><strong>reemplazarArchivo</strong></a>(File origen, File destino, String etiqueta)</td><td>Reemplaza el archivo definitivo con el temporal de forma atomica, con respaldo para sistemas de archivos que no soportan movimiento atomico.</td></tr><tr><td>void</td><td><a href="#metodo-asegurardirectoriopadre"><strong>asegurarDirectorioPadre</strong></a>(File archivo)</td><td>Verifica y crea el directorio contenedor del archivo si aun no existe.</td></tr></tbody></table>
+<h2>Detalle de campos</h2><div class="detalle" id="campo-encabezado-csv"><div class="firma-mini"><span class="kw">private</span> <span class="kw">static</span> <span class="kw">final</span> String <span class="nombre">ENCABEZADO_CSV</span> <span class="kw">=</span> &quot;# ID_VENTA;FECHA;DNI_CLIENTE;NOMBRE_CLIENTE;CODIGO_VEHICULO;DESCRIPCION_VEHICULO;PRECIO_VENTA&quot;</div><p>Encabezado informativo del archivo CSV de ventas.</p></div><div class="detalle" id="campo-rutaarchivo"><div class="firma-mini"><span class="kw">private</span> <span class="kw">final</span> String <span class="nombre">rutaArchivo</span></div></div><h2>Detalle de constructores</h2><div class="detalle" id="constructor-archivoventaspersistidor"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">ArchivoVentasPersistidor</span>(String rutaArchivo)</div><p>Construye un persistidor de ventas vinculado a la ruta indicada.</p><dl class="datos"><dt>Parámetro</dt><dd><code>rutaArchivo</code> — ruta relativa o absoluta del archivo CSV de ventas</dd></dl></div><h2>Detalle de métodos</h2><div class="detalle" id="metodo-getrutaarchivo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getRutaArchivo</span>()</div></div><div class="detalle" id="metodo-guardartodos"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">guardarTodos</span>(List&lt;Venta&gt; elementos) <span class="kw">throws</span> PersistenciaArchivoException</div><p>Guarda la totalidad del historial de ventas en el archivo CSV.</p><dl class="datos"><dt>Parámetro</dt><dd><code>elementos</code> — coleccion de <a href="../diseno/Venta.html">Venta</a> a persistir</dd><dt>Lanza</dt><dd><code>PersistenciaArchivoException</code> — si ocurre un error de E/S durante la escritura</dd></dl></div><div class="detalle" id="metodo-cargartodos"><div class="firma-mini"><span class="kw">public</span> List&lt;Venta&gt; <span class="nombre">cargarTodos</span>() <span class="kw">throws</span> PersistenciaArchivoException</div><p>Lee y reconstruye el historial de ventas desde el archivo CSV.</p><dl class="datos"><dt>Devuelve</dt><dd>lista de ventas validadas</dd><dt>Lanza</dt><dd><code>PersistenciaArchivoException</code> — si el archivo presenta errores de lectura o lineas corruptas</dd></dl></div><div class="detalle" id="metodo-exportartexto"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">exportarTexto</span>(String rutaDestino, String contenido) <span class="kw">throws</span> PersistenciaArchivoException</div><p>Exporta un informe textual hacia la ruta indicada.</p><dl class="datos"><dt>Parámetro</dt><dd><code>rutaDestino</code> — ruta del archivo de salida</dd><dt>Parámetro</dt><dd><code>contenido</code> — texto completo a escribir</dd><dt>Lanza</dt><dd><code>PersistenciaArchivoException</code> — si ocurre un fallo de escritura</dd></dl></div><div class="detalle" id="metodo-reemplazararchivo"><div class="firma-mini"><span class="kw">private</span> void <span class="nombre">reemplazarArchivo</span>(File origen, File destino, String etiqueta) <span class="kw">throws</span> PersistenciaArchivoException</div><p>Reemplaza el archivo definitivo con el temporal de forma atomica, con respaldo
+para sistemas de archivos que no soportan movimiento atomico.</p><dl class="datos"><dt>Parámetro</dt><dd><code>origen</code> — archivo temporal ya escrito</dd><dt>Parámetro</dt><dd><code>destino</code> — archivo definitivo a reemplazar</dd><dt>Parámetro</dt><dd><code>etiqueta</code> — nombre del conjunto de datos para el mensaje de error</dd><dt>Lanza</dt><dd><code>PersistenciaArchivoException</code> — si no es posible reemplazar el archivo</dd></dl></div><div class="detalle" id="metodo-asegurardirectoriopadre"><div class="firma-mini"><span class="kw">private</span> void <span class="nombre">asegurarDirectorioPadre</span>(File archivo) <span class="kw">throws</span> PersistenciaArchivoException</div><p>Verifica y crea el directorio contenedor del archivo si aun no existe.</p><dl class="datos"><dt>Parámetro</dt><dd><code>archivo</code> — archivo cuyo directorio padre se desea asegurar</dd><dt>Lanza</dt><dd><code>PersistenciaArchivoException</code> — si no es posible crear el directorio</dd></dl></div>
+
+<div class="pie">
+  Documentación generada a partir de los fuentes en <code>src/</code> ·
+  <code>python3 tools/generar-docs-api.py</code> · Concesionaria Multimarcas TFI
+</div>
+</main>
+</div>
+</body>
+</html>

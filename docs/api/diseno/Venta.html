@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase Venta</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <strong>Concesionaria Multimarcas</strong>
+    <span>Referencia de la API · TFI Java</span>
+  </div>
+  <nav>
+    <a href="../index.html">Resumen</a>
+    <a href="paquete.html" class="activo">Paquete diseno</a>
+    <a href="../negocio/paquete.html">Paquete negocio</a>
+    <a href="../relaciones.html">Relaciones</a>
+    <a href="../arbol-jerarquia.html">Árbol de jerarquía</a>
+    <a href="../indice-general.html">Índice general</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h2>Paquetes</h2>
+<ul>
+<li><a href="../index.html">Resumen general</a></li>
+<li class="pkg"><span class="dot diseno"></span>diseno<span style="font-weight:400"> (20)</span></li>
+<li><ul>
+<li><a href="Cliente.html">Cliente</a></li>
+<li><a href="ClienteDuplicadoException.html">ClienteDuplicadoException</a></li>
+<li><a href="ClienteNoEncontradoException.html">ClienteNoEncontradoException</a></li>
+<li><a href="Color.html">Color</a></li>
+<li><a href="ConcesionariaException.html">ConcesionariaException</a></li>
+<li><a href="CondicionVehiculo.html">CondicionVehiculo</a></li>
+<li><a href="DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></li>
+<li><a href="DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
+<li><a href="IDescriptibleDirectivo.html">IDescriptibleDirectivo</a></li>
+<li><a href="IGestionConcesionaria.html">IGestionConcesionaria</a></li>
+<li><a href="IPersistibleArchivo.html">IPersistibleArchivo</a></li>
+<li><a href="Marca.html">Marca</a></li>
+<li><a href="PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
+<li><a href="TipoCarroceria.html">TipoCarroceria</a></li>
+<li><a href="TipoMotocicleta.html">TipoMotocicleta</a></li>
+<li><a href="Vehiculo.html">Vehiculo</a></li>
+<li><a href="VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
+<li><a href="VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
+<li><a href="Venta.html" class="activo">Venta</a></li>
+<li><a href="VentaInvalidaException.html">VentaInvalidaException</a></li>
+</ul></li>
+<li class="pkg"><span class="dot negocio"></span>negocio<span style="font-weight:400"> (10)</span></li>
+<li><ul>
+<li><a href="../negocio/ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a></li>
+<li><a href="../negocio/ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a></li>
+<li><a href="../negocio/ArchivoVentasPersistidor.html">ArchivoVentasPersistidor</a></li>
+<li><a href="../negocio/Automovil.html">Automovil</a></li>
+<li><a href="../negocio/Camioneta.html">Camioneta</a></li>
+<li><a href="../negocio/GestorConcesionaria.html">GestorConcesionaria</a></li>
+<li><a href="../negocio/Main.html">Main</a></li>
+<li><a href="../negocio/MenuConsola.html">MenuConsola</a></li>
+<li><a href="../negocio/Motocicleta.html">Motocicleta</a></li>
+<li><a href="../negocio/ValidadorDataEntry.html">ValidadorDataEntry</a></li>
+</ul></li>
+</ul>
+<div class="extra"><h2>Referencia</h2><ul>
+<li><a href="../relaciones.html">Mapa de relaciones</a></li>
+<li><a href="../arbol-jerarquia.html">Árbol de jerarquía</a></li>
+<li><a href="../indice-general.html">Índice general</a></li>
+</ul></div>
+<div class="extra"><h2>Otros documentos</h2><ul>
+<li><a href="../../../explicacion/index.html">Explicación interactiva</a></li>
+<li><a href="../../../README.md">README técnico</a></li>
+<li><a href="../../../ayuda.md">Guía de uso</a></li>
+</ul></div>
+</aside>
+<main>
+
+<div class="miga"><a href="../index.html">Resumen</a> ›
+<a href="paquete.html">diseno</a> › Venta</div>
+<h1>Venta</h1>
+<div class="meta">
+  <span class="badge diseno">diseno</span>
+  <span class="badge tipo">Clase</span>
+</div>
+<div class="firma">public class Venta implements Serializable, Comparable&lt;Venta&gt;</div>
+<p>Entidad que registra la venta de una unidad del inventario a un cliente de la
+Concesionaria Multimarcas.</p>
+<p>La venta conserva una <b>copia descriptiva</b> del vehiculo y del comprador en el
+momento de la operacion. De ese modo el historial sigue siendo consultable aunque la
+unidad ya no forme parte del inventario activo.</p>
+<p style="font-size:.82rem;color:var(--muted)">Autor: Concesionaria Multimarcas TFI · Versión: 1.0</p>
+
+<h2>Jerarquía de clases</h2>
+<div class="diagrama"><ul class="arbol"><li><code>java.lang.Object</code><ul><li><a href="Venta.html">diseno.Venta</a></li></ul></li></ul></div>
+
+<h2>Relaciones</h2>
+<div class="relaciones"><div style="margin:8px 0"><strong>Implementa:</strong> <code>Serializable</code>, <code>Comparable&lt;Venta&gt;</code></div><div style="margin:8px 0"><strong>Aparece en campos de:</strong> <a class="chip negocio" href="../negocio/GestorConcesionaria.html">GestorConcesionaria</a></div><div style="margin:8px 0"><strong>Es usada por:</strong> <a class="chip diseno" href="IGestionConcesionaria.html">IGestionConcesionaria</a>, <a class="chip negocio" href="../negocio/ArchivoVentasPersistidor.html">ArchivoVentasPersistidor</a>, <a class="chip negocio" href="../negocio/GestorConcesionaria.html">GestorConcesionaria</a></div><div style="margin:8px 0"><strong>Crea instancias de:</strong> <a class="chip diseno" href="VentaInvalidaException.html">VentaInvalidaException</a></div><div style="margin:8px 0"><strong>Lanza:</strong> <a class="chip diseno" href="VentaInvalidaException.html">VentaInvalidaException</a></div></div>
+
+
+<h2>Resumen de campos</h2>
+<table class="tabla"><thead><tr><th>Tipo</th><th>Campo</th><th>Descripción</th></tr></thead>
+<tbody><tr><td>private String</td><td><a href="#campo-idventa"><strong>idVenta</strong></a></td><td>Identificador unico de la operacion (por ejemplo VTA-0001).</td></tr><tr><td>private LocalDate</td><td><a href="#campo-fecha"><strong>fecha</strong></a></td><td>Fecha en que se concreto la venta.</td></tr><tr><td>private String</td><td><a href="#campo-dnicliente"><strong>dniCliente</strong></a></td><td>DNI del cliente comprador.</td></tr><tr><td>private String</td><td><a href="#campo-nombrecliente"><strong>nombreCliente</strong></a></td><td>Nombre completo del comprador al momento de la venta (copia historica).</td></tr><tr><td>private String</td><td><a href="#campo-codigovehiculo"><strong>codigoVehiculo</strong></a></td><td>Codigo de la unidad vendida.</td></tr><tr><td>private String</td><td><a href="#campo-descripcionvehiculo"><strong>descripcionVehiculo</strong></a></td><td>Descripcion de la unidad vendida al momento de la operacion (copia historica).</td></tr><tr><td>private Double</td><td><a href="#campo-precioventa"><strong>precioVenta</strong></a></td><td>Precio final de la operacion expresado mediante el Wrapper Double.</td></tr></tbody></table>
+
+<h2>Resumen de constructores</h2>
+<table class="tabla"><thead><tr><th>Constructor</th><th>Descripción</th></tr></thead>
+<tbody><tr><td><a href="#constructor-venta"><strong>Venta</strong></a>()</td><td>Constructor por defecto sin argumentos requerido por la especificacion JavaBean.</td></tr><tr><td><a href="#constructor-venta-2"><strong>Venta</strong></a>(String idVenta, LocalDate fecha, String dniCliente, String nombreCliente, String codigoVehiculo, String descripcionVehiculo, Double precioVenta)</td><td>Constructor completo de una venta.</td></tr></tbody></table>
+
+<h2>Resumen de métodos</h2>
+<table class="tabla"><thead><tr>
+<th>Tipo de retorno</th><th>Método</th><th>Descripción</th>
+</tr></thead><tbody><tr><td>String</td><td><a href="#metodo-getidventa"><strong>getIdVenta</strong></a>()</td><td>Obtiene el identificador unico de la venta.</td></tr><tr><td>void</td><td><a href="#metodo-setidventa"><strong>setIdVenta</strong></a>(String idVenta)</td><td>Establece el identificador de la venta.</td></tr><tr><td>LocalDate</td><td><a href="#metodo-getfecha"><strong>getFecha</strong></a>()</td><td>Obtiene la fecha de la operacion.</td></tr><tr><td>void</td><td><a href="#metodo-setfecha"><strong>setFecha</strong></a>(LocalDate fecha)</td><td>Establece la fecha de la operacion.</td></tr><tr><td>String</td><td><a href="#metodo-getdnicliente"><strong>getDniCliente</strong></a>()</td><td>Obtiene el DNI del comprador.</td></tr><tr><td>void</td><td><a href="#metodo-setdnicliente"><strong>setDniCliente</strong></a>(String dniCliente)</td><td>Establece el DNI del comprador.</td></tr><tr><td>String</td><td><a href="#metodo-getnombrecliente"><strong>getNombreCliente</strong></a>()</td><td>Obtiene el nombre completo del comprador registrado en la venta.</td></tr><tr><td>void</td><td><a href="#metodo-setnombrecliente"><strong>setNombreCliente</strong></a>(String nombreCliente)</td><td>Establece el nombre completo del comprador.</td></tr><tr><td>String</td><td><a href="#metodo-getcodigovehiculo"><strong>getCodigoVehiculo</strong></a>()</td><td>Obtiene el codigo de la unidad vendida.</td></tr><tr><td>void</td><td><a href="#metodo-setcodigovehiculo"><strong>setCodigoVehiculo</strong></a>(String codigoVehiculo)</td><td>Establece el codigo de la unidad vendida, normalizado en mayusculas.</td></tr><tr><td>String</td><td><a href="#metodo-getdescripcionvehiculo"><strong>getDescripcionVehiculo</strong></a>()</td><td>Obtiene la descripcion historica de la unidad vendida.</td></tr><tr><td>void</td><td><a href="#metodo-setdescripcionvehiculo"><strong>setDescripcionVehiculo</strong></a>(String descripcionVehiculo)</td><td>Establece la descripcion historica de la unidad vendida.</td></tr><tr><td>Double</td><td><a href="#metodo-getprecioventa"><strong>getPrecioVenta</strong></a>()</td><td>Obtiene el precio final de la operacion.</td></tr><tr><td>void</td><td><a href="#metodo-setprecioventa"><strong>setPrecioVenta</strong></a>(Double precioVenta)</td><td>Establece el precio final de la operacion.</td></tr><tr><td>String</td><td><a href="#metodo-validartextoobligatorio"><strong>validarTextoObligatorio</strong></a>(String valor, String etiqueta)</td><td>Valida un texto obligatorio y rechaza el caracter separador de archivos.</td></tr><tr><td>String</td><td><a href="#metodo-aregistroarchivo"><strong>aRegistroArchivo</strong></a>()</td><td>Serializa la venta en una linea CSV para su almacenamiento en archivo.</td></tr><tr><td>Venta</td><td><a href="#metodo-desderegistroarchivo"><strong>desdeRegistroArchivo</strong></a>(String linea)</td><td>Reconstruye una venta a partir de una linea CSV.</td></tr><tr><td>int</td><td><a href="#metodo-compareto"><strong>compareTo</strong></a>(Venta otro)</td><td>Compara dos ventas por fecha y luego por identificador.</td></tr><tr><td>boolean</td><td><a href="#metodo-equals"><strong>equals</strong></a>(Object obj)</td><td>Dos ventas son iguales cuando comparten el mismo identificador.</td></tr><tr><td>int</td><td><a href="#metodo-hashcode"><strong>hashCode</strong></a>()</td><td>Hash coherente con #equals(Object).</td></tr><tr><td>String</td><td><a href="#metodo-tostring"><strong>toString</strong></a>()</td><td>Representacion textual de la operacion, apta para el historial de ventas.</td></tr></tbody></table>
+<h2>Detalle de campos</h2><div class="detalle" id="campo-idventa"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">idVenta</span></div><p>Identificador unico de la operacion (por ejemplo <code>VTA-0001</code>).</p></div><div class="detalle" id="campo-fecha"><div class="firma-mini"><span class="kw">private</span> LocalDate <span class="nombre">fecha</span></div><p>Fecha en que se concreto la venta.</p></div><div class="detalle" id="campo-dnicliente"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">dniCliente</span></div><p>DNI del cliente comprador.</p></div><div class="detalle" id="campo-nombrecliente"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">nombreCliente</span></div><p>Nombre completo del comprador al momento de la venta (copia historica).</p></div><div class="detalle" id="campo-codigovehiculo"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">codigoVehiculo</span></div><p>Codigo de la unidad vendida.</p></div><div class="detalle" id="campo-descripcionvehiculo"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">descripcionVehiculo</span></div><p>Descripcion de la unidad vendida al momento de la operacion (copia historica).</p></div><div class="detalle" id="campo-precioventa"><div class="firma-mini"><span class="kw">private</span> Double <span class="nombre">precioVenta</span></div><p>Precio final de la operacion expresado mediante el Wrapper <code>Double</code>.</p></div><h2>Detalle de constructores</h2><div class="detalle" id="constructor-venta"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Venta</span>()</div><p>Constructor por defecto sin argumentos requerido por la especificacion JavaBean.</p></div><div class="detalle" id="constructor-venta-2"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Venta</span>(String idVenta, LocalDate fecha, String dniCliente, String nombreCliente, String codigoVehiculo, String descripcionVehiculo, Double precioVenta) <span class="kw">throws</span> VentaInvalidaException</div><p>Constructor completo de una venta.</p><dl class="datos"><dt>Parámetro</dt><dd><code>idVenta</code> — identificador unico de la operacion</dd><dt>Parámetro</dt><dd><code>fecha</code> — fecha de la venta</dd><dt>Parámetro</dt><dd><code>dniCliente</code> — DNI del comprador</dd><dt>Parámetro</dt><dd><code>nombreCliente</code> — nombre completo del comprador</dd><dt>Parámetro</dt><dd><code>codigoVehiculo</code> — codigo de la unidad vendida</dd><dt>Parámetro</dt><dd><code>descripcionVehiculo</code> — descripcion de la unidad vendida</dd><dt>Parámetro</dt><dd><code>precioVenta</code> — precio final de la operacion</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si algun dato no permite construir una operacion valida</dd></dl></div><h2>Detalle de métodos</h2><div class="detalle" id="metodo-getidventa"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getIdVenta</span>()</div><p>Obtiene el identificador unico de la venta.</p><dl class="datos"><dt>Devuelve</dt><dd>identificador de la operacion</dd></dl></div><div class="detalle" id="metodo-setidventa"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setIdVenta</span>(String idVenta) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece el identificador de la venta.</p><dl class="datos"><dt>Parámetro</dt><dd><code>idVenta</code> — identificador no vacio</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si el identificador es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-getfecha"><div class="firma-mini"><span class="kw">public</span> LocalDate <span class="nombre">getFecha</span>()</div><p>Obtiene la fecha de la operacion.</p><dl class="datos"><dt>Devuelve</dt><dd>fecha de la venta</dd></dl></div><div class="detalle" id="metodo-setfecha"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setFecha</span>(LocalDate fecha) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece la fecha de la operacion.</p><dl class="datos"><dt>Parámetro</dt><dd><code>fecha</code> — fecha valida</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si la fecha es nula</dd></dl></div><div class="detalle" id="metodo-getdnicliente"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getDniCliente</span>()</div><p>Obtiene el DNI del comprador.</p><dl class="datos"><dt>Devuelve</dt><dd>DNI del cliente</dd></dl></div><div class="detalle" id="metodo-setdnicliente"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setDniCliente</span>(String dniCliente) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece el DNI del comprador.</p><dl class="datos"><dt>Parámetro</dt><dd><code>dniCliente</code> — documento del comprador</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si el DNI es nulo o no posee entre 7 y 8 digitos</dd></dl></div><div class="detalle" id="metodo-getnombrecliente"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getNombreCliente</span>()</div><p>Obtiene el nombre completo del comprador registrado en la venta.</p><dl class="datos"><dt>Devuelve</dt><dd>nombre del comprador</dd></dl></div><div class="detalle" id="metodo-setnombrecliente"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setNombreCliente</span>(String nombreCliente) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece el nombre completo del comprador.</p><dl class="datos"><dt>Parámetro</dt><dd><code>nombreCliente</code> — nombre no vacio</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si el nombre es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-getcodigovehiculo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getCodigoVehiculo</span>()</div><p>Obtiene el codigo de la unidad vendida.</p><dl class="datos"><dt>Devuelve</dt><dd>codigo del vehiculo</dd></dl></div><div class="detalle" id="metodo-setcodigovehiculo"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setCodigoVehiculo</span>(String codigoVehiculo) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece el codigo de la unidad vendida, normalizado en mayusculas.</p><dl class="datos"><dt>Parámetro</dt><dd><code>codigoVehiculo</code> — codigo de la unidad</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si el codigo es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-getdescripcionvehiculo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getDescripcionVehiculo</span>()</div><p>Obtiene la descripcion historica de la unidad vendida.</p><dl class="datos"><dt>Devuelve</dt><dd>descripcion de la unidad</dd></dl></div><div class="detalle" id="metodo-setdescripcionvehiculo"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setDescripcionVehiculo</span>(String descripcionVehiculo) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece la descripcion historica de la unidad vendida.</p><dl class="datos"><dt>Parámetro</dt><dd><code>descripcionVehiculo</code> — descripcion no vacia</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si la descripcion es nula, vacia o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-getprecioventa"><div class="firma-mini"><span class="kw">public</span> Double <span class="nombre">getPrecioVenta</span>()</div><p>Obtiene el precio final de la operacion.</p><dl class="datos"><dt>Devuelve</dt><dd>precio de venta</dd></dl></div><div class="detalle" id="metodo-setprecioventa"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setPrecioVenta</span>(Double precioVenta) <span class="kw">throws</span> VentaInvalidaException</div><p>Establece el precio final de la operacion.</p><dl class="datos"><dt>Parámetro</dt><dd><code>precioVenta</code> — importe positivo</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si el precio es nulo, NaN o menor/igual a cero</dd></dl></div><div class="detalle" id="metodo-validartextoobligatorio"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">validarTextoObligatorio</span>(String valor, String etiqueta) <span class="kw">throws</span> VentaInvalidaException</div><p>Valida un texto obligatorio y rechaza el caracter separador de archivos.</p><dl class="datos"><dt>Parámetro</dt><dd><code>valor</code> — texto a validar</dd><dt>Parámetro</dt><dd><code>etiqueta</code> — nombre del campo para el mensaje de error</dd><dt>Devuelve</dt><dd>texto sin espacios extremos</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si el texto es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-aregistroarchivo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">aRegistroArchivo</span>()</div><p>Serializa la venta en una linea CSV para su almacenamiento en archivo.</p><dl class="datos"><dt>Devuelve</dt><dd>registro separado por punto y coma (<code>;</code>)</dd></dl></div><div class="detalle" id="metodo-desderegistroarchivo"><div class="firma-mini"><span class="kw">public</span> <span class="kw">static</span> Venta <span class="nombre">desdeRegistroArchivo</span>(String linea) <span class="kw">throws</span> VentaInvalidaException</div><p>Reconstruye una venta a partir de una linea CSV.</p><dl class="datos"><dt>Parámetro</dt><dd><code>linea</code> — registro separado por punto y coma</dd><dt>Devuelve</dt><dd>instancia de <a href="Venta.html">Venta</a> validada</dd><dt>Lanza</dt><dd><code>VentaInvalidaException</code> — si la cantidad de campos o los valores son invalidos</dd></dl></div><div class="detalle" id="metodo-compareto"><div class="firma-mini"><span class="kw">public</span> int <span class="nombre">compareTo</span>(Venta otro)</div><p>Compara dos ventas por fecha y luego por identificador.</p><dl class="datos"><dt>Parámetro</dt><dd><code>otro</code> — otra venta con la cual comparar</dd><dt>Devuelve</dt><dd>valor negativo, cero o positivo segun el orden natural</dd></dl></div><div class="detalle" id="metodo-equals"><div class="firma-mini"><span class="kw">public</span> boolean <span class="nombre">equals</span>(Object obj)</div><p>Dos ventas son iguales cuando comparten el mismo identificador.</p><dl class="datos"><dt>Parámetro</dt><dd><code>obj</code> — objeto a comparar</dd><dt>Devuelve</dt><dd><code>true</code> si ambas representan la misma operacion</dd></dl></div><div class="detalle" id="metodo-hashcode"><div class="firma-mini"><span class="kw">public</span> int <span class="nombre">hashCode</span>()</div><p>Hash coherente con <a href="#metodo-equals">equals</a>.</p><dl class="datos"><dt>Devuelve</dt><dd>codigo hash calculado a partir del identificador</dd></dl></div><div class="detalle" id="metodo-tostring"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">toString</span>()</div><p>Representacion textual de la operacion, apta para el historial de ventas.</p><dl class="datos"><dt>Devuelve</dt><dd>comprobante resumido de la venta</dd></dl></div>
+
+<div class="pie">
+  Documentación generada a partir de los fuentes en <code>src/</code> ·
+  <code>python3 tools/generar-docs-api.py</code> · Concesionaria Multimarcas TFI
+</div>
+</main>
+</div>
+</body>
+</html>

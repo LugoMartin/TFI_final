@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase Automovil</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <strong>Concesionaria Multimarcas</strong>
+    <span>Referencia de la API · TFI Java</span>
+  </div>
+  <nav>
+    <a href="../index.html">Resumen</a>
+    <a href="../diseno/paquete.html">Paquete diseno</a>
+    <a href="paquete.html" class="activo">Paquete negocio</a>
+    <a href="../relaciones.html">Relaciones</a>
+    <a href="../arbol-jerarquia.html">Árbol de jerarquía</a>
+    <a href="../indice-general.html">Índice general</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h2>Paquetes</h2>
+<ul>
+<li><a href="../index.html">Resumen general</a></li>
+<li class="pkg"><span class="dot diseno"></span>diseno<span style="font-weight:400"> (20)</span></li>
+<li><ul>
+<li><a href="../diseno/Cliente.html">Cliente</a></li>
+<li><a href="../diseno/ClienteDuplicadoException.html">ClienteDuplicadoException</a></li>
+<li><a href="../diseno/ClienteNoEncontradoException.html">ClienteNoEncontradoException</a></li>
+<li><a href="../diseno/Color.html">Color</a></li>
+<li><a href="../diseno/ConcesionariaException.html">ConcesionariaException</a></li>
+<li><a href="../diseno/CondicionVehiculo.html">CondicionVehiculo</a></li>
+<li><a href="../diseno/DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></li>
+<li><a href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
+<li><a href="../diseno/IDescriptibleDirectivo.html">IDescriptibleDirectivo</a></li>
+<li><a href="../diseno/IGestionConcesionaria.html">IGestionConcesionaria</a></li>
+<li><a href="../diseno/IPersistibleArchivo.html">IPersistibleArchivo</a></li>
+<li><a href="../diseno/Marca.html">Marca</a></li>
+<li><a href="../diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
+<li><a href="../diseno/TipoCarroceria.html">TipoCarroceria</a></li>
+<li><a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a></li>
+<li><a href="../diseno/Vehiculo.html">Vehiculo</a></li>
+<li><a href="../diseno/VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
+<li><a href="../diseno/VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
+<li><a href="../diseno/Venta.html">Venta</a></li>
+<li><a href="../diseno/VentaInvalidaException.html">VentaInvalidaException</a></li>
+</ul></li>
+<li class="pkg"><span class="dot negocio"></span>negocio<span style="font-weight:400"> (10)</span></li>
+<li><ul>
+<li><a href="ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a></li>
+<li><a href="ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a></li>
+<li><a href="ArchivoVentasPersistidor.html">ArchivoVentasPersistidor</a></li>
+<li><a href="Automovil.html" class="activo">Automovil</a></li>
+<li><a href="Camioneta.html">Camioneta</a></li>
+<li><a href="GestorConcesionaria.html">GestorConcesionaria</a></li>
+<li><a href="Main.html">Main</a></li>
+<li><a href="MenuConsola.html">MenuConsola</a></li>
+<li><a href="Motocicleta.html">Motocicleta</a></li>
+<li><a href="ValidadorDataEntry.html">ValidadorDataEntry</a></li>
+</ul></li>
+</ul>
+<div class="extra"><h2>Referencia</h2><ul>
+<li><a href="../relaciones.html">Mapa de relaciones</a></li>
+<li><a href="../arbol-jerarquia.html">Árbol de jerarquía</a></li>
+<li><a href="../indice-general.html">Índice general</a></li>
+</ul></div>
+<div class="extra"><h2>Otros documentos</h2><ul>
+<li><a href="../../../explicacion/index.html">Explicación interactiva</a></li>
+<li><a href="../../../README.md">README técnico</a></li>
+<li><a href="../../../ayuda.md">Guía de uso</a></li>
+</ul></div>
+</aside>
+<main>
+
+<div class="miga"><a href="../index.html">Resumen</a> ›
+<a href="paquete.html">negocio</a> › Automovil</div>
+<h1>Automovil</h1>
+<div class="meta">
+  <span class="badge negocio">negocio</span>
+  <span class="badge tipo">Clase</span>
+</div>
+<div class="firma">public class Automovil extends Vehiculo</div>
+<p>Clase concreta del paquete <code>negocio</code> que representa un Automovil
+dentro de la Concesionaria Multimarcas.</p>
+<p>
+Hereda de la clase abstracta <a href="../diseno/Vehiculo.html">Vehiculo</a>, aplica los patrones POJO y JavaBean,
+e incorpora atributos especificos de un automovil de pasajeros:
+<a href="../diseno/TipoCarroceria.html">TipoCarroceria</a>, cantidad de puertas (<code>Integer</code>) y si posee
+transmision automatica (<code>Boolean</code>).
+</p>
+<p style="font-size:.82rem;color:var(--muted)">Autor: Concesionaria Multimarcas TFI · Versión: 1.0</p>
+
+<h2>Jerarquía de clases</h2>
+<div class="diagrama"><ul class="arbol"><li><code>java.lang.Object</code><ul><li><a href="../diseno/Vehiculo.html">diseno.Vehiculo</a><ul><li><a href="Automovil.html">negocio.Automovil</a></li></ul></li></ul></li></ul></div>
+
+<h2>Relaciones</h2>
+<div class="relaciones"><div style="margin:8px 0"><strong>Hereda de:</strong> <a href="../diseno/Vehiculo.html">Vehiculo</a></div><div style="margin:8px 0"><strong>Tiene (composición / asociación):</strong> <a class="chip diseno" href="../diseno/TipoCarroceria.html">TipoCarroceria</a></div><div style="margin:8px 0"><strong>Crea instancias de:</strong> <a class="chip diseno" href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></div><div style="margin:8px 0"><strong>Lanza:</strong> <a class="chip diseno" href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></div></div>
+
+
+<h2>Resumen de campos</h2>
+<table class="tabla"><thead><tr><th>Tipo</th><th>Campo</th><th>Descripción</th></tr></thead>
+<tbody><tr><td>private TipoCarroceria</td><td><a href="#campo-carroceria"><strong>carroceria</strong></a></td><td>Tipo de carroceria del automovil (Sedan, Hatchback, Coupe, etc.).</td></tr><tr><td>private Integer</td><td><a href="#campo-cantidadpuertas"><strong>cantidadPuertas</strong></a></td><td>Cantidad de puertas del automovil como Wrapper Integer.</td></tr><tr><td>private Boolean</td><td><a href="#campo-transmisionautomatica"><strong>transmisionAutomatica</strong></a></td><td>Indicador de transmision automatica como Wrapper Boolean.</td></tr></tbody></table>
+
+<h2>Resumen de constructores</h2>
+<table class="tabla"><thead><tr><th>Constructor</th><th>Descripción</th></tr></thead>
+<tbody><tr><td><a href="#constructor-automovil"><strong>Automovil</strong></a>()</td><td>Constructor vacio sin argumentos requerido por el patron JavaBean.</td></tr><tr><td><a href="#constructor-automovil-2"><strong>Automovil</strong></a>(String codigo, Marca marca, String modelo, Integer anio, Color color, CondicionVehiculo condicion, Integer kilometraje, Double precio, TipoCarroceria carroceria, Integer cantidadPuertas, Boolean transmisionAutomatica)</td><td>Constructor parametrizado completo para instanciar un Automovil.</td></tr></tbody></table>
+
+<h2>Resumen de métodos</h2>
+<table class="tabla"><thead><tr>
+<th>Tipo de retorno</th><th>Método</th><th>Descripción</th>
+</tr></thead><tbody><tr><td>TipoCarroceria</td><td><a href="#metodo-getcarroceria"><strong>getCarroceria</strong></a>()</td><td>Obtiene el tipo de carroceria del automovil.</td></tr><tr><td>void</td><td><a href="#metodo-setcarroceria"><strong>setCarroceria</strong></a>(TipoCarroceria carroceria)</td><td>Asigna el tipo de carroceria verificando que sea compatible con un Automovil.</td></tr><tr><td>Integer</td><td><a href="#metodo-getcantidadpuertas"><strong>getCantidadPuertas</strong></a>()</td><td>Obtiene la cantidad de puertas del automovil como Wrapper Integer.</td></tr><tr><td>void</td><td><a href="#metodo-setcantidadpuertas"><strong>setCantidadPuertas</strong></a>(Integer cantidadPuertas)</td><td>Establece la cantidad de puertas validando el rango permitido (2 a 5 puertas).</td></tr><tr><td>Boolean</td><td><a href="#metodo-gettransmisionautomatica"><strong>getTransmisionAutomatica</strong></a>()</td><td>Indica si el automovil cuenta con transmision automatica.</td></tr><tr><td>void</td><td><a href="#metodo-settransmisionautomatica"><strong>setTransmisionAutomatica</strong></a>(Boolean transmisionAutomatica)</td><td>Define si el automovil posee transmision automatica.</td></tr><tr><td>String</td><td><a href="#metodo-obtenertipovehiculo"><strong>obtenerTipoVehiculo</strong></a>()</td><td>—</td></tr><tr><td>String</td><td><a href="#metodo-obtenerdetallecarroceriaotipo"><strong>obtenerDetalleCarroceriaOTipo</strong></a>()</td><td>—</td></tr><tr><td>Double</td><td><a href="#metodo-calculargastoadministrativo"><strong>calcularGastoAdministrativo</strong></a>()</td><td>Calcula polimorficamente el gasto administrativo de un automovil: </td></tr><tr><td>String</td><td><a href="#metodo-aregistroarchivo"><strong>aRegistroArchivo</strong></a>()</td><td>—</td></tr><tr><td>String</td><td><a href="#metodo-tostring"><strong>toString</strong></a>()</td><td>—</td></tr></tbody></table>
+<h2>Detalle de campos</h2><div class="detalle" id="campo-carroceria"><div class="firma-mini"><span class="kw">private</span> TipoCarroceria <span class="nombre">carroceria</span></div><p>Tipo de carroceria del automovil (Sedan, Hatchback, Coupe, etc.).</p></div><div class="detalle" id="campo-cantidadpuertas"><div class="firma-mini"><span class="kw">private</span> Integer <span class="nombre">cantidadPuertas</span></div><p>Cantidad de puertas del automovil como Wrapper Integer.</p></div><div class="detalle" id="campo-transmisionautomatica"><div class="firma-mini"><span class="kw">private</span> Boolean <span class="nombre">transmisionAutomatica</span></div><p>Indicador de transmision automatica como Wrapper Boolean.</p></div><h2>Detalle de constructores</h2><div class="detalle" id="constructor-automovil"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Automovil</span>()</div><p>Constructor vacio sin argumentos requerido por el patron JavaBean.</p></div><div class="detalle" id="constructor-automovil-2"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Automovil</span>(String codigo, Marca marca, String modelo, Integer anio, Color color, CondicionVehiculo condicion, Integer kilometraje, Double precio, TipoCarroceria carroceria, Integer cantidadPuertas, Boolean transmisionAutomatica) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Constructor parametrizado completo para instanciar un <code>Automovil</code>.</p><dl class="datos"><dt>Parámetro</dt><dd><code>codigo</code> — codigo unico o patente</dd><dt>Parámetro</dt><dd><code>marca</code> — marca del automovil</dd><dt>Parámetro</dt><dd><code>modelo</code> — modelo comercial</dd><dt>Parámetro</dt><dd><code>anio</code> — anio de fabricacion (Wrapper <code>Integer</code>)</dd><dt>Parámetro</dt><dd><code>color</code> — color del automovil</dd><dt>Parámetro</dt><dd><code>condicion</code> — condicion comercial (Nuevo 0 Km o Usado)</dd><dt>Parámetro</dt><dd><code>kilometraje</code> — kilometraje recorrido (Wrapper <code>Integer</code>)</dd><dt>Parámetro</dt><dd><code>precio</code> — precio de venta (Wrapper <code>Double</code>)</dd><dt>Parámetro</dt><dd><code>carroceria</code> — tipo de carroceria del automovil</dd><dt>Parámetro</dt><dd><code>cantidadPuertas</code> — cantidad de puertas (2 a 5, Wrapper <code>Integer</code>)</dd><dt>Parámetro</dt><dd><code>transmisionAutomatica</code> — <code>Boolean.TRUE</code> si es automatico, <code>Boolean.FALSE</code> si es manual</dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si algun dato viola las reglas de negocio</dd></dl></div><h2>Detalle de métodos</h2><div class="detalle" id="metodo-getcarroceria"><div class="firma-mini"><span class="kw">public</span> TipoCarroceria <span class="nombre">getCarroceria</span>()</div><p>Obtiene el tipo de carroceria del automovil.</p><dl class="datos"><dt>Devuelve</dt><dd>constante <a href="../diseno/TipoCarroceria.html">TipoCarroceria</a></dd></dl></div><div class="detalle" id="metodo-setcarroceria"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setCarroceria</span>(TipoCarroceria carroceria) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Asigna el tipo de carroceria verificando que sea compatible con un Automovil.</p><dl class="datos"><dt>Parámetro</dt><dd><code>carroceria</code> — constante <a href="../diseno/TipoCarroceria.html">TipoCarroceria</a></dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si es nula o incompatible con un automovil</dd></dl></div><div class="detalle" id="metodo-getcantidadpuertas"><div class="firma-mini"><span class="kw">public</span> Integer <span class="nombre">getCantidadPuertas</span>()</div><p>Obtiene la cantidad de puertas del automovil como Wrapper <code>Integer</code>.</p><dl class="datos"><dt>Devuelve</dt><dd>cantidad de puertas</dd></dl></div><div class="detalle" id="metodo-setcantidadpuertas"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setCantidadPuertas</span>(Integer cantidadPuertas) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Establece la cantidad de puertas validando el rango permitido (2 a 5 puertas).</p><dl class="datos"><dt>Parámetro</dt><dd><code>cantidadPuertas</code> — numero de puertas como Wrapper <code>Integer</code></dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si el valor es nulo o fuera del rango 2..5</dd></dl></div><div class="detalle" id="metodo-gettransmisionautomatica"><div class="firma-mini"><span class="kw">public</span> Boolean <span class="nombre">getTransmisionAutomatica</span>()</div><p>Indica si el automovil cuenta con transmision automatica.</p><dl class="datos"><dt>Devuelve</dt><dd>Wrapper <code>Boolean</code></dd></dl></div><div class="detalle" id="metodo-settransmisionautomatica"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setTransmisionAutomatica</span>(Boolean transmisionAutomatica) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Define si el automovil posee transmision automatica.</p><dl class="datos"><dt>Parámetro</dt><dd><code>transmisionAutomatica</code> — Wrapper <code>Boolean</code> no nulo</dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si el valor es nulo</dd></dl></div><div class="detalle" id="metodo-obtenertipovehiculo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">obtenerTipoVehiculo</span>()</div></div><div class="detalle" id="metodo-obtenerdetallecarroceriaotipo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">obtenerDetalleCarroceriaOTipo</span>()</div></div><div class="detalle" id="metodo-calculargastoadministrativo"><div class="firma-mini"><span class="kw">public</span> Double <span class="nombre">calcularGastoAdministrativo</span>()</div><p>Calcula polimorficamente el gasto administrativo de un automovil:
+3.5% para 0 Km y 2.0% para usados, con un adicional si es caja automatica.</p><dl class="datos"><dt>Devuelve</dt><dd>gasto administrativo como Wrapper <code>Double</code></dd></dl></div><div class="detalle" id="metodo-aregistroarchivo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">aRegistroArchivo</span>()</div></div><div class="detalle" id="metodo-tostring"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">toString</span>()</div></div>
+
+<div class="pie">
+  Documentación generada a partir de los fuentes en <code>src/</code> ·
+  <code>python3 tools/generar-docs-api.py</code> · Concesionaria Multimarcas TFI
+</div>
+</main>
+</div>
+</body>
+</html>

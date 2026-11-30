@@ -1,0 +1,21 @@
+# Compilados
+out/
+*.class
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Datos generados en ejecución
+datos/*.csv
+datos/informe_directivos.txt
+
+# Archivos auxiliares
+odd/
+*.zip
+*.rar
+*.log
+
+# IDE
+.idea/
+.vscode/

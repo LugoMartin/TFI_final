@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase Motocicleta</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <strong>Concesionaria Multimarcas</strong>
+    <span>Referencia de la API · TFI Java</span>
+  </div>
+  <nav>
+    <a href="../index.html">Resumen</a>
+    <a href="../diseno/paquete.html">Paquete diseno</a>
+    <a href="paquete.html" class="activo">Paquete negocio</a>
+    <a href="../relaciones.html">Relaciones</a>
+    <a href="../arbol-jerarquia.html">Árbol de jerarquía</a>
+    <a href="../indice-general.html">Índice general</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h2>Paquetes</h2>
+<ul>
+<li><a href="../index.html">Resumen general</a></li>
+<li class="pkg"><span class="dot diseno"></span>diseno<span style="font-weight:400"> (20)</span></li>
+<li><ul>
+<li><a href="../diseno/Cliente.html">Cliente</a></li>
+<li><a href="../diseno/ClienteDuplicadoException.html">ClienteDuplicadoException</a></li>
+<li><a href="../diseno/ClienteNoEncontradoException.html">ClienteNoEncontradoException</a></li>
+<li><a href="../diseno/Color.html">Color</a></li>
+<li><a href="../diseno/ConcesionariaException.html">ConcesionariaException</a></li>
+<li><a href="../diseno/CondicionVehiculo.html">CondicionVehiculo</a></li>
+<li><a href="../diseno/DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></li>
+<li><a href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
+<li><a href="../diseno/IDescriptibleDirectivo.html">IDescriptibleDirectivo</a></li>
+<li><a href="../diseno/IGestionConcesionaria.html">IGestionConcesionaria</a></li>
+<li><a href="../diseno/IPersistibleArchivo.html">IPersistibleArchivo</a></li>
+<li><a href="../diseno/Marca.html">Marca</a></li>
+<li><a href="../diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
+<li><a href="../diseno/TipoCarroceria.html">TipoCarroceria</a></li>
+<li><a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a></li>
+<li><a href="../diseno/Vehiculo.html">Vehiculo</a></li>
+<li><a href="../diseno/VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
+<li><a href="../diseno/VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
+<li><a href="../diseno/Venta.html">Venta</a></li>
+<li><a href="../diseno/VentaInvalidaException.html">VentaInvalidaException</a></li>
+</ul></li>
+<li class="pkg"><span class="dot negocio"></span>negocio<span style="font-weight:400"> (10)</span></li>
+<li><ul>
+<li><a href="ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a></li>
+<li><a href="ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a></li>
+<li><a href="ArchivoVentasPersistidor.html">ArchivoVentasPersistidor</a></li>
+<li><a href="Automovil.html">Automovil</a></li>
+<li><a href="Camioneta.html">Camioneta</a></li>
+<li><a href="GestorConcesionaria.html">GestorConcesionaria</a></li>
+<li><a href="Main.html">Main</a></li>
+<li><a href="MenuConsola.html">MenuConsola</a></li>
+<li><a href="Motocicleta.html" class="activo">Motocicleta</a></li>
+<li><a href="ValidadorDataEntry.html">ValidadorDataEntry</a></li>
+</ul></li>
+</ul>
+<div class="extra"><h2>Referencia</h2><ul>
+<li><a href="../relaciones.html">Mapa de relaciones</a></li>
+<li><a href="../arbol-jerarquia.html">Árbol de jerarquía</a></li>
+<li><a href="../indice-general.html">Índice general</a></li>
+</ul></div>
+<div class="extra"><h2>Otros documentos</h2><ul>
+<li><a href="../../../explicacion/index.html">Explicación interactiva</a></li>
+<li><a href="../../../README.md">README técnico</a></li>
+<li><a href="../../../ayuda.md">Guía de uso</a></li>
+</ul></div>
+</aside>
+<main>
+
+<div class="miga"><a href="../index.html">Resumen</a> ›
+<a href="paquete.html">negocio</a> › Motocicleta</div>
+<h1>Motocicleta</h1>
+<div class="meta">
+  <span class="badge negocio">negocio</span>
+  <span class="badge tipo">Clase</span>
+</div>
+<div class="firma">public class Motocicleta extends Vehiculo</div>
+<p>Clase concreta del paquete <code>negocio</code> que modela una Motocicleta
+dentro de la Concesionaria Multimarcas.</p>
+<p>
+Hereda de <a href="../diseno/Vehiculo.html">Vehiculo</a>, cumple con los patrones JavaBean y POJO,
+y define el <a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a> (que actua como equivalente a la carroceria
+en los reportes para directivos) junto con la cilindrada en centimetros cubicos
+expresada mediante el Wrapper <code>Integer</code>.
+</p>
+<p style="font-size:.82rem;color:var(--muted)">Autor: Concesionaria Multimarcas TFI · Versión: 1.0</p>
+
+<h2>Jerarquía de clases</h2>
+<div class="diagrama"><ul class="arbol"><li><code>java.lang.Object</code><ul><li><a href="../diseno/Vehiculo.html">diseno.Vehiculo</a><ul><li><a href="Motocicleta.html">negocio.Motocicleta</a></li></ul></li></ul></li></ul></div>
+
+<h2>Relaciones</h2>
+<div class="relaciones"><div style="margin:8px 0"><strong>Hereda de:</strong> <a href="../diseno/Vehiculo.html">Vehiculo</a></div><div style="margin:8px 0"><strong>Tiene (composición / asociación):</strong> <a class="chip diseno" href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a></div><div style="margin:8px 0"><strong>Crea instancias de:</strong> <a class="chip diseno" href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></div><div style="margin:8px 0"><strong>Lanza:</strong> <a class="chip diseno" href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></div></div>
+
+
+<h2>Resumen de campos</h2>
+<table class="tabla"><thead><tr><th>Tipo</th><th>Campo</th><th>Descripción</th></tr></thead>
+<tbody><tr><td>private TipoMotocicleta</td><td><a href="#campo-tipomotocicleta"><strong>tipoMotocicleta</strong></a></td><td>Categoria o estilo de la motocicleta.</td></tr><tr><td>private Integer</td><td><a href="#campo-cilindradacc"><strong>cilindradaCc</strong></a></td><td>Cilindrada del motor en centimetros cubicos como Wrapper Integer.</td></tr></tbody></table>
+
+<h2>Resumen de constructores</h2>
+<table class="tabla"><thead><tr><th>Constructor</th><th>Descripción</th></tr></thead>
+<tbody><tr><td><a href="#constructor-motocicleta"><strong>Motocicleta</strong></a>()</td><td>Constructor por defecto sin argumentos requerido por el patron JavaBean.</td></tr><tr><td><a href="#constructor-motocicleta-2"><strong>Motocicleta</strong></a>(String codigo, Marca marca, String modelo, Integer anio, Color color, CondicionVehiculo condicion, Integer kilometraje, Double precio, TipoMotocicleta tipoMotocicleta, Integer cilindradaCc)</td><td>Constructor parametrizado completo para instanciar una Motocicleta.</td></tr></tbody></table>
+
+<h2>Resumen de métodos</h2>
+<table class="tabla"><thead><tr>
+<th>Tipo de retorno</th><th>Método</th><th>Descripción</th>
+</tr></thead><tbody><tr><td>TipoMotocicleta</td><td><a href="#metodo-gettipomotocicleta"><strong>getTipoMotocicleta</strong></a>()</td><td>Obtiene el tipo o estilo de la motocicleta.</td></tr><tr><td>void</td><td><a href="#metodo-settipomotocicleta"><strong>setTipoMotocicleta</strong></a>(TipoMotocicleta tipoMotocicleta)</td><td>Establece el tipo de motocicleta.</td></tr><tr><td>Integer</td><td><a href="#metodo-getcilindradacc"><strong>getCilindradaCc</strong></a>()</td><td>Obtiene la cilindrada del motor en centimetros cubicos como Wrapper Integer.</td></tr><tr><td>void</td><td><a href="#metodo-setcilindradacc"><strong>setCilindradaCc</strong></a>(Integer cilindradaCc)</td><td>Asigna la cilindrada del motor validando el rango entre 49 cc y 2500 cc.</td></tr><tr><td>String</td><td><a href="#metodo-obtenertipovehiculo"><strong>obtenerTipoVehiculo</strong></a>()</td><td>—</td></tr><tr><td>String</td><td><a href="#metodo-obtenerdetallecarroceriaotipo"><strong>obtenerDetalleCarroceriaOTipo</strong></a>()</td><td>—</td></tr><tr><td>Double</td><td><a href="#metodo-calculargastoadministrativo"><strong>calcularGastoAdministrativo</strong></a>()</td><td>Calcula polimorficamente el gasto administrativo de una motocicleta: </td></tr><tr><td>String</td><td><a href="#metodo-aregistroarchivo"><strong>aRegistroArchivo</strong></a>()</td><td>—</td></tr><tr><td>String</td><td><a href="#metodo-tostring"><strong>toString</strong></a>()</td><td>—</td></tr></tbody></table>
+<h2>Detalle de campos</h2><div class="detalle" id="campo-tipomotocicleta"><div class="firma-mini"><span class="kw">private</span> TipoMotocicleta <span class="nombre">tipoMotocicleta</span></div><p>Categoria o estilo de la motocicleta.</p></div><div class="detalle" id="campo-cilindradacc"><div class="firma-mini"><span class="kw">private</span> Integer <span class="nombre">cilindradaCc</span></div><p>Cilindrada del motor en centimetros cubicos como Wrapper Integer.</p></div><h2>Detalle de constructores</h2><div class="detalle" id="constructor-motocicleta"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Motocicleta</span>()</div><p>Constructor por defecto sin argumentos requerido por el patron JavaBean.</p></div><div class="detalle" id="constructor-motocicleta-2"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Motocicleta</span>(String codigo, Marca marca, String modelo, Integer anio, Color color, CondicionVehiculo condicion, Integer kilometraje, Double precio, TipoMotocicleta tipoMotocicleta, Integer cilindradaCc) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Constructor parametrizado completo para instanciar una <code>Motocicleta</code>.</p><dl class="datos"><dt>Parámetro</dt><dd><code>codigo</code> — codigo unico o patente</dd><dt>Parámetro</dt><dd><code>marca</code> — marca de la motocicleta</dd><dt>Parámetro</dt><dd><code>modelo</code> — modelo comercial</dd><dt>Parámetro</dt><dd><code>anio</code> — anio de fabricacion (Wrapper <code>Integer</code>)</dd><dt>Parámetro</dt><dd><code>color</code> — color principal</dd><dt>Parámetro</dt><dd><code>condicion</code> — condicion comercial (Nuevo 0 Km o Usado)</dd><dt>Parámetro</dt><dd><code>kilometraje</code> — kilometraje recorrido (Wrapper <code>Integer</code>)</dd><dt>Parámetro</dt><dd><code>precio</code> — precio de venta (Wrapper <code>Double</code>)</dd><dt>Parámetro</dt><dd><code>tipoMotocicleta</code> — categoria o estilo de motocicleta (<a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a>)</dd><dt>Parámetro</dt><dd><code>cilindradaCc</code> — cilindrada del motor en cc (Wrapper <code>Integer</code>)</dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si algun parametro incumple las reglas de validacion</dd></dl></div><h2>Detalle de métodos</h2><div class="detalle" id="metodo-gettipomotocicleta"><div class="firma-mini"><span class="kw">public</span> TipoMotocicleta <span class="nombre">getTipoMotocicleta</span>()</div><p>Obtiene el tipo o estilo de la motocicleta.</p><dl class="datos"><dt>Devuelve</dt><dd>constante <a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a></dd></dl></div><div class="detalle" id="metodo-settipomotocicleta"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setTipoMotocicleta</span>(TipoMotocicleta tipoMotocicleta) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Establece el tipo de motocicleta.</p><dl class="datos"><dt>Parámetro</dt><dd><code>tipoMotocicleta</code> — constante <a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a> no nula</dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si el tipo es nulo</dd></dl></div><div class="detalle" id="metodo-getcilindradacc"><div class="firma-mini"><span class="kw">public</span> Integer <span class="nombre">getCilindradaCc</span>()</div><p>Obtiene la cilindrada del motor en centimetros cubicos como Wrapper <code>Integer</code>.</p><dl class="datos"><dt>Devuelve</dt><dd>cilindrada en cc</dd></dl></div><div class="detalle" id="metodo-setcilindradacc"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setCilindradaCc</span>(Integer cilindradaCc) <span class="kw">throws</span> DatosVehiculoInvalidosException</div><p>Asigna la cilindrada del motor validando el rango entre 49 cc y 2500 cc.</p><dl class="datos"><dt>Parámetro</dt><dd><code>cilindradaCc</code> — cilindrada en cc como Wrapper <code>Integer</code></dd><dt>Lanza</dt><dd><code>DatosVehiculoInvalidosException</code> — si es nula o fuera del rango permitido</dd></dl></div><div class="detalle" id="metodo-obtenertipovehiculo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">obtenerTipoVehiculo</span>()</div></div><div class="detalle" id="metodo-obtenerdetallecarroceriaotipo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">obtenerDetalleCarroceriaOTipo</span>()</div></div><div class="detalle" id="metodo-calculargastoadministrativo"><div class="firma-mini"><span class="kw">public</span> Double <span class="nombre">calcularGastoAdministrativo</span>()</div><p>Calcula polimorficamente el gasto administrativo de una motocicleta:
+2.0% para 0 Km y 1.2% para usadas, con adicional para alta cilindrada (&gt; 500 cc).</p><dl class="datos"><dt>Devuelve</dt><dd>monto estimado como Wrapper <code>Double</code></dd></dl></div><div class="detalle" id="metodo-aregistroarchivo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">aRegistroArchivo</span>()</div></div><div class="detalle" id="metodo-tostring"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">toString</span>()</div></div>
+
+<div class="pie">
+  Documentación generada a partir de los fuentes en <code>src/</code> ·
+  <code>python3 tools/generar-docs-api.py</code> · Concesionaria Multimarcas TFI
+</div>
+</main>
+</div>
+</body>
+</html>

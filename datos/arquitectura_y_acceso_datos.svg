@@ -1,0 +1,515 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1320" width="100%" height="100%" style="background-color: #f8fafc; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Sombras suaves para las tarjetas -->
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadow-sm" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+
+    <!-- Gradientes de encabezado -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+
+    <linearGradient id="disenoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+
+    <linearGradient id="negocioGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="100%" stop-color="#dcfce7"/>
+    </linearGradient>
+
+    <linearGradient id="datosGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fef3c7"/>
+    </linearGradient>
+
+    <!-- Marcadores de flechas -->
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+    </marker>
+    <marker id="arrowHollow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 2 L 11 6 L 1 10 z" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    </marker>
+  </defs>
+
+  <!-- ==================== ENCABEZADO PRINCIPAL ==================== -->
+  <rect x="20" y="16" width="1560" height="86" rx="14" fill="url(#headerGrad)" filter="url(#shadow)"/>
+  <text x="50" y="54" fill="#ffffff" font-size="26" font-weight="800" letter-spacing="0.4">MAPA VISUAL DEL SISTEMA — CONCESIONARIA MULTIMARCAS (JAVA POO)</text>
+  <text x="50" y="82" fill="#cbd5e1" font-size="15" font-weight="500">Cómo se organizan las clases (Diseño vs. Negocio) y cómo viajan los datos desde el teclado hasta los archivos en disco</text>
+
+  <!-- Leyenda superior derecha -->
+  <g transform="translate(1075, 28)">
+    <rect x="0" y="0" width="485" height="62" rx="10" fill="#1e293b" fill-opacity="0.75" stroke="#475569" stroke-width="1"/>
+    <text x="16" y="20" fill="#f8fafc" font-size="12" font-weight="700">GUÍA RÁPIDA DE COLORES Y SÍMBOLOS</text>
+    <circle cx="24" cy="42" r="7" fill="#3b82f6"/>
+    <text x="37" y="46" fill="#e2e8f0" font-size="11.5">Planos y Reglas (diseno)</text>
+    <circle cx="185" cy="42" r="7" fill="#10b981"/>
+    <text x="198" y="46" fill="#e2e8f0" font-size="11.5">Operación Real (negocio)</text>
+    <circle cx="348" cy="42" r="7" fill="#f59e0b"/>
+    <text x="361" y="46" fill="#e2e8f0" font-size="11.5">Archivos en Disco (datos)</text>
+  </g>
+
+  <!-- ==================== SECCIÓN 1: LOS 3 GRANDES BLOQUES ==================== -->
+  <!-- BLOQUE 1: PAQUETE DISENO (Izquierda) -->
+  <rect x="20" y="118" width="520" height="790" rx="14" fill="url(#disenoGrad)" stroke="#93c5fd" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="20" y="118" width="520" height="54" rx="14" fill="#1d4ed8"/>
+  <rect x="20" y="150" width="520" height="22" fill="#1d4ed8"/>
+  <text x="42" y="145" fill="#ffffff" font-size="17" font-weight="800">1. PAQUETE «diseno» (src/diseno/) — LOS PLANOS Y REGLAS</text>
+  <text x="42" y="164" fill="#bfdbfe" font-size="12.5">Define "QUÉ" es un vehículo, qué opciones son válidas y qué contratos deben cumplirse</text>
+
+  <!-- Sub-bloque 1A: Contratos / Interfaces -->
+  <rect x="38" y="186" width="484" height="198" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="38" y="186" width="484" height="28" rx="8" fill="#dbeafe"/>
+  <text x="52" y="205" fill="#1e40af" font-size="13" font-weight="800">CONTRATOS (Interfaces) — Promesas que las clases cumplen</text>
+
+  <!-- IGestionConcesionaria -->
+  <g transform="translate(50, 222)">
+    <rect x="0" y="0" width="224" height="72" rx="7" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="10" y="18" fill="#1d4ed8" font-size="12" font-weight="800">«interface» IGestionConcesionaria</text>
+    <text x="10" y="34" fill="#475569" font-size="11">Qué puede hacer la concesionaria:</text>
+    <text x="10" y="49" fill="#0f172a" font-size="10.5" font-family="monospace">+ registrar / buscar / eliminar</text>
+    <text x="10" y="63" fill="#0f172a" font-size="10.5" font-family="monospace">+ listar / filtrar / informar</text>
+  </g>
+
+  <!-- IPersistibleArchivo -->
+  <g transform="translate(286, 222)">
+    <rect x="0" y="0" width="224" height="72" rx="7" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="10" y="18" fill="#1d4ed8" font-size="12" font-weight="800">«interface» IPersistibleArchivo&lt;T&gt;</text>
+    <text x="10" y="34" fill="#475569" font-size="11">Cómo guardar y leer del disco:</text>
+    <text x="10" y="49" fill="#0f172a" font-size="10.5" font-family="monospace">+ guardarTodos(lista)</text>
+    <text x="10" y="63" fill="#0f172a" font-size="10.5" font-family="monospace">+ cargarTodos() / exportarTexto()</text>
+  </g>
+
+  <!-- IDescriptibleDirectivo -->
+  <g transform="translate(50, 302)">
+    <rect x="0" y="0" width="460" height="70" rx="7" fill="#f8fafc" stroke="#93c5fd" stroke-width="1.2"/>
+    <text x="12" y="18" fill="#1d4ed8" font-size="12" font-weight="800">«interface» IDescriptibleDirectivo</text>
+    <text x="245" y="18" fill="#475569" font-size="11">Obliga a cada vehículo a saber describirse y guardarse:</text>
+    <text x="12" y="38" fill="#0f172a" font-size="11" font-family="monospace">+ obtenerTipoVehiculo() / obtenerDetalleCarroceriaOTipo()</text>
+    <text x="12" y="55" fill="#0f172a" font-size="11" font-family="monospace">+ obtenerFichaDirectivo()   + aRegistroArchivo() [convierte a fila CSV]</text>
+  </g>
+
+  <!-- Sub-bloque 1B: Molde Padre Abstracto (Vehiculo) -->
+  <rect x="38" y="398" width="484" height="196" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2" filter="url(#shadow-sm)"/>
+  <rect x="38" y="398" width="484" height="30" rx="8" fill="#2563eb"/>
+  <text x="52" y="418" fill="#ffffff" font-size="13.5" font-weight="800">MOLDE BASE: «abstract class» Vehiculo</text>
+  <text x="335" y="418" fill="#dbeafe" font-size="11" font-weight="600">Comparable + Serializable</text>
+
+  <text x="52" y="442" fill="#334155" font-size="11.5" font-weight="700">Datos que comparten TODOS los vehículos (Atributos comunes):</text>
+  <text x="52" y="460" fill="#0f172a" font-size="11" font-family="monospace">• codigo (Patente/ID único)  • marca (Marca)     • modelo (Texto)   • anio (>=1950)</text>
+  <text x="52" y="476" fill="#0f172a" font-size="11" font-family="monospace">• color (Color)              • condicion (0Km/Usado) • kilometraje  • precio (&gt;0)</text>
+
+  <line x1="50" y1="487" x2="508" y2="487" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="52" y="505" fill="#1e40af" font-size="11.5" font-weight="700">Reglas inteligentes que controla el molde padre:</text>
+  <text x="52" y="523" fill="#0f172a" font-size="11">✔ <tspan font-weight="700">Regla de Oro:</tspan> Si es <tspan font-weight="700" fill="#059669">NUEVO (0 Km)</tspan> → kilometraje = 0. Si es <tspan font-weight="700" fill="#d97706">USADO</tspan> → kilometraje &gt; 0.</text>
+  <text x="52" y="541" fill="#0f172a" font-size="11">✔ <tspan font-weight="700">Identidad única (equals/hashCode):</tspan> Dos vehículos son el mismo si tienen igual código.</text>
+  <text x="52" y="559" fill="#0f172a" font-size="11">✔ <tspan font-weight="700">Orden automático (compareTo):</tspan> Ordena siempre por Marca → Modelo → Código.</text>
+  <text x="52" y="577" fill="#7c3aed" font-size="11" font-weight="700">✔ calcularGastoAdministrativo() [Abstracto: cada hijo lo calcula con su propia fórmula]</text>
+
+  <!-- Sub-bloque 1C: Listas Cerradas de Opciones (Enumeraciones) -->
+  <rect x="38" y="608" width="484" height="156" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="38" y="608" width="484" height="26" rx="8" fill="#dbeafe"/>
+  <text x="52" y="626" fill="#1e40af" font-size="12.5" font-weight="800">OPCIONES PERMITIDAS (5 Enumeraciones) — Evitan errores de tipeo</text>
+
+  <g transform="translate(50, 642)">
+    <rect x="0" y="0" width="145" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="8" y="16" fill="#1d4ed8" font-size="11" font-weight="800">«enum» Marca (14)</text>
+    <text x="8" y="31" fill="#334155" font-size="10">Toyota, Ford, VW, Honda,</text>
+    <text x="8" y="43" fill="#334155" font-size="10">Yamaha, BMW, Ducati...</text>
+
+    <rect x="157" y="0" width="145" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="165" y="16" fill="#1d4ed8" font-size="11" font-weight="800">«enum» Color (8)</text>
+    <text x="165" y="31" fill="#334155" font-size="10">Blanco, Negro, Gris, Rojo,</text>
+    <text x="165" y="43" fill="#334155" font-size="10">Azul, Verde, Amarillo, Bordó</text>
+
+    <rect x="314" y="0" width="146" height="50" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="322" y="16" fill="#1d4ed8" font-size="11" font-weight="800">«enum» CondicionVehiculo</text>
+    <text x="322" y="31" fill="#059669" font-size="10" font-weight="700">• NUEVO (0 Km)</text>
+    <text x="322" y="43" fill="#d97706" font-size="10" font-weight="700">• USADO (&gt; 0 Km)</text>
+
+    <rect x="0" y="58" width="225" height="52" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="8" y="74" fill="#1d4ed8" font-size="11" font-weight="800">«enum» TipoCarroceria (8)</text>
+    <text x="8" y="88" fill="#334155" font-size="10">Auto: Sedán, Hatchback, Coupé, Rural, SUV</text>
+    <text x="8" y="101" fill="#334155" font-size="10">Camioneta: SUV, Pickup, Furgón, Doble Cab.</text>
+
+    <rect x="235" y="58" width="225" height="52" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="243" y="74" fill="#1d4ed8" font-size="11" font-weight="800">«enum» TipoMotocicleta (7)</text>
+    <text x="243" y="88" fill="#334155" font-size="10">Street, Scooter, Naked, Deportiva,</text>
+    <text x="243" y="101" fill="#334155" font-size="10">Enduro, Touring, Custom</text>
+  </g>
+
+  <!-- Sub-bloque 1D: Alarmas / Excepciones Propias -->
+  <rect x="38" y="776" width="484" height="116" rx="10" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="38" y="776" width="484" height="25" rx="8" fill="#ffe4e6"/>
+  <text x="52" y="793" fill="#be123c" font-size="12.5" font-weight="800">ALARMAS DE SEGURIDAD (Excepciones Propias — ConcesionariaException)</text>
+  <text x="52" y="815" fill="#881337" font-size="11">Si algo sale mal, el programa NO se cierra de golpe; lanza un aviso claro:</text>
+  <text x="52" y="835" fill="#9f1239" font-size="10.8" font-family="monospace">1. DatosVehiculoInvalidosException → Ej: Precio negativo o 0 Km con kilometraje</text>
+  <text x="52" y="852" fill="#9f1239" font-size="10.8" font-family="monospace">2. VehiculoDuplicadoException      → Ej: Intentar cargar una patente repetida</text>
+  <text x="52" y="869" fill="#9f1239" font-size="10.8" font-family="monospace">3. VehiculoNoEncontradoException   → Ej: Buscar o borrar un código que no existe</text>
+  <text x="52" y="886" fill="#9f1239" font-size="10.8" font-family="monospace">4. PersistenciaArchivoException    → Ej: Error al leer o escribir el archivo CSV</text>
+
+
+  <!-- ==================== BLOQUE 2: PAQUETE NEGOCIO (Centro) ==================== -->
+  <rect x="565" y="118" width="665" height="790" rx="14" fill="url(#negocioGrad)" stroke="#6ee7b7" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="565" y="118" width="665" height="54" rx="14" fill="#047857"/>
+  <rect x="565" y="150" width="665" height="22" fill="#047857"/>
+  <text x="587" y="145" fill="#ffffff" font-size="17" font-weight="800">2. PAQUETE «negocio» (src/negocio/) — LA CONCESIONARIA EN ACCIÓN</text>
+  <text x="587" y="164" fill="#a7f3d0" font-size="12.5">Construye los vehículos reales, atiende al usuario por pantalla y administra el inventario</text>
+
+  <!-- Sub-bloque 2A: Entrada e Interacción con el Usuario -->
+  <rect x="585" y="186" width="625" height="155" rx="10" fill="#ffffff" stroke="#34d399" stroke-width="1.5" filter="url(#shadow-sm)"/>
+  <rect x="585" y="186" width="625" height="28" rx="8" fill="#d1fae5"/>
+  <text x="600" y="205" fill="#065f46" font-size="13" font-weight="800">ATENCIÓN AL USUARIO (Consola y Control de Datos)</text>
+
+  <!-- Main -->
+  <g transform="translate(598, 224)">
+    <rect x="0" y="0" width="145" height="104" rx="8" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="10" y="20" fill="#047857" font-size="12.5" font-weight="800">Main</text>
+    <text x="10" y="35" fill="#065f46" font-size="10.5" font-weight="600">(Llave de Arranque)</text>
+    <line x1="8" y1="42" x2="137" y2="42" stroke="#a7f3d0"/>
+    <text x="10" y="57" fill="#334155" font-size="10.2">1. Conecta el Archivador</text>
+    <text x="10" y="72" fill="#334155" font-size="10.2">2. Crea el Gestor</text>
+    <text x="10" y="87" fill="#334155" font-size="10.2">3. Abre MenuConsola</text>
+  </g>
+
+  <!-- MenuConsola -->
+  <g transform="translate(762, 224)">
+    <rect x="0" y="0" width="225" height="104" rx="8" fill="#f0fdf4" stroke="#10b981" stroke-width="1.8"/>
+    <text x="10" y="20" fill="#047857" font-size="12.5" font-weight="800">MenuConsola</text>
+    <text x="102" y="20" fill="#065f46" font-size="10.5" font-weight="600">(Mostrador / Menú 0-9)</text>
+    <line x1="8" y1="27" x2="217" y2="27" stroke="#a7f3d0"/>
+    <text x="10" y="43" fill="#0f172a" font-size="10.3">• Opción 1: Informe Directivos</text>
+    <text x="10" y="58" fill="#0f172a" font-size="10.3">• Opciones 2-7: Alta, Baja, Modificar,</text>
+    <text x="18" y="71" fill="#0f172a" font-size="10.3">Buscar por patente y Filtrar</text>
+    <text x="10" y="86" fill="#0f172a" font-size="10.3">• Opciones 8-9-0: Exportar y Guardar</text>
+  </g>
+
+  <!-- ValidadorDataEntry -->
+  <g transform="translate(1004, 224)">
+    <rect x="0" y="0" width="194" height="104" rx="8" fill="#f0fdf4" stroke="#6ee7b7" stroke-width="1.5"/>
+    <text x="10" y="20" fill="#047857" font-size="12" font-weight="800">ValidadorDataEntry</text>
+    <text x="10" y="35" fill="#065f46" font-size="10.5" font-weight="600">(Inspector de Teclado)</text>
+    <line x1="8" y1="42" x2="186" y2="42" stroke="#a7f3d0"/>
+    <text x="10" y="57" fill="#334155" font-size="10.2">• Filtra números y rangos</text>
+    <text x="10" y="72" fill="#334155" font-size="10.2">• Prohíbe el signo «;»</text>
+    <text x="10" y="87" fill="#334155" font-size="10.2">• Muestra menús de Enums</text>
+  </g>
+
+  <!-- Flechas internas en Atención al Usuario -->
+  <line x1="743" y1="276" x2="758" y2="276" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <line x1="987" y1="276" x2="1001" y2="276" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+  <!-- Sub-bloque 2B: Los 3 Tipos Reales de Vehículos (Hijos de Vehiculo) -->
+  <rect x="585" y="356" width="625" height="252" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow-sm)"/>
+  <rect x="585" y="356" width="625" height="30" rx="8" fill="#059669"/>
+  <text x="600" y="376" fill="#ffffff" font-size="13.5" font-weight="800">LOS 3 TIPOS DE VEHÍCULOS REALES (Heredan todo de «Vehiculo»)</text>
+
+  <!-- Automovil -->
+  <g transform="translate(598, 396)">
+    <rect x="0" y="0" width="192" height="198" rx="8" fill="#f8fafc" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="192" height="28" rx="7" fill="#ecfdf5"/>
+    <text x="12" y="19" fill="#065f46" font-size="13" font-weight="800">🚗 Automovil</text>
+    <text x="10" y="45" fill="#475569" font-size="10.5" font-weight="700">Datos propios adicionales:</text>
+    <text x="10" y="62" fill="#0f172a" font-size="10.5" font-family="monospace">• carroceria (Sedán, SUV...)</text>
+    <text x="10" y="78" fill="#0f172a" font-size="10.5" font-family="monospace">• cantidadPuertas (2 a 5)</text>
+    <text x="10" y="94" fill="#0f172a" font-size="10.5" font-family="monospace">• transmisionAutomatica</text>
+    <line x1="10" y1="104" x2="182" y2="104" stroke="#cbd5e1"/>
+    <text x="10" y="120" fill="#047857" font-size="10.5" font-weight="700">Gasto Administrativo:</text>
+    <text x="10" y="135" fill="#334155" font-size="10">• 3.5% (0Km) o 2.0% (Usado)</text>
+    <text x="10" y="149" fill="#334155" font-size="10">• + $150 si es Automático</text>
+    <rect x="8" y="160" width="176" height="28" rx="5" fill="#e0f2fe"/>
+    <text x="14" y="178" fill="#0369a1" font-size="9.8" font-family="monospace">CSV: AUTOMOVIL;cod;... (12 col)</text>
+  </g>
+
+  <!-- Camioneta -->
+  <g transform="translate(802, 396)">
+    <rect x="0" y="0" width="192" height="198" rx="8" fill="#f8fafc" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="192" height="28" rx="7" fill="#ecfdf5"/>
+    <text x="12" y="19" fill="#065f46" font-size="13" font-weight="800">🛻 Camioneta</text>
+    <text x="10" y="45" fill="#475569" font-size="10.5" font-weight="700">Datos propios adicionales:</text>
+    <text x="10" y="62" fill="#0f172a" font-size="10.5" font-family="monospace">• carroceria (Pickup, SUV...)</text>
+    <text x="10" y="78" fill="#0f172a" font-size="10.5" font-family="monospace">• capacidadCargaKg (200-5000)</text>
+    <text x="10" y="94" fill="#0f172a" font-size="10.5" font-family="monospace">• traccion4x4 (Sí/No)</text>
+    <line x1="10" y1="104" x2="182" y2="104" stroke="#cbd5e1"/>
+    <text x="10" y="120" fill="#047857" font-size="10.5" font-weight="700">Gasto Administrativo:</text>
+    <text x="10" y="135" fill="#334155" font-size="10">• 4.0% (0Km) o 2.5% (Usado)</text>
+    <text x="10" y="149" fill="#334155" font-size="10">• + $250 si tiene Tracción 4x4</text>
+    <rect x="8" y="160" width="176" height="28" rx="5" fill="#e0f2fe"/>
+    <text x="14" y="178" fill="#0369a1" font-size="9.8" font-family="monospace">CSV: CAMIONETA;cod;... (12 col)</text>
+  </g>
+
+  <!-- Motocicleta -->
+  <g transform="translate(1006, 396)">
+    <rect x="0" y="0" width="192" height="198" rx="8" fill="#f8fafc" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="192" height="28" rx="7" fill="#ecfdf5"/>
+    <text x="12" y="19" fill="#065f46" font-size="13" font-weight="800">🏍️ Motocicleta</text>
+    <text x="10" y="45" fill="#475569" font-size="10.5" font-weight="700">Datos propios adicionales:</text>
+    <text x="10" y="62" fill="#0f172a" font-size="10.5" font-family="monospace">• tipoMotocicleta (Naked...)</text>
+    <text x="10" y="78" fill="#0f172a" font-size="10.5" font-family="monospace">• cilindradaCc (49 a 2500 cc)</text>
+    <text x="10" y="94" fill="#64748b" font-size="10" font-style="italic">(No usa TipoCarroceria)</text>
+    <line x1="10" y1="104" x2="182" y2="104" stroke="#cbd5e1"/>
+    <text x="10" y="120" fill="#047857" font-size="10.5" font-weight="700">Gasto Administrativo:</text>
+    <text x="10" y="135" fill="#334155" font-size="10">• 2.0% (0Km) o 1.2% (Usado)</text>
+    <text x="10" y="149" fill="#334155" font-size="10">• + $90 si es &gt;= 500 cc</text>
+    <rect x="8" y="160" width="176" height="28" rx="5" fill="#e0f2fe"/>
+    <text x="14" y="178" fill="#0369a1" font-size="9.8" font-family="monospace">CSV: MOTOCICLETA;cod;.. (11 col)</text>
+  </g>
+
+  <!-- Sub-bloque 2C: Cerebro y Archivador (GestorConcesionaria + ArchivoVehiculosPersistidor) -->
+  <rect x="585" y="622" width="625" height="270" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2" filter="url(#shadow-sm)"/>
+  <rect x="585" y="622" width="625" height="30" rx="8" fill="#047857"/>
+  <text x="600" y="642" fill="#ffffff" font-size="13.5" font-weight="800">CEREBRO DEL INVENTARIO Y ARCHIVADOR DE DATOS</text>
+
+  <!-- GestorConcesionaria -->
+  <g transform="translate(598, 662)">
+    <rect x="0" y="0" width="305" height="216" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="1.8"/>
+    <text x="12" y="21" fill="#065f46" font-size="13" font-weight="800">GestorConcesionaria</text>
+    <text x="12" y="37" fill="#047857" font-size="10.5" font-weight="600">Implementa «IGestionConcesionaria»</text>
+    <line x1="10" y1="44" x2="295" y2="44" stroke="#a7f3d0"/>
+    <text x="12" y="61" fill="#0f172a" font-size="11" font-weight="700">Memoria viva del programa:</text>
+    <text x="12" y="77" fill="#1e293b" font-size="10.5" font-family="monospace">• inventario: List&lt;Vehiculo&gt; (ArrayList)</text>
+    <text x="12" y="93" fill="#1e293b" font-size="10.5" font-family="monospace">• persistidor: IPersistibleArchivo&lt;Vehiculo&gt;</text>
+    <line x1="10" y1="102" x2="295" y2="102" stroke="#a7f3d0"/>
+    <text x="12" y="118" fill="#0f172a" font-size="11" font-weight="700">¿Qué hace?</text>
+    <text x="12" y="135" fill="#334155" font-size="10.5">1. Verifica que no haya códigos repetidos.</text>
+    <text x="12" y="151" fill="#334155" font-size="10.5">2. Mantiene la lista ordenada automáticamente.</text>
+    <text x="12" y="167" fill="#334155" font-size="10.5">3. Arma la tabla del <tspan font-weight="700">Informe para Directivos</tspan>.</text>
+    <text x="12" y="183" fill="#334155" font-size="10.5">4. Si no existe el CSV al iniciar, crea</text>
+    <text x="24" y="197" fill="#047857" font-size="10.5" font-weight="700">6 vehículos de prueba automáticamente.</text>
+  </g>
+
+  <!-- ArchivoVehiculosPersistidor -->
+  <g transform="translate(918, 662)">
+    <rect x="0" y="0" width="280" height="216" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="12" y="21" fill="#b45309" font-size="13" font-weight="800">ArchivoVehiculosPersistidor</text>
+    <text x="12" y="37" fill="#d97706" font-size="10.5" font-weight="600">Implementa «IPersistibleArchivo&lt;Vehiculo&gt;»</text>
+    <line x1="10" y1="44" x2="270" y2="44" stroke="#fde68a"/>
+    <text x="12" y="61" fill="#78350f" font-size="11" font-weight="700">Traductor Memoria ↔ Disco (Sin BD):</text>
+    <text x="12" y="80" fill="#334155" font-size="10.5"><tspan font-weight="700" fill="#059669">▶ Al Guardar (guardarTodos):</tspan></text>
+    <text x="12" y="95" fill="#334155" font-size="10.2">Llama a <tspan font-family="monospace">v.aRegistroArchivo()</tspan> en cada</text>
+    <text x="12" y="109" fill="#334155" font-size="10.2">vehículo y escribe líneas separadas por «;».</text>
+    <text x="12" y="130" fill="#334155" font-size="10.5"><tspan font-weight="700" fill="#2563eb">◀ Al Cargar (cargarTodos / parsearLinea):</tspan></text>
+    <text x="12" y="145" fill="#334155" font-size="10.2">Lee la columna 1 (<tspan font-family="monospace">AUTOMOVIL</tspan>, <tspan font-family="monospace">CAMIONETA</tspan></text>
+    <text x="12" y="159" fill="#334155" font-size="10.2">o <tspan font-family="monospace">MOTOCICLETA</tspan>) y reconstruye el objeto.</text>
+    <text x="12" y="180" fill="#334155" font-size="10.5"><tspan font-weight="700" fill="#7c3aed">▶ Al Exportar (exportarTexto):</tspan></text>
+    <text x="12" y="195" fill="#334155" font-size="10.2">Guarda el cuadro para directivos en .txt.</text>
+  </g>
+
+
+  <!-- ==================== BLOQUE 3: CARPETA DATOS Y TEST (Derecha) ==================== -->
+  <rect x="1255" y="118" width="325" height="790" rx="14" fill="url(#datosGrad)" stroke="#fcd34d" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="1255" y="118" width="325" height="54" rx="14" fill="#b45309"/>
+  <rect x="1255" y="150" width="325" height="22" fill="#b45309"/>
+  <text x="1275" y="145" fill="#ffffff" font-size="17" font-weight="800">3. ARCHIVOS («datos/»)</text>
+  <text x="1275" y="164" fill="#fef3c7" font-size="12">Almacenamiento permanente en disco</text>
+
+  <!-- Archivo 1: vehiculos.csv -->
+  <g transform="translate(1273, 190)">
+    <rect x="0" y="0" width="289" height="310" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2" filter="url(#shadow-sm)"/>
+    <rect x="0" y="0" width="289" height="32" rx="8" fill="#fef3c7"/>
+    <text x="14" y="21" fill="#92400e" font-size="13.5" font-weight="800">📄 datos/vehiculos.csv</text>
+    <text x="14" y="48" fill="#475569" font-size="11" font-weight="600">Base de datos en texto plano (UTF-8):</text>
+    <text x="14" y="65" fill="#334155" font-size="10.5">Cada fila es un vehículo con campos</text>
+    <text x="14" y="80" fill="#334155" font-size="10.5">separados por punto y coma (<tspan font-weight="700">;</tspan>):</text>
+
+    <rect x="12" y="92" width="265" height="145" rx="6" fill="#0f172a"/>
+    <text x="20" y="110" fill="#94a3b8" font-size="9.5" font-family="monospace"># TIPO;CODIGO;MARCA;MODELO;ANIO;...</text>
+    <text x="20" y="130" fill="#38bdf8" font-size="9.5" font-family="monospace">AUTOMOVIL;AUT-101;TOYOTA;Corolla;</text>
+    <text x="28" y="143" fill="#38bdf8" font-size="9.5" font-family="monospace">2024;BLANCO;NUEVO;0;28500.00;</text>
+    <text x="28" y="156" fill="#38bdf8" font-size="9.5" font-family="monospace">SEDAN;4;true</text>
+    <text x="20" y="176" fill="#4ade80" font-size="9.5" font-family="monospace">CAMIONETA;CAM-201;TOYOTA;Hilux;</text>
+    <text x="28" y="189" fill="#4ade80" font-size="9.5" font-family="monospace">2024;GRIS;NUEVO;0;42000.00;</text>
+    <text x="28" y="202" fill="#4ade80" font-size="9.5" font-family="monospace">DOBLE_CABINA;1050.00;true</text>
+    <text x="20" y="222" fill="#f472b6" font-size="9.5" font-family="monospace">MOTOCICLETA;MOT-301;HONDA;CB500F;</text>
+    <text x="28" y="232" fill="#f472b6" font-size="9.5" font-family="monospace">2024;ROJO;NUEVO;0;8900;NAKED;471</text>
+
+    <text x="14" y="258" fill="#065f46" font-size="10.5" font-weight="700">✔ Se lee automáticamente al abrir.</text>
+    <text x="14" y="275" fill="#065f46" font-size="10.5" font-weight="700">✔ Se actualiza al instante en cada</text>
+    <text x="26" y="290" fill="#065f46" font-size="10.5" font-weight="700">alta, baja, cambio o al salir.</text>
+  </g>
+
+  <!-- Archivo 2: informe_directivos.txt -->
+  <g transform="translate(1273, 520)">
+    <rect x="0" y="0" width="289" height="220" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2" filter="url(#shadow-sm)"/>
+    <rect x="0" y="0" width="289" height="32" rx="8" fill="#fef3c7"/>
+    <text x="14" y="21" fill="#92400e" font-size="13.5" font-weight="800">📊 datos/informe_directivos.txt</text>
+    <text x="14" y="48" fill="#475569" font-size="11" font-weight="600">Reporte listo para imprimir (Opción 8):</text>
+
+    <rect x="12" y="58" width="265" height="112" rx="6" fill="#1e293b"/>
+    <text x="20" y="76" fill="#fbbf24" font-size="9.2" font-family="monospace">INFORME EJECUTIVO PARA DIRECTIVOS</text>
+    <text x="20" y="91" fill="#e2e8f0" font-size="9" font-family="monospace">COD | CATEGORIA | MARCA | MODELO</text>
+    <text x="20" y="104" fill="#e2e8f0" font-size="9" font-family="monospace">ANIO| COLOR | CARROCERIA | CONDICION</text>
+    <text x="20" y="117" fill="#94a3b8" font-size="9" font-family="monospace">----------------------------------</text>
+    <text x="20" y="131" fill="#38bdf8" font-size="9" font-family="monospace">AUT-101 | Automovil | Toyota ...</text>
+    <text x="20" y="145" fill="#4ade80" font-size="9" font-family="monospace">Total: 6 | 0 Km: 3 | Usados: 3</text>
+    <text x="20" y="159" fill="#cbd5e1" font-size="9" font-family="monospace">Autos: 2 | Camionetas: 2 | Motos: 2</text>
+
+    <text x="14" y="190" fill="#7c3aed" font-size="10.5" font-weight="700">✔ Resume exactamente lo pedido por</text>
+    <text x="26" y="205" fill="#7c3aed" font-size="10.5" font-weight="700">la dirección de la concesionaria.</text>
+  </g>
+
+  <!-- Bloque Test Automatizado -->
+  <g transform="translate(1273, 756)">
+    <rect x="0" y="0" width="289" height="136" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8" filter="url(#shadow-sm)"/>
+    <rect x="0" y="0" width="289" height="28" rx="8" fill="#ede9fe"/>
+    <text x="14" y="19" fill="#5b21b6" font-size="12.5" font-weight="800">🧪 test/ConcesionariaTest.java</text>
+    <text x="14" y="44" fill="#4c1d95" font-size="10.8" font-weight="600">Pruebas Automáticas de Calidad:</text>
+    <text x="14" y="63" fill="#334155" font-size="10.3">• Verifica polimorfismo y gastos</text>
+    <text x="14" y="79" fill="#334155" font-size="10.3">• Prueba la Regla 0 Km vs Usado</text>
+    <text x="14" y="95" fill="#334155" font-size="10.3">• Prueba guardado/lectura CSV</text>
+    <text x="14" y="111" fill="#334155" font-size="10.3">• Verifica las 4 excepciones</text>
+  </g>
+
+  <!-- ==================== CONEXIONES ENTRE BLOQUES (FLECHAS) ==================== -->
+  <!-- Herencia: Automovil, Camioneta, Motocicleta -> Vehiculo -->
+  <path d="M 585 495 L 526 495" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowHollow)"/>
+  <rect x="529" y="468" width="52" height="20" rx="4" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="533" y="482" fill="#1d4ed8" font-size="9.5" font-weight="700">heredan</text>
+
+  <!-- Vehiculo implementa IDescriptibleDirectivo -->
+  <path d="M 280 398 L 280 375" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#arrowBlue)"/>
+
+  <!-- GestorConcesionaria -> MenuConsola -->
+  <path d="M 810 328 L 810 352" fill="none" stroke="#059669" stroke-width="2.2" marker-end="url(#arrowGreen)"/>
+
+  <!-- GestorConcesionaria -> ArchivoVehiculosPersistidor -->
+  <path d="M 903 770 L 915 770" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- ArchivoVehiculosPersistidor <-> datos/vehiculos.csv -->
+  <path d="M 1198 730 C 1235 730, 1230 350, 1270 350" fill="none" stroke="#d97706" stroke-width="3" marker-start="url(#arrowAmber)" marker-end="url(#arrowAmber)"/>
+
+  <!-- ArchivoVehiculosPersistidor -> datos/informe_directivos.txt -->
+  <path d="M 1198 830 C 1238 830, 1235 630, 1270 630" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrowPurple)"/>
+
+
+  <!-- ==================== SECCIÓN INFERIOR: PASO A PASO DEL ACCESO A DATOS ==================== -->
+  <rect x="20" y="926" width="1560" height="374" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="20" y="926" width="1560" height="46" rx="14" fill="#0f172a"/>
+  <rect x="20" y="952" width="1560" height="20" fill="#0f172a"/>
+  <text x="45" y="955" fill="#ffffff" font-size="16.5" font-weight="800">¿CÓMO FUNCIONA EL ACCESO A DATOS PASO A PASO? (EL VIAJE DE LA INFORMACIÓN SIN BASE DE DATOS)</text>
+
+  <!-- PASO 1 -->
+  <g transform="translate(40, 990)">
+    <rect x="0" y="0" width="288" height="290" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="18" fill="#2563eb"/>
+    <text x="27" y="38" fill="#ffffff" font-size="16" font-weight="800">1</text>
+    <text x="60" y="28" fill="#1e3a8a" font-size="13.5" font-weight="800">ENCENDIDO Y CARGA</text>
+    <text x="60" y="45" fill="#1d4ed8" font-size="11" font-weight="600">Del disco a la memoria RAM</text>
+    <line x1="16" y1="58" x2="272" y2="58" stroke="#bfdbfe"/>
+    <text x="16" y="78" fill="#1e293b" font-size="11.2">1. <tspan font-weight="700">Main</tspan> inicia el programa y busca</text>
+    <text x="28" y="94" fill="#1e293b" font-size="11.2">el archivo <tspan font-family="monospace" font-weight="700">datos/vehiculos.csv</tspan>.</text>
+    <text x="16" y="118" fill="#1e293b" font-size="11.2">2. <tspan font-weight="700">Si el archivo existe:</tspan></text>
+    <text x="28" y="134" fill="#334155" font-size="10.8"><tspan font-family="monospace">ArchivoVehiculosPersistidor</tspan> lee</text>
+    <text x="28" y="150" fill="#334155" font-size="10.8">línea por línea, separa por «<tspan font-weight="700">;</tspan>» y</text>
+    <text x="28" y="166" fill="#334155" font-size="10.8">reconstruye cada <tspan font-weight="700">Automovil</tspan>,</text>
+    <text x="28" y="182" fill="#334155" font-size="10.8"><tspan font-weight="700">Camioneta</tspan> o <tspan font-weight="700">Motocicleta</tspan>.</text>
+    <text x="16" y="206" fill="#1e293b" font-size="11.2">3. <tspan font-weight="700">Si NO existe (1ra vez):</tspan></text>
+    <text x="28" y="222" fill="#047857" font-size="10.8" font-weight="600">El Gestor crea automáticamente</text>
+    <text x="28" y="238" fill="#047857" font-size="10.8" font-weight="600">6 vehículos de ejemplo y crea el</text>
+    <text x="28" y="254" fill="#047857" font-size="10.8" font-weight="600">archivo CSV por primera vez.</text>
+  </g>
+
+  <path d="M 332 1135 L 348 1135" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- PASO 2 -->
+  <g transform="translate(352, 990)">
+    <rect x="0" y="0" width="288" height="290" rx="10" fill="#f0fdf4" stroke="#34d399" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="18" fill="#059669"/>
+    <text x="27" y="38" fill="#ffffff" font-size="16" font-weight="800">2</text>
+    <text x="60" y="28" fill="#064e3b" font-size="13.5" font-weight="800">DOBLE FILTRO DE CARGA</text>
+    <text x="60" y="45" fill="#047857" font-size="11" font-weight="600">Ningún dato inválido entra al sistema</text>
+    <line x1="16" y1="58" x2="272" y2="58" stroke="#a7f3d0"/>
+    <text x="16" y="78" fill="#1e293b" font-size="11.2"><tspan font-weight="700" fill="#047857">Filtro 1: ValidadorDataEntry</tspan></text>
+    <text x="16" y="95" fill="#334155" font-size="10.8">• Guía paso a paso al usuario.</text>
+    <text x="16" y="111" fill="#334155" font-size="10.8">• Si elige <tspan font-weight="700">NUEVO (0 Km)</tspan>, asigna 0 Km</text>
+    <text x="26" y="127" fill="#334155" font-size="10.8">automáticamente sin preguntar.</text>
+    <text x="16" y="143" fill="#334155" font-size="10.8">• Muestra solo carrocerías válidas</text>
+    <text x="26" y="159" fill="#334155" font-size="10.8">(ej: no permite un Auto "Furgón").</text>
+    <text x="16" y="185" fill="#1e293b" font-size="11.2"><tspan font-weight="700" fill="#1d4ed8">Filtro 2: Constructores y Setters</tspan></text>
+    <text x="16" y="202" fill="#334155" font-size="10.8">• El propio objeto <tspan font-family="monospace">Vehiculo</tspan> valida sus</text>
+    <text x="26" y="218" fill="#334155" font-size="10.8">reglas internas. Si algo falla, lanza</text>
+    <text x="26" y="234" fill="#be123c" font-size="10.5" font-family="monospace">DatosVehiculoInvalidosException</text>
+    <text x="26" y="250" fill="#334155" font-size="10.8">para proteger la integridad.</text>
+  </g>
+
+  <path d="M 644 1135 L 660 1135" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen)"/>
+
+  <!-- PASO 3 -->
+  <g transform="translate(664, 990)">
+    <rect x="0" y="0" width="288" height="290" rx="10" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="18" fill="#0284c7"/>
+    <text x="27" y="38" fill="#ffffff" font-size="16" font-weight="800">3</text>
+    <text x="60" y="28" fill="#0c4a6e" font-size="13.5" font-weight="800">GESTIÓN EN MEMORIA</text>
+    <text x="60" y="45" fill="#0369a1" font-size="11" font-weight="600">Lista ordenada y sin duplicados</text>
+    <line x1="16" y1="58" x2="272" y2="58" stroke="#bae6fd"/>
+    <text x="16" y="78" fill="#1e293b" font-size="11.2">Dentro de <tspan font-weight="700">GestorConcesionaria</tspan>:</text>
+    <text x="16" y="98" fill="#334155" font-size="10.8">• Todos los vehículos conviven en</text>
+    <text x="26" y="114" fill="#334155" font-size="10.8">una sola lista polimórfica:</text>
+    <text x="26" y="130" fill="#0369a1" font-size="10.5" font-family="monospace" font-weight="700">List&lt;Vehiculo&gt; inventario</text>
+    <text x="16" y="152" fill="#334155" font-size="10.8">• Antes de agregar, usa <tspan font-family="monospace">equals()</tspan> para</text>
+    <text x="26" y="168" fill="#334155" font-size="10.8">impedir códigos repetidos.</text>
+    <text x="16" y="190" fill="#334155" font-size="10.8">• Usa <tspan font-family="monospace">Collections.sort()</tspan> (<tspan font-family="monospace">compareTo</tspan>)</text>
+    <text x="26" y="206" fill="#334155" font-size="10.8">para mantener el listado ordenado</text>
+    <text x="26" y="222" fill="#334155" font-size="10.8">por <tspan font-weight="700">Marca → Modelo → Código</tspan>.</text>
+    <text x="16" y="244" fill="#334155" font-size="10.8">• Calcula gastos según cada subclase.</text>
+  </g>
+
+  <path d="M 956 1135 L 972 1135" fill="none" stroke="#d97706" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+
+  <!-- PASO 4 -->
+  <g transform="translate(976, 990)">
+    <rect x="0" y="0" width="288" height="290" rx="10" fill="#fffbeb" stroke="#fbbf24" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="18" fill="#d97706"/>
+    <text x="27" y="38" fill="#ffffff" font-size="16" font-weight="800">4</text>
+    <text x="60" y="28" fill="#78350f" font-size="13.5" font-weight="800">GUARDADO AUTOMÁTICO</text>
+    <text x="60" y="45" fill="#b45309" font-size="11" font-weight="600">Persistencia inmediata en CSV</text>
+    <line x1="16" y1="58" x2="272" y2="58" stroke="#fde68a"/>
+    <text x="16" y="78" fill="#1e293b" font-size="11.2">Ante cualquier Alta, Baja, Cambio o</text>
+    <text x="16" y="94" fill="#1e293b" font-size="11.2">al salir con Opción 0:</text>
+    <text x="16" y="116" fill="#334155" font-size="10.8">1. El Gestor llama a <tspan font-family="monospace" font-weight="700">guardarEnArchivo()</tspan>.</text>
+    <text x="16" y="138" fill="#334155" font-size="10.8">2. <tspan font-family="monospace">ArchivoVehiculosPersistidor</tspan> le</text>
+    <text x="28" y="154" fill="#334155" font-size="10.8">pide a cada vehículo su método</text>
+    <text x="28" y="170" fill="#b45309" font-size="10.5" font-family="monospace" font-weight="700">aRegistroArchivo()</text>
+    <text x="16" y="192" fill="#334155" font-size="10.8">3. Cada subclase arma su fila de</text>
+    <text x="28" y="208" fill="#334155" font-size="10.8">texto con sus columnas específicas</text>
+    <text x="28" y="224" fill="#334155" font-size="10.8">y se graba en <tspan font-family="monospace" font-weight="700">datos/vehiculos.csv</tspan></text>
+    <text x="28" y="240" fill="#059669" font-size="10.8" font-weight="700">¡Nada se pierde al cerrar!</text>
+  </g>
+
+  <path d="M 1268 1135 L 1284 1135" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#arrowPurple)"/>
+
+  <!-- PASO 5 -->
+  <g transform="translate(1288, 990)">
+    <rect x="0" y="0" width="272" height="290" rx="10" fill="#f5f3ff" stroke="#a78bfa" stroke-width="1.8"/>
+    <circle cx="32" cy="32" r="18" fill="#7c3aed"/>
+    <text x="27" y="38" fill="#ffffff" font-size="16" font-weight="800">5</text>
+    <text x="60" y="28" fill="#4c1d95" font-size="13.5" font-weight="800">INFORME DIRECTIVOS</text>
+    <text x="60" y="45" fill="#6d28d9" font-size="11" font-weight="600">Pantalla (Op. 1) y Texto (Op. 8)</text>
+    <line x1="16" y1="58" x2="256" y2="58" stroke="#ddd6fe"/>
+    <text x="16" y="78" fill="#1e293b" font-size="11.2">Usa el contrato <tspan font-family="monospace" font-weight="700">IDescriptibleDirectivo</tspan>:</text>
+    <text x="16" y="98" fill="#334155" font-size="10.8">• Recorre todos los vehículos sin</text>
+    <text x="26" y="114" fill="#334155" font-size="10.8">importar si son autos, camionetas</text>
+    <text x="26" y="130" fill="#334155" font-size="10.8">o motos (<tspan font-weight="700">Polimorfismo</tspan>).</text>
+    <text x="16" y="152" fill="#334155" font-size="10.8">• Extrae Marca, Modelo, Año, Color,</text>
+    <text x="26" y="168" fill="#334155" font-size="10.8">Carrocería/Tipo y Condición.</text>
+    <text x="16" y="190" fill="#334155" font-size="10.8">• Suma totales con clases <tspan font-weight="700">Wrapper</tspan></text>
+    <text x="26" y="206" fill="#334155" font-size="10.8">(<tspan font-family="monospace">Integer</tspan>) y exporta el cuadro a</text>
+    <text x="26" y="222" fill="#6d28d9" font-size="10.5" font-family="monospace" font-weight="700">datos/informe_directivos.txt</text>
+  </g>
+</svg>

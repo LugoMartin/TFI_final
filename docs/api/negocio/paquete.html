@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paquete negocio</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <strong>Concesionaria Multimarcas</strong>
+    <span>Referencia de la API · TFI Java</span>
+  </div>
+  <nav>
+    <a href="../index.html">Resumen</a>
+    <a href="../diseno/paquete.html">Paquete diseno</a>
+    <a href="paquete.html" class="activo">Paquete negocio</a>
+    <a href="../relaciones.html">Relaciones</a>
+    <a href="../arbol-jerarquia.html">Árbol de jerarquía</a>
+    <a href="../indice-general.html">Índice general</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h2>Paquetes</h2>
+<ul>
+<li><a href="../index.html">Resumen general</a></li>
+<li class="pkg"><span class="dot diseno"></span>diseno<span style="font-weight:400"> (20)</span></li>
+<li><ul>
+<li><a href="../diseno/Cliente.html">Cliente</a></li>
+<li><a href="../diseno/ClienteDuplicadoException.html">ClienteDuplicadoException</a></li>
+<li><a href="../diseno/ClienteNoEncontradoException.html">ClienteNoEncontradoException</a></li>
+<li><a href="../diseno/Color.html">Color</a></li>
+<li><a href="../diseno/ConcesionariaException.html">ConcesionariaException</a></li>
+<li><a href="../diseno/CondicionVehiculo.html">CondicionVehiculo</a></li>
+<li><a href="../diseno/DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></li>
+<li><a href="../diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
+<li><a href="../diseno/IDescriptibleDirectivo.html">IDescriptibleDirectivo</a></li>
+<li><a href="../diseno/IGestionConcesionaria.html">IGestionConcesionaria</a></li>
+<li><a href="../diseno/IPersistibleArchivo.html">IPersistibleArchivo</a></li>
+<li><a href="../diseno/Marca.html">Marca</a></li>
+<li><a href="../diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
+<li><a href="../diseno/TipoCarroceria.html">TipoCarroceria</a></li>
+<li><a href="../diseno/TipoMotocicleta.html">TipoMotocicleta</a></li>
+<li><a href="../diseno/Vehiculo.html">Vehiculo</a></li>
+<li><a href="../diseno/VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
+<li><a href="../diseno/VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
+<li><a href="../diseno/Venta.html">Venta</a></li>
+<li><a href="../diseno/VentaInvalidaException.html">VentaInvalidaException</a></li>
+</ul></li>
+<li class="pkg"><span class="dot negocio"></span>negocio<span style="font-weight:400"> (10)</span></li>
+<li><ul>
+<li><a href="ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a></li>
+<li><a href="ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a></li>
+<li><a href="ArchivoVentasPersistidor.html">ArchivoVentasPersistidor</a></li>
+<li><a href="Automovil.html">Automovil</a></li>
+<li><a href="Camioneta.html">Camioneta</a></li>
+<li><a href="GestorConcesionaria.html">GestorConcesionaria</a></li>
+<li><a href="Main.html">Main</a></li>
+<li><a href="MenuConsola.html">MenuConsola</a></li>
+<li><a href="Motocicleta.html">Motocicleta</a></li>
+<li><a href="ValidadorDataEntry.html">ValidadorDataEntry</a></li>
+</ul></li>
+</ul>
+<div class="extra"><h2>Referencia</h2><ul>
+<li><a href="../relaciones.html">Mapa de relaciones</a></li>
+<li><a href="../arbol-jerarquia.html">Árbol de jerarquía</a></li>
+<li><a href="../indice-general.html">Índice general</a></li>
+</ul></div>
+<div class="extra"><h2>Otros documentos</h2><ul>
+<li><a href="../../../explicacion/index.html">Explicación interactiva</a></li>
+<li><a href="../../../README.md">README técnico</a></li>
+<li><a href="../../../ayuda.md">Guía de uso</a></li>
+</ul></div>
+</aside>
+<main>
+
+<div class="miga"><a href="../index.html">Resumen</a> › Paquete</div>
+<h1>Paquete <code>negocio</code></h1>
+<div class="meta">
+  <span class="badge negocio">negocio</span>
+  <span class="badge tipo">10 tipos</span>
+</div>
+<p>Operacion diaria.</p>
+<table class="tabla compacta"><thead><tr>
+<th>Nombre</th><th>Tipo</th><th>Descripción</th>
+</tr></thead><tbody><tr><td><a href="ArchivoClientesPersistidor.html"><strong>ArchivoClientesPersistidor</strong></a></td><td>Clase</td><td>Implementacion concreta del contrato IPersistibleArchivo para almacenar y recuperar la coleccion de clientes en un archivo de texto estructurado (CSV), sin recurrir a motores de bases de datos.</td></tr><tr><td><a href="ArchivoVehiculosPersistidor.html"><strong>ArchivoVehiculosPersistidor</strong></a></td><td>Clase</td><td>Implementacion concreta del contrato IPersistibleArchivo en el paquete negocio encargada de almacenar y recuperar la coleccion de vehiculos en un archivo de texto estructurado (CSV), sin recurrir a motores de bases de datos.</td></tr><tr><td><a href="ArchivoVentasPersistidor.html"><strong>ArchivoVentasPersistidor</strong></a></td><td>Clase</td><td>Implementacion concreta del contrato IPersistibleArchivo para almacenar y recuperar el historial de ventas en un archivo de texto estructurado (CSV), sin recurrir a motores de bases de datos.</td></tr><tr><td><a href="Automovil.html"><strong>Automovil</strong></a></td><td>Clase</td><td>Clase concreta del paquete negocio que representa un Automovil dentro de la Concesionaria Multimarcas. </td></tr><tr><td><a href="Camioneta.html"><strong>Camioneta</strong></a></td><td>Clase</td><td>Clase concreta del paquete negocio que representa una Camioneta comercializada por la Concesionaria Multimarcas. </td></tr><tr><td><a href="GestorConcesionaria.html"><strong>GestorConcesionaria</strong></a></td><td>Clase</td><td>Clase de negocio principal encargada de gestionar la coleccion de vehiculos de la Concesionaria Multimarcas y coordinar su persistencia en archivos. </td></tr><tr><td><a href="Main.html"><strong>Main</strong></a></td><td>Clase</td><td>Punto de entrada principal de la aplicacion de Concesionaria Multimarcas. </td></tr><tr><td><a href="MenuConsola.html"><strong>MenuConsola</strong></a></td><td>Clase</td><td>Controlador de interaccion por consola del paquete negocio. </td></tr><tr><td><a href="Motocicleta.html"><strong>Motocicleta</strong></a></td><td>Clase</td><td>Clase concreta del paquete negocio que modela una Motocicleta dentro de la Concesionaria Multimarcas. </td></tr><tr><td><a href="ValidadorDataEntry.html"><strong>ValidadorDataEntry</strong></a></td><td>Clase</td><td>Componente utilitario del paquete negocio especializado en los controles de entrada de datos por consola (&quot;data-entry&quot;). </td></tr></tbody></table>
+
+<div class="pie">
+  Documentación generada a partir de los fuentes en <code>src/</code> ·
+  <code>python3 tools/generar-docs-api.py</code> · Concesionaria Multimarcas TFI
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase Cliente</title>
+<link rel="stylesheet" href="../estilos.css">
+</head>
+<body>
+<header class="barra">
+  <div class="marca">
+    <strong>Concesionaria Multimarcas</strong>
+    <span>Referencia de la API · TFI Java</span>
+  </div>
+  <nav>
+    <a href="../index.html">Resumen</a>
+    <a href="paquete.html" class="activo">Paquete diseno</a>
+    <a href="../negocio/paquete.html">Paquete negocio</a>
+    <a href="../relaciones.html">Relaciones</a>
+    <a href="../arbol-jerarquia.html">Árbol de jerarquía</a>
+    <a href="../indice-general.html">Índice general</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h2>Paquetes</h2>
+<ul>
+<li><a href="../index.html">Resumen general</a></li>
+<li class="pkg"><span class="dot diseno"></span>diseno<span style="font-weight:400"> (20)</span></li>
+<li><ul>
+<li><a href="Cliente.html" class="activo">Cliente</a></li>
+<li><a href="ClienteDuplicadoException.html">ClienteDuplicadoException</a></li>
+<li><a href="ClienteNoEncontradoException.html">ClienteNoEncontradoException</a></li>
+<li><a href="Color.html">Color</a></li>
+<li><a href="ConcesionariaException.html">ConcesionariaException</a></li>
+<li><a href="CondicionVehiculo.html">CondicionVehiculo</a></li>
+<li><a href="DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></li>
+<li><a href="DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
+<li><a href="IDescriptibleDirectivo.html">IDescriptibleDirectivo</a></li>
+<li><a href="IGestionConcesionaria.html">IGestionConcesionaria</a></li>
+<li><a href="IPersistibleArchivo.html">IPersistibleArchivo</a></li>
+<li><a href="Marca.html">Marca</a></li>
+<li><a href="PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
+<li><a href="TipoCarroceria.html">TipoCarroceria</a></li>
+<li><a href="TipoMotocicleta.html">TipoMotocicleta</a></li>
+<li><a href="Vehiculo.html">Vehiculo</a></li>
+<li><a href="VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
+<li><a href="VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
+<li><a href="Venta.html">Venta</a></li>
+<li><a href="VentaInvalidaException.html">VentaInvalidaException</a></li>
+</ul></li>
+<li class="pkg"><span class="dot negocio"></span>negocio<span style="font-weight:400"> (10)</span></li>
+<li><ul>
+<li><a href="../negocio/ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a></li>
+<li><a href="../negocio/ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a></li>
+<li><a href="../negocio/ArchivoVentasPersistidor.html">ArchivoVentasPersistidor</a></li>
+<li><a href="../negocio/Automovil.html">Automovil</a></li>
+<li><a href="../negocio/Camioneta.html">Camioneta</a></li>
+<li><a href="../negocio/GestorConcesionaria.html">GestorConcesionaria</a></li>
+<li><a href="../negocio/Main.html">Main</a></li>
+<li><a href="../negocio/MenuConsola.html">MenuConsola</a></li>
+<li><a href="../negocio/Motocicleta.html">Motocicleta</a></li>
+<li><a href="../negocio/ValidadorDataEntry.html">ValidadorDataEntry</a></li>
+</ul></li>
+</ul>
+<div class="extra"><h2>Referencia</h2><ul>
+<li><a href="../relaciones.html">Mapa de relaciones</a></li>
+<li><a href="../arbol-jerarquia.html">Árbol de jerarquía</a></li>
+<li><a href="../indice-general.html">Índice general</a></li>
+</ul></div>
+<div class="extra"><h2>Otros documentos</h2><ul>
+<li><a href="../../../explicacion/index.html">Explicación interactiva</a></li>
+<li><a href="../../../README.md">README técnico</a></li>
+<li><a href="../../../ayuda.md">Guía de uso</a></li>
+</ul></div>
+</aside>
+<main>
+
+<div class="miga"><a href="../index.html">Resumen</a> ›
+<a href="paquete.html">diseno</a> › Cliente</div>
+<h1>Cliente</h1>
+<div class="meta">
+  <span class="badge diseno">diseno</span>
+  <span class="badge tipo">Clase</span>
+</div>
+<div class="firma">public class Cliente implements Serializable, Comparable&lt;Cliente&gt;</div>
+<p>Entidad que modela a un cliente de la Concesionaria Multimarcas, ya sea comprador
+de una unidad o particular que entrega un usado como parte de pago.</p>
+<p>Cumple el esquema <b>Diseno vs. Negocio</b> (paquete <code>diseno</code>) y el patron
+<b>JavaBean / POJO</b>: atributos privados, constructor vacio publico, constructores
+parametrizados, metodos accesores, <code>Serializable</code> y sobreescritura de
+<a href="#metodo-equals">equals</a>, <a href="#metodo-hashcode">hashCode</a> y <a href="#metodo-tostring">toString</a>.</p>
+<p style="font-size:.82rem;color:var(--muted)">Autor: Concesionaria Multimarcas TFI · Versión: 1.0</p>
+
+<h2>Jerarquía de clases</h2>
+<div class="diagrama"><ul class="arbol"><li><code>java.lang.Object</code><ul><li><a href="Cliente.html">diseno.Cliente</a></li></ul></li></ul></div>
+
+<h2>Relaciones</h2>
+<div class="relaciones"><div style="margin:8px 0"><strong>Implementa:</strong> <code>Serializable</code>, <code>Comparable&lt;Cliente&gt;</code></div><div style="margin:8px 0"><strong>Aparece en campos de:</strong> <a class="chip negocio" href="../negocio/GestorConcesionaria.html">GestorConcesionaria</a></div><div style="margin:8px 0"><strong>Es usada por:</strong> <a class="chip diseno" href="IGestionConcesionaria.html">IGestionConcesionaria</a>, <a class="chip negocio" href="../negocio/ArchivoClientesPersistidor.html">ArchivoClientesPersistidor</a>, <a class="chip negocio" href="../negocio/GestorConcesionaria.html">GestorConcesionaria</a></div><div style="margin:8px 0"><strong>Crea instancias de:</strong> <a class="chip diseno" href="DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></div><div style="margin:8px 0"><strong>Lanza:</strong> <a class="chip diseno" href="DatosClienteInvalidosException.html">DatosClienteInvalidosException</a></div></div>
+
+
+<h2>Resumen de campos</h2>
+<table class="tabla"><thead><tr><th>Tipo</th><th>Campo</th><th>Descripción</th></tr></thead>
+<tbody><tr><td>public static final Integer</td><td><a href="#campo-digitos-minimos-dni"><strong>DIGITOS_MINIMOS_DNI</strong></a></td><td>Cantidad minima de digitos admitida para el DNI.</td></tr><tr><td>public static final Integer</td><td><a href="#campo-digitos-maximos-dni"><strong>DIGITOS_MAXIMOS_DNI</strong></a></td><td>Cantidad maxima de digitos admitida para el DNI.</td></tr><tr><td>private String</td><td><a href="#campo-dni"><strong>dni</strong></a></td><td>Documento nacional de identidad normalizado (solo digitos, clave unica).</td></tr><tr><td>private String</td><td><a href="#campo-nombre"><strong>nombre</strong></a></td><td>Nombre de pila del cliente.</td></tr><tr><td>private String</td><td><a href="#campo-apellido"><strong>apellido</strong></a></td><td>Apellido del cliente.</td></tr><tr><td>private String</td><td><a href="#campo-telefono"><strong>telefono</strong></a></td><td>Telefono de contacto normalizado.</td></tr><tr><td>private String</td><td><a href="#campo-email"><strong>email</strong></a></td><td>Correo electronico de contacto.</td></tr><tr><td>private String</td><td><a href="#campo-direccion"><strong>direccion</strong></a></td><td>Direccion declarada por el cliente.</td></tr></tbody></table>
+
+<h2>Resumen de constructores</h2>
+<table class="tabla"><thead><tr><th>Constructor</th><th>Descripción</th></tr></thead>
+<tbody><tr><td><a href="#constructor-cliente"><strong>Cliente</strong></a>()</td><td>Constructor por defecto sin argumentos requerido por la especificacion JavaBean.</td></tr><tr><td><a href="#constructor-cliente-2"><strong>Cliente</strong></a>(String dni, String nombre, String apellido, String telefono, String email, String direccion)</td><td>Constructor completo de un cliente.</td></tr></tbody></table>
+
+<h2>Resumen de métodos</h2>
+<table class="tabla"><thead><tr>
+<th>Tipo de retorno</th><th>Método</th><th>Descripción</th>
+</tr></thead><tbody><tr><td>String</td><td><a href="#metodo-getdni"><strong>getDni</strong></a>()</td><td>Obtiene el DNI normalizado del cliente.</td></tr><tr><td>void</td><td><a href="#metodo-setdni"><strong>setDni</strong></a>(String dni)</td><td>Establece el DNI del cliente admitiendo puntos y espacios como separadores, normalizando el valor a solo digitos.</td></tr><tr><td>String</td><td><a href="#metodo-getnombre"><strong>getNombre</strong></a>()</td><td>Obtiene el nombre de pila del cliente.</td></tr><tr><td>void</td><td><a href="#metodo-setnombre"><strong>setNombre</strong></a>(String nombre)</td><td>Establece el nombre de pila del cliente.</td></tr><tr><td>String</td><td><a href="#metodo-getapellido"><strong>getApellido</strong></a>()</td><td>Obtiene el apellido del cliente.</td></tr><tr><td>void</td><td><a href="#metodo-setapellido"><strong>setApellido</strong></a>(String apellido)</td><td>Establece el apellido del cliente.</td></tr><tr><td>String</td><td><a href="#metodo-gettelefono"><strong>getTelefono</strong></a>()</td><td>Obtiene el telefono de contacto del cliente.</td></tr><tr><td>void</td><td><a href="#metodo-settelefono"><strong>setTelefono</strong></a>(String telefono)</td><td>Establece el telefono de contacto admitiendo espacios, guiones, parentesis y el prefijo &#x27;+&#x27; .</td></tr><tr><td>String</td><td><a href="#metodo-getemail"><strong>getEmail</strong></a>()</td><td>Obtiene el correo electronico del cliente.</td></tr><tr><td>void</td><td><a href="#metodo-setemail"><strong>setEmail</strong></a>(String email)</td><td>Establece el correo electronico validando su forma basica (usuario@dominio.ext).</td></tr><tr><td>String</td><td><a href="#metodo-getdireccion"><strong>getDireccion</strong></a>()</td><td>Obtiene la direccion declarada por el cliente.</td></tr><tr><td>void</td><td><a href="#metodo-setdireccion"><strong>setDireccion</strong></a>(String direccion)</td><td>Establece la direccion declarada por el cliente.</td></tr><tr><td>String</td><td><a href="#metodo-obtenerapellidonombre"><strong>obtenerApellidoNombre</strong></a>()</td><td>Devuelve el nombre completo en formato &quot;Apellido, Nombre&quot; para informes y comprobantes.</td></tr><tr><td>String</td><td><a href="#metodo-validartextoobligatorio"><strong>validarTextoObligatorio</strong></a>(String valor, String etiqueta)</td><td>Valida un texto obligatorio y rechaza el caracter separador de archivos.</td></tr><tr><td>String</td><td><a href="#metodo-aregistroarchivo"><strong>aRegistroArchivo</strong></a>()</td><td>Serializa el cliente en una linea CSV para su almacenamiento en archivo.</td></tr><tr><td>Cliente</td><td><a href="#metodo-desderegistroarchivo"><strong>desdeRegistroArchivo</strong></a>(String linea)</td><td>Reconstruye un cliente a partir de una linea CSV.</td></tr><tr><td>int</td><td><a href="#metodo-compareto"><strong>compareTo</strong></a>(Cliente otro)</td><td>Compara dos clientes por apellido, nombre y DNI para su ordenamiento natural.</td></tr><tr><td>boolean</td><td><a href="#metodo-equals"><strong>equals</strong></a>(Object obj)</td><td>Dos clientes son iguales cuando comparten el mismo DNI normalizado.</td></tr><tr><td>int</td><td><a href="#metodo-hashcode"><strong>hashCode</strong></a>()</td><td>Hash coherente con #equals(Object).</td></tr><tr><td>String</td><td><a href="#metodo-tostring"><strong>toString</strong></a>()</td><td>Representacion textual completa del cliente.</td></tr></tbody></table>
+<h2>Detalle de campos</h2><div class="detalle" id="campo-digitos-minimos-dni"><div class="firma-mini"><span class="kw">public</span> <span class="kw">static</span> <span class="kw">final</span> Integer <span class="nombre">DIGITOS_MINIMOS_DNI</span> <span class="kw">=</span> Integer.valueOf(7)</div><p>Cantidad minima de digitos admitida para el DNI.</p></div><div class="detalle" id="campo-digitos-maximos-dni"><div class="firma-mini"><span class="kw">public</span> <span class="kw">static</span> <span class="kw">final</span> Integer <span class="nombre">DIGITOS_MAXIMOS_DNI</span> <span class="kw">=</span> Integer.valueOf(8)</div><p>Cantidad maxima de digitos admitida para el DNI.</p></div><div class="detalle" id="campo-dni"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">dni</span></div><p>Documento nacional de identidad normalizado (solo digitos, clave unica).</p></div><div class="detalle" id="campo-nombre"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">nombre</span></div><p>Nombre de pila del cliente.</p></div><div class="detalle" id="campo-apellido"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">apellido</span></div><p>Apellido del cliente.</p></div><div class="detalle" id="campo-telefono"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">telefono</span></div><p>Telefono de contacto normalizado.</p></div><div class="detalle" id="campo-email"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">email</span></div><p>Correo electronico de contacto.</p></div><div class="detalle" id="campo-direccion"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">direccion</span></div><p>Direccion declarada por el cliente.</p></div><h2>Detalle de constructores</h2><div class="detalle" id="constructor-cliente"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Cliente</span>()</div><p>Constructor por defecto sin argumentos requerido por la especificacion JavaBean.</p></div><div class="detalle" id="constructor-cliente-2"><div class="firma-mini"><span class="kw">public</span> <span class="nombre">Cliente</span>(String dni, String nombre, String apellido, String telefono, String email, String direccion) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Constructor completo de un cliente.</p><dl class="datos"><dt>Parámetro</dt><dd><code>dni</code> — documento nacional de identidad (se normaliza a solo digitos)</dd><dt>Parámetro</dt><dd><code>nombre</code> — nombre de pila</dd><dt>Parámetro</dt><dd><code>apellido</code> — apellido</dd><dt>Parámetro</dt><dd><code>telefono</code> — telefono de contacto</dd><dt>Parámetro</dt><dd><code>email</code> — correo electronico de contacto</dd><dt>Parámetro</dt><dd><code>direccion</code> — direccion declarada</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si algun dato incumple las invariantes del dominio</dd></dl></div><h2>Detalle de métodos</h2><div class="detalle" id="metodo-getdni"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getDni</span>()</div><p>Obtiene el DNI normalizado del cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>DNI compuesto unicamente por digitos</dd></dl></div><div class="detalle" id="metodo-setdni"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setDni</span>(String dni) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Establece el DNI del cliente admitiendo puntos y espacios como separadores,
+normalizando el valor a solo digitos.</p><dl class="datos"><dt>Parámetro</dt><dd><code>dni</code> — documento nacional de identidad</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si el DNI no posee entre 7 y 8 digitos</dd></dl></div><div class="detalle" id="metodo-getnombre"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getNombre</span>()</div><p>Obtiene el nombre de pila del cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>nombre</dd></dl></div><div class="detalle" id="metodo-setnombre"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setNombre</span>(String nombre) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Establece el nombre de pila del cliente.</p><dl class="datos"><dt>Parámetro</dt><dd><code>nombre</code> — nombre no vacio</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si el nombre es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-getapellido"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getApellido</span>()</div><p>Obtiene el apellido del cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>apellido</dd></dl></div><div class="detalle" id="metodo-setapellido"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setApellido</span>(String apellido) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Establece el apellido del cliente.</p><dl class="datos"><dt>Parámetro</dt><dd><code>apellido</code> — apellido no vacio</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si el apellido es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-gettelefono"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getTelefono</span>()</div><p>Obtiene el telefono de contacto del cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>telefono</dd></dl></div><div class="detalle" id="metodo-settelefono"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setTelefono</span>(String telefono) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Establece el telefono de contacto admitiendo espacios, guiones, parentesis y el prefijo &#x27;+&#x27; .</p><dl class="datos"><dt>Parámetro</dt><dd><code>telefono</code> — telefono de contacto</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si el telefono no posee entre 6 y 15 digitos</dd></dl></div><div class="detalle" id="metodo-getemail"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getEmail</span>()</div><p>Obtiene el correo electronico del cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>email</dd></dl></div><div class="detalle" id="metodo-setemail"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setEmail</span>(String email) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Establece el correo electronico validando su forma basica (usuario@dominio.ext).</p><dl class="datos"><dt>Parámetro</dt><dd><code>email</code> — correo electronico de contacto</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si el correo no respeta el formato esperado</dd></dl></div><div class="detalle" id="metodo-getdireccion"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">getDireccion</span>()</div><p>Obtiene la direccion declarada por el cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>direccion</dd></dl></div><div class="detalle" id="metodo-setdireccion"><div class="firma-mini"><span class="kw">public</span> void <span class="nombre">setDireccion</span>(String direccion) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Establece la direccion declarada por el cliente.</p><dl class="datos"><dt>Parámetro</dt><dd><code>direccion</code> — direccion no vacia</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si la direccion es nula, vacia o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-obtenerapellidonombre"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">obtenerApellidoNombre</span>()</div><p>Devuelve el nombre completo en formato &quot;Apellido, Nombre&quot; para informes y comprobantes.</p><dl class="datos"><dt>Devuelve</dt><dd>nombre completo ordenado por apellido</dd></dl></div><div class="detalle" id="metodo-validartextoobligatorio"><div class="firma-mini"><span class="kw">private</span> String <span class="nombre">validarTextoObligatorio</span>(String valor, String etiqueta) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Valida un texto obligatorio y rechaza el caracter separador de archivos.</p><dl class="datos"><dt>Parámetro</dt><dd><code>valor</code> — texto a validar</dd><dt>Parámetro</dt><dd><code>etiqueta</code> — nombre del campo para el mensaje de error</dd><dt>Devuelve</dt><dd>texto sin espacios extremos</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si el texto es nulo, vacio o contiene &#x27;;&#x27;</dd></dl></div><div class="detalle" id="metodo-aregistroarchivo"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">aRegistroArchivo</span>()</div><p>Serializa el cliente en una linea CSV para su almacenamiento en archivo.</p><dl class="datos"><dt>Devuelve</dt><dd>registro separado por punto y coma (<code>;</code>)</dd></dl></div><div class="detalle" id="metodo-desderegistroarchivo"><div class="firma-mini"><span class="kw">public</span> <span class="kw">static</span> Cliente <span class="nombre">desdeRegistroArchivo</span>(String linea) <span class="kw">throws</span> DatosClienteInvalidosException</div><p>Reconstruye un cliente a partir de una linea CSV.</p><dl class="datos"><dt>Parámetro</dt><dd><code>linea</code> — registro separado por punto y coma</dd><dt>Devuelve</dt><dd>instancia de <a href="Cliente.html">Cliente</a> validada</dd><dt>Lanza</dt><dd><code>DatosClienteInvalidosException</code> — si la cantidad de campos o los valores son invalidos</dd></dl></div><div class="detalle" id="metodo-compareto"><div class="firma-mini"><span class="kw">public</span> int <span class="nombre">compareTo</span>(Cliente otro)</div><p>Compara dos clientes por apellido, nombre y DNI para su ordenamiento natural.</p><dl class="datos"><dt>Parámetro</dt><dd><code>otro</code> — otro cliente con el cual comparar</dd><dt>Devuelve</dt><dd>valor negativo, cero o positivo segun el orden natural</dd></dl></div><div class="detalle" id="metodo-equals"><div class="firma-mini"><span class="kw">public</span> boolean <span class="nombre">equals</span>(Object obj)</div><p>Dos clientes son iguales cuando comparten el mismo DNI normalizado.</p><dl class="datos"><dt>Parámetro</dt><dd><code>obj</code> — objeto a comparar</dd><dt>Devuelve</dt><dd><code>true</code> si ambos representan el mismo documento</dd></dl></div><div class="detalle" id="metodo-hashcode"><div class="firma-mini"><span class="kw">public</span> int <span class="nombre">hashCode</span>()</div><p>Hash coherente con <a href="#metodo-equals">equals</a>.</p><dl class="datos"><dt>Devuelve</dt><dd>codigo hash calculado a partir del DNI</dd></dl></div><div class="detalle" id="metodo-tostring"><div class="firma-mini"><span class="kw">public</span> String <span class="nombre">toString</span>()</div><p>Representacion textual completa del cliente.</p><dl class="datos"><dt>Devuelve</dt><dd>ficha del cliente</dd></dl></div>
+
+<div class="pie">
+  Documentación generada a partir de los fuentes en <code>src/</code> ·
+  <code>python3 tools/generar-docs-api.py</code> · Concesionaria Multimarcas TFI
+</div>
+</main>
+</div>
+</body>
+</html>

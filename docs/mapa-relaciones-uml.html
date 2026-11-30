@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de relaciones · Concesionaria TFI</title>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --line:#cbd5e1;
+    --diseno:#2563eb; --diseno-soft:#eff6ff; --diseno-line:#bfdbfe;
+    --negocio:#059669; --negocio-soft:#ecfdf5; --negocio-line:#a7f3d0;
+    --paper:#f1f5f9;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:
+      radial-gradient(1200px 500px at 10% -10%, #dbeafe 0%, transparent 55%),
+      radial-gradient(900px 420px at 100% 0%, #d1fae5 0%, transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px 72px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#e2e8f0;padding:1px 5px;border-radius:5px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 26px;max-width:900px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#1d4ed8}
+  .eyebrow::before{content:"";width:26px;height:2px;background:linear-gradient(90deg,#2563eb,#059669);border-radius:2px}
+  h1{margin:0 0 14px;font-size:clamp(30px,4.2vw,50px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+  h1 span{background:linear-gradient(90deg,#2563eb 15%,#059669 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{margin:0;max-width:76ch;font-size:16.5px;color:#334155}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .pill{border:1px solid #cbd5e1;background:rgba(255,255,255,.8);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:650;color:#334155}
+  .pill b{color:#0f172a}
+
+  /* ---------- Blocks ---------- */
+  section.block{margin-top:34px}
+  .block-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:12px;flex-wrap:wrap}
+  h2{margin:0;font-size:23px;letter-spacing:-.02em}
+  .block-head p{margin:2px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+  .panel{background:#fff;border:1px solid #dbe3ee;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.07);overflow:hidden}
+
+  /* ---------- Legend ---------- */
+  .legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:18px}
+  .legend-card{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #dbe3ee;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:650;color:#334155;box-shadow:0 3px 10px rgba(15,23,42,.04)}
+  .legend-card svg{flex:none}
+  .swatches{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:#334155}
+  .swatch{display:inline-flex;align-items:center;gap:7px}
+  .swatch i{width:14px;height:14px;border-radius:4px;border:1px solid}
+  .swatch.d i{background:var(--diseno-soft);border-color:var(--diseno-line)}
+  .swatch.n i{background:var(--negocio-soft);border-color:var(--negocio-line)}
+
+  /* ---------- Map ---------- */
+  .map-frame{overflow-x:auto;background:linear-gradient(180deg,#fbfdff,#f8fafc)}
+  .map-frame svg{display:block;width:1540px;max-width:none;height:auto}
+  .map-hint{margin:0;padding:9px 16px;border-top:1px solid #e2e8f0;background:#f8fafc;font-size:11.5px;color:#64748b}
+  @media print{.map-frame svg{width:100%}}
+  .zone-label{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .zone-sub{font-size:10.5px;font-weight:600;letter-spacing:.02em}
+  .edge{fill:none;stroke:#475569;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .edge.realization,.edge.dependency{stroke-dasharray:7 5}
+  .edge.comp{stroke-width:1.9}
+  .elabel{font-size:10.5px;fill:#475569;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+  .emult{font-size:10px;fill:#64748b;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+
+  /* ---------- Class cards inside foreignObject ---------- */
+  .node{height:100%;width:100%;background:#fff;border:1px solid var(--node-line);
+    border-top:4px solid var(--node-accent);border-radius:10px;padding:9px 11px;
+    box-shadow:0 3px 10px rgba(15,23,42,.10);overflow:hidden;color:var(--ink)}
+  .node.diseno{--node-accent:var(--diseno);--node-line:var(--diseno-line)}
+  .node.negocio{--node-accent:var(--negocio);--node-line:var(--negocio-line)}
+  .node .tag{font-size:8.8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--node-accent);line-height:1.25}
+  .node .title{font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:1px 0 5px}
+  .node .body{font-size:10.3px;line-height:1.38;color:#334155}
+  .node .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .node .m b{color:#0f172a;font-weight:700}
+  .node .sep{border-top:1px solid #e2e8f0;margin:4px 0}
+  .node .note{margin-top:5px;padding-top:4px;border-top:1px dashed #cbd5e1;font-size:9.3px;line-height:1.28;color:#64748b}
+  .node .note b{color:#475569}
+  .node.compact .title{font-size:12.5px;margin-bottom:3px}
+  .node.compact .body{font-size:9.6px;line-height:1.32}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:720px}
+  th{text-align:left;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#64748b;padding:14px 18px;border-bottom:1px solid #e2e8f0;background:#f8fafc;position:sticky;top:0}
+  td{padding:12px 18px;border-bottom:1px solid #edf2f7;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td code{white-space:nowrap}
+  .tag-d{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#1d4ed8;background:#dbeafe;border-radius:999px;padding:2px 8px}
+  .tag-n{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#047857;background:#d1fae5;border-radius:999px;padding:2px 8px}
+  .rel{font-weight:700;color:#334155;white-space:nowrap}
+
+  /* ---------- Cards / grids ---------- */
+  .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .mini{background:#fff;border:1px solid #dbe3ee;border-radius:14px;padding:16px 18px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+  .mini h3{margin:0 0 8px;font-size:15px}
+  .mini p{margin:0;font-size:13.5px;color:#475569}
+  .mini ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:#475569}
+  .mini li+li{margin-top:4px}
+  .k{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#64748b;margin-bottom:4px}
+  .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .flow .step{background:#f8fafc;border:1px solid #dbe3ee;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:650;color:#334155}
+  .flow .step b{color:#0f172a}
+  .flow .arr{color:#94a3b8;font-weight:800}
+  .foot{margin-top:30px;color:#64748b;font-size:12.5px;text-align:center}
+
+  @media(max-width:860px){
+    .wrap{padding:0 16px 56px}
+    .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid-2{grid-template-columns:1fr}
+    .hero{padding-top:36px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">TFI · Concesionaria Multimarcas</p>
+    <h1>Mapa de relaciones <span>diseño ↔ negocio</span></h1>
+    <p class="lead">Lectura UML de las 30 clases de <code>tfi/src</code>: qué contratos viven en <b>diseno</b>, quién los implementa en <b>negocio</b> y cómo se conectan el modelo, los servicios y la persistencia en archivos.</p>
+    <div class="meta">
+      <span class="pill"><b>20</b> tipos en <code>diseno</code></span>
+      <span class="pill"><b>10</b> clases en <code>negocio</code></span>
+      <span class="pill">Fuente: solo <code>src/</code></span>
+      <span class="pill">UML 2 · notación de clases</span>
+    </div>
+
+    <div class="legend" aria-label="Leyenda de relaciones">
+      <div class="legend-card">
+        <svg width="46" height="14" viewBox="0 0 46 14"><line x1="1" y1="7" x2="33" y2="7" stroke="#475569" stroke-width="1.7"/><path d="M33,1 L45,7 L33,13 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></svg>
+        Herencia
+      </div>
+      <div class="legend-card">
+        <svg width="46" height="14" viewBox="0 0 46 14"><line x1="1" y1="7" x2="33" y2="7" stroke="#475569" stroke-width="1.7" stroke-dasharray="6 4"/><path d="M33,1 L45,7 L33,13 Z" fill="#fff" stroke="#475569" stroke-width="1.5"/></svg>
+        Realización
+      </div>
+      <div class="legend-card">
+        <svg width="46" height="14" viewBox="0 0 46 14"><path d="M2,7 L12,2 L22,7 L12,12 Z" fill="#475569"/><line x1="22" y1="7" x2="45" y2="7" stroke="#475569" stroke-width="1.7"/></svg>
+        Composición
+      </div>
+      <div class="legend-card">
+        <svg width="46" height="14" viewBox="0 0 46 14"><line x1="1" y1="7" x2="45" y2="7" stroke="#475569" stroke-width="1.7" stroke-dasharray="6 4"/><path d="M33,2 L45,7 L33,12" fill="none" stroke="#475569" stroke-width="1.7"/></svg>
+        Dependencia
+      </div>
+    </div>
+    <div class="swatches">
+      <span class="swatch d"><i></i> <b>diseno</b> · modelo, contratos, enumeraciones y excepciones</span>
+      <span class="swatch n"><i></i> <b>negocio</b> · implementaciones, servicios, UI y persistencia</span>
+    </div>
+  </header>
+
+  <!-- ================= MAPA GENERAL ================= -->
+  <section class="block" id="mapa">
+    <div class="block-head">
+      <div>
+        <h2>Mapa general</h2>
+        <p>Las flechas cruzan la frontera entre capas: todo lo que <b>negocio</b> implementa o utiliza nace como contrato o modelo en <b>diseno</b>.</p>
+      </div>
+      <span class="pill">Vista completa · 16 tipos centrales</span>
+    </div>
+
+    <div class="panel">
+      <div class="map-frame">
+        <svg viewBox="0 0 1540 1180" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg">
+          <title id="mapTitle">Mapa UML de relaciones entre las capas diseño y negocio</title>
+          <desc id="mapDesc">Vehiculo y las interfaces de diseño son implementados o extendidos por clases de negocio; GestorConcesionaria compone el modelo y usa tres persistidores.</desc>
+          <defs>
+            <marker id="tri" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="14" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0,0 L13,6 L0,12 Z" fill="#fff" stroke="#475569" stroke-width="1.4"/>
+            </marker>
+            <marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M1,1 L11,6 L1,11" fill="none" stroke="#475569" stroke-width="1.7"/>
+            </marker>
+            <marker id="diamond" viewBox="0 0 16 12" refX="1" refY="6" markerWidth="16" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M1,6 L8,1 L15,6 L8,11 Z" fill="#475569" stroke="#475569" stroke-width="1"/>
+            </marker>
+          </defs>
+
+          <!-- Zonas -->
+          <rect x="20" y="40" width="1450" height="470" rx="22" fill="#eff6ff" stroke="#bfdbfe" stroke-dasharray="6 6"/>
+          <text class="zone-label" x="42" y="68" fill="#1d4ed8">Diseño</text>
+          <text class="zone-sub" x="112" y="68" fill="#3b82f6">modelo · contratos · enumeraciones</text>
+          <rect x="20" y="540" width="1450" height="610" rx="22" fill="#ecfdf5" stroke="#a7f3d0" stroke-dasharray="6 6"/>
+          <text class="zone-label" x="42" y="568" fill="#047857">Negocio</text>
+          <text class="zone-sub" x="126" y="568" fill="#10b981">implementaciones · servicios · UI · persistencia</text>
+
+          <!-- Relaciones -->
+          <g aria-hidden="true">
+            <!-- generalización: subclases -> Vehiculo -->
+            <path class="edge" d="M170 580 L400 500" marker-end="url(#tri)"/>
+            <path class="edge" d="M420 580 L450 500" marker-end="url(#tri)"/>
+            <path class="edge" d="M670 580 L500 500" marker-end="url(#tri)"/>
+
+            <!-- realización: Vehiculo -> IDescriptibleDirectivo -->
+            <path class="edge realization" d="M450 230 V190" marker-end="url(#tri)"/>
+            <text class="elabel" x="462" y="214" text-anchor="start">«realiza»</text>
+
+            <!-- realización: Gestor -> IGestionConcesionaria -->
+            <path class="edge realization" d="M1100 620 H1185 V210 H770 V190" marker-end="url(#tri)"/>
+            <text class="elabel" x="930" y="202" text-anchor="middle">«realiza»</text>
+
+            <!-- realización: 3 persistidores -> IPersistibleArchivo -->
+            <path class="edge realization" d="M1460 645 H1490 V130 H1420" marker-end="url(#tri)"/>
+            <path class="edge realization" d="M1460 755 H1490"/>
+            <path class="edge realization" d="M1460 865 H1490"/>
+            <text class="elabel" x="1500" y="590" text-anchor="middle">×3</text>
+
+            <!-- composición: Gestor -> modelo -->
+            <path class="edge comp" d="M820 700 V480 H580" marker-start="url(#diamond)"/>
+            <text class="elabel" x="690" y="471" text-anchor="middle">inventario 0..*</text>
+            <path class="edge comp" d="M850 580 V520 H800 V410" marker-start="url(#diamond)"/>
+            <text class="elabel" x="903" y="512" text-anchor="start">clientes 0..*</text>
+            <path class="edge comp" d="M1020 580 V440" marker-start="url(#diamond)"/>
+            <text class="elabel" x="1032" y="505" text-anchor="start">ventas 0..*</text>
+
+            <!-- dependencia: Gestor usa los 3 persistidores -->
+            <path class="edge dependency" d="M1100 700 H1160"/>
+            <path class="edge dependency" d="M1160 645 V865"/>
+            <path class="edge dependency" d="M1160 645 H1220" marker-end="url(#open)"/>
+            <path class="edge dependency" d="M1160 755 H1220" marker-end="url(#open)"/>
+            <path class="edge dependency" d="M1160 865 H1220" marker-end="url(#open)"/>
+            <text class="elabel" x="1160" y="893" text-anchor="middle">«usa» 3 persistidores</text>
+
+            <!-- asociación: Menu -> Gestor -->
+            <path class="edge" d="M960 950 V880" marker-end="url(#open)"/>
+            <text class="emult" x="972" y="920" text-anchor="start">1</text>
+
+            <!-- composición: Menu -> Validador -->
+            <path class="edge comp" d="M1100 1030 H1180" marker-start="url(#diamond)"/>
+            <text class="emult" x="1128" y="1021" text-anchor="middle">1</text>
+
+            <!-- Venta guarda copia del cliente -->
+            <path class="edge dependency" d="M930 330 H870" marker-end="url(#open)"/>
+            <text class="elabel" x="900" y="320" text-anchor="middle">dniCliente</text>
+
+            <!-- Vehiculo usa las enumeraciones -->
+            <path class="edge" d="M320 380 H280" marker-end="url(#open)"/>
+            <text class="elabel" x="300" y="370" text-anchor="middle">tipos</text>
+          </g>
+
+          <!-- ===== DISEÑO ===== -->
+          <foreignObject x="40" y="240" width="240" height="260">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">«enum» · diseno</div>
+              <div class="title">Tipos del dominio</div>
+              <div class="body">
+                <div class="m"><b>Marca</b> · catálogo comercial</div>
+                <div class="m"><b>Color</b> · descripción visible</div>
+                <div class="m"><b>CondicionVehiculo</b></div>
+                <div class="m"><b>TipoCarroceria</b></div>
+                <div class="m"><b>TipoMotocicleta</b></div>
+                <div class="note">Tipan los atributos de <b>Vehiculo</b> y de sus tres subclases. Reemplazan literales por valores cerrados.</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="300" y="60" width="260" height="130">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno">
+              <div class="tag">«interface» · diseno</div>
+              <div class="title">IDescriptibleDirectivo</div>
+              <div class="body">
+                <div class="m">+ obtenerTipoVehiculo()</div>
+                <div class="m">+ obtenerDetalleCarroceriaOTipo()</div>
+                <div class="m">+ obtenerFichaDirectivo()</div>
+                <div class="m">+ aRegistroArchivo()</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="640" y="60" width="260" height="130">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno">
+              <div class="tag">«interface» · diseno</div>
+              <div class="title">IGestionConcesionaria</div>
+              <div class="body">
+                <div class="m">+ registrar / buscar / eliminar vehículo</div>
+                <div class="m">+ filtrar por condición o marca</div>
+                <div class="m">+ registrarCliente / registrarVenta</div>
+                <div class="m">+ generarInformeDirectivos()</div>
+                <div class="m">+ guardarEnArchivo / cargarDesdeArchivo</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="1180" y="60" width="240" height="130">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno">
+              <div class="tag">«interface» · diseno</div>
+              <div class="title">IPersistibleArchivo&lt;T&gt;</div>
+              <div class="body">
+                <div class="m">+ guardarTodos(List&lt;T&gt;)</div>
+                <div class="m">+ cargarTodos(): List&lt;T&gt;</div>
+                <div class="m">+ exportarTexto(ruta, contenido)</div>
+                <div class="m">+ getRutaArchivo()</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="320" y="230" width="260" height="270">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno">
+              <div class="tag">«abstract» · diseno</div>
+              <div class="title">Vehiculo</div>
+              <div class="body">
+                <div class="m">- codigo, marca, modelo, anio</div>
+                <div class="m">- color, condicion, kilometraje, precio</div>
+                <div class="sep"></div>
+                <div class="m">+ calcularGastoAdministrativo() <b>{abstract}</b></div>
+                <div class="m">+ validarYAsignarCondicionYKilometraje()</div>
+                <div class="m">+ compareTo(Vehiculo) · equals · hashCode</div>
+                <div class="m">+ obtenerFichaDirectivo()</div>
+                <div class="note">Implementa <b>Serializable</b>, <b>Comparable&lt;Vehiculo&gt;</b> e <b>IDescriptibleDirectivo</b>. Invariante: nuevo = 0 km; usado &gt; 0 km.</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="640" y="240" width="230" height="170">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">entidad · diseno</div>
+              <div class="title">Cliente</div>
+              <div class="body">
+                <div class="m">- dni, nombre, apellido</div>
+                <div class="m">- telefono, email, direccion</div>
+                <div class="sep"></div>
+                <div class="m">+ aRegistroArchivo()</div>
+                <div class="m">+ desdeRegistroArchivo(linea)</div>
+                <div class="note">Identidad por <b>DNI</b>; se persiste como línea CSV.</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="930" y="240" width="230" height="200">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">entidad histórica · diseno</div>
+              <div class="title">Venta</div>
+              <div class="body">
+                <div class="m">- idVenta, fecha, precioVenta</div>
+                <div class="m">- dniCliente, nombreCliente</div>
+                <div class="m">- codigoVehiculo, descripcion</div>
+                <div class="sep"></div>
+                <div class="m">+ aRegistroArchivo()</div>
+                <div class="note">Guarda <b>copias de texto</b> del cliente y del vehículo: no conserva referencias a objetos.</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- ===== NEGOCIO: dominio ===== -->
+          <foreignObject x="60" y="580" width="220" height="120">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · dominio</div>
+              <div class="title">Automovil</div>
+              <div class="body">
+                <div class="m">- carroceria : TipoCarroceria</div>
+                <div class="m">- cantidadPuertas : Integer</div>
+                <div class="m">- transmisionAutomatica : Boolean</div>
+                <div class="m">+ calcularGastoAdministrativo()</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="310" y="580" width="220" height="120">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · dominio</div>
+              <div class="title">Camioneta</div>
+              <div class="body">
+                <div class="m">- carroceria : TipoCarroceria</div>
+                <div class="m">- capacidadCargaKg : Double</div>
+                <div class="m">- traccion4x4 : Boolean</div>
+                <div class="m">+ calcularGastoAdministrativo()</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="560" y="580" width="220" height="120">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · dominio</div>
+              <div class="title">Motocicleta</div>
+              <div class="body">
+                <div class="m">- tipoMotocicleta : TipoMotocicleta</div>
+                <div class="m">- cilindradaCc : Integer</div>
+                <div class="m">+ calcularGastoAdministrativo()</div>
+                <div class="m">+ obtenerDetalleCarroceriaOTipo()</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- ===== NEGOCIO: servicio central ===== -->
+          <foreignObject x="820" y="580" width="280" height="300">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio">
+              <div class="tag">negocio · servicio</div>
+              <div class="title">GestorConcesionaria</div>
+              <div class="body">
+                <div class="m">- inventario : List&lt;Vehiculo&gt;</div>
+                <div class="m">- clientes : List&lt;Cliente&gt;</div>
+                <div class="m">- ventas : List&lt;Venta&gt;</div>
+                <div class="m">- persistidor(es) : IPersistibleArchivo</div>
+                <div class="sep"></div>
+                <div class="m">+ registrarVehiculo / eliminarPorCodigo</div>
+                <div class="m">+ registrarVenta(codigo, dni)</div>
+                <div class="m">+ generarInformeDirectivos()</div>
+                <div class="m">+ guardarEnArchivo / cargarDesdeArchivo</div>
+                <div class="note">Implementa <b>IGestionConcesionaria</b>. Coordina inventario, clientes, ventas y los tres archivos CSV. Su constructor deriva <b>clientes.csv</b> y <b>ventas.csv</b> desde la ruta del inventario.</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- ===== NEGOCIO: persistencia ===== -->
+          <foreignObject x="1220" y="600" width="240" height="90">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · persistencia</div>
+              <div class="title">ArchivoVehiculosPersistidor</div>
+              <div class="body">
+                <div class="m">IPersistibleArchivo&lt;Vehiculo&gt;</div>
+                <div class="m">datos/vehiculos.csv</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="1220" y="710" width="240" height="90">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · persistencia</div>
+              <div class="title">ArchivoClientesPersistidor</div>
+              <div class="body">
+                <div class="m">IPersistibleArchivo&lt;Cliente&gt;</div>
+                <div class="m">datos/clientes.csv</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="1220" y="820" width="240" height="90">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · persistencia</div>
+              <div class="title">ArchivoVentasPersistidor</div>
+              <div class="body">
+                <div class="m">IPersistibleArchivo&lt;Venta&gt;</div>
+                <div class="m">datos/ventas.csv</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <!-- ===== NEGOCIO: UI ===== -->
+          <foreignObject x="820" y="950" width="280" height="160">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · interfaz</div>
+              <div class="title">MenuConsola</div>
+              <div class="body">
+                <div class="m">- gestor : GestorConcesionaria</div>
+                <div class="m">- validador : ValidadorDataEntry</div>
+                <div class="m">+ iniciar() · opciones 0–13</div>
+                <div class="note">Crea <b>Automovil</b>, <b>Camioneta</b>, <b>Motocicleta</b> y <b>Cliente</b>; delega las operaciones en el gestor.</div>
+              </div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="1180" y="950" width="240" height="130">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node negocio compact">
+              <div class="tag">negocio · data-entry</div>
+              <div class="title">ValidadorDataEntry</div>
+              <div class="body">
+                <div class="m">- scanner : Scanner</div>
+                <div class="sep"></div>
+                <div class="m">+ leerTextoObligatorio(...)</div>
+                <div class="m">+ leerEnteroEnRango(...)</div>
+                <div class="m">+ leerDecimalEnRango(...)</div>
+              </div>
+            </div>
+          </foreignObject>
+        </svg>
+      </div>
+      <p class="map-hint">El diagrama mide 1540 px de ancho. Si tu pantalla es más angosta, desplazalo horizontalmente o usá <b>Ctrl + rueda</b> para hacer zoom.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTRATOS ================= -->
+  <section class="block" id="contratos">
+    <div class="block-head">
+      <div>
+        <h2>Contratos de diseño → implementaciones de negocio</h2>
+        <p>La dependencia siempre apunta en el mismo sentido: <b>negocio</b> conoce y realiza los contratos de <b>diseno</b>, nunca al revés.</p>
+      </div>
+    </div>
+    <div class="panel table-wrap">
+      <table>
+        <thead>
+          <tr><th>Elemento en <span class="tag-d">diseno</span></th><th>Implementación en <span class="tag-n">negocio</span></th><th>Relación UML</th><th>Qué aporta</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>IDescriptibleDirectivo</code></td>
+            <td><code>Vehiculo</code> <span class="rel">(abstracta)</span></td>
+            <td class="rel">realización</td>
+            <td>Ficha gerencial y línea CSV comunes a todo vehículo.</td>
+          </tr>
+          <tr>
+            <td><code>IGestionConcesionaria</code></td>
+            <td><code>GestorConcesionaria</code></td>
+            <td class="rel">realización</td>
+            <td>CRUD de vehículos, clientes, ventas, informes y persistencia.</td>
+          </tr>
+          <tr>
+            <td><code>IPersistibleArchivo&lt;Vehiculo&gt;</code></td>
+            <td><code>ArchivoVehiculosPersistidor</code></td>
+            <td class="rel">realización</td>
+            <td>Lectura y escritura de <code>datos/vehiculos.csv</code>.</td>
+          </tr>
+          <tr>
+            <td><code>IPersistibleArchivo&lt;Cliente&gt;</code></td>
+            <td><code>ArchivoClientesPersistidor</code></td>
+            <td class="rel">realización</td>
+            <td>Lectura y escritura de <code>datos/clientes.csv</code>.</td>
+          </tr>
+          <tr>
+            <td><code>IPersistibleArchivo&lt;Venta&gt;</code></td>
+            <td><code>ArchivoVentasPersistidor</code></td>
+            <td class="rel">realización</td>
+            <td>Lectura y escritura de <code>datos/ventas.csv</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Vehiculo</code></td>
+            <td><code>Automovil</code> · <code>Camioneta</code> · <code>Motocicleta</code></td>
+            <td class="rel">generalización</td>
+            <td>Cada subclase agrega atributos y redefine <code>calcularGastoAdministrativo()</code>.</td>
+          </tr>
+          <tr>
+            <td><code>Vehiculo</code> · <code>Cliente</code> · <code>Venta</code></td>
+            <td><code>GestorConcesionaria</code></td>
+            <td class="rel">composición</td>
+            <td>El gestor administra las tres colecciones y su ciclo de vida.</td>
+          </tr>
+          <tr>
+            <td>Contratos de persistencia</td>
+            <td><code>GestorConcesionaria</code></td>
+            <td class="rel">dependencia de uso</td>
+            <td>El gestor recibe por inyección los tres <code>IPersistibleArchivo</code>.</td>
+          </tr>
+          <tr>
+            <td><code>GestorConcesionaria</code> · <code>ValidadorDataEntry</code></td>
+            <td><code>MenuConsola</code></td>
+            <td class="rel">asociación + composición</td>
+            <td>El menú coordina el servicio y crea su validador de entrada.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= DETALLES ================= -->
+  <section class="block" id="detalles">
+    <div class="block-head">
+      <div>
+        <h2>Detalle de las relaciones clave</h2>
+        <p>Tres lecturas complementarias: herencia, composición del servicio central y jerarquía de errores.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="mini">
+        <span class="k">Herencia + polimorfismo</span>
+        <h3>Un modelo, tres especializaciones</h3>
+        <p><code>Vehiculo</code> concentra los datos y las reglas comunes; cada subclase de <b>negocio</b> agrega sus propios atributos y redefine el cálculo administrativo.</p>
+        <ul>
+          <li><b>Automovil</b>: carrocería, puertas y transmisión automática.</li>
+          <li><b>Camioneta</b>: carrocería, capacidad de carga y tracción 4x4.</li>
+          <li><b>Motocicleta</b>: tipo de moto y cilindrada.</li>
+        </ul>
+        <p style="margin-top:10px">El gestor trabaja siempre contra <code>List&lt;Vehiculo&gt;</code>: no necesita conocer las subclases para listar, filtrar, ordenar o generar el informe.</p>
+      </article>
+
+      <article class="mini">
+        <span class="k">Composición del servicio</span>
+        <h3>Qué contiene GestorConcesionaria</h3>
+        <p>Es el punto de unión entre el modelo de <b>diseno</b> y la infraestructura de <b>negocio</b>.</p>
+        <ul>
+          <li><code>List&lt;Vehiculo&gt; inventario</code> → composición <b>0..*</b>.</li>
+          <li><code>List&lt;Cliente&gt; clientes</code> → composición <b>0..*</b>.</li>
+          <li><code>List&lt;Venta&gt; ventas</code> → composición <b>0..*</b>.</li>
+          <li><code>IPersistibleArchivo&lt;Vehiculo&gt;</code> + dos persistidores más → dependencia de uso.</li>
+          <li><code>boolean cargaFallida</code> → bloquea guardados si la última lectura falló.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px">
+      <article class="mini">
+        <span class="k">Excepciones · diseno</span>
+        <h3>Una raíz, tres familias</h3>
+        <p>Todas heredan de <code>ConcesionariaException</code>, que extiende <code>Exception</code>. Negocio las lanza y las captura de forma jerárquica.</p>
+        <ul>
+          <li><b>Vehículos</b>: <code>DatosVehiculoInvalidosException</code>, <code>VehiculoDuplicadoException</code>, <code>VehiculoNoEncontradoException</code>.</li>
+          <li><b>Clientes</b>: <code>DatosClienteInvalidosException</code>, <code>ClienteDuplicadoException</code>, <code>ClienteNoEncontradoException</code>.</li>
+          <li><b>Ventas y archivos</b>: <code>VentaInvalidaException</code>, <code>PersistenciaArchivoException</code>.</li>
+        </ul>
+      </article>
+
+      <article class="mini">
+        <span class="k">Arranque · negocio</span>
+        <h3>Main ensambla las tres piezas</h3>
+        <p>El punto de entrada crea la implementación concreta, inyecta el contrato y arranca la interfaz.</p>
+        <div class="flow">
+          <span class="step"><b>Main</b></span><span class="arr">→</span>
+          <span class="step">ArchivoVehiculosPersistidor</span><span class="arr">→</span>
+          <span class="step">GestorConcesionaria</span><span class="arr">→</span>
+          <span class="step">MenuConsola</span>
+        </div>
+        <p style="margin-top:10px">La ruta base es <code>datos/vehiculos.csv</code>; de su directorio se derivan <code>clientes.csv</code> y <code>ventas.csv</code>. El <code>Scanner</code> se comparte con <code>ValidadorDataEntry</code>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= NOTAS ================= -->
+  <section class="block" id="notas">
+    <div class="block-head">
+      <div>
+        <h2>Notas para leer el diagrama</h2>
+        <p>Dos decisiones del código que conviene no confundir al estudiar las relaciones.</p>
+      </div>
+    </div>
+    <div class="grid-2">
+      <article class="mini">
+        <span class="k">Venta no es una referencia</span>
+        <h3>Historial por copia, no por puntero</h3>
+        <p><code>Venta</code> guarda <code>dniCliente</code>, <code>nombreCliente</code>, <code>codigoVehiculo</code> y <code>descripcionVehiculo</code> como texto. Por eso la flecha punteada hacia <code>Cliente</code> indica una <b>copia histórica</b>: si el cliente o el vehículo cambian, la venta conserva el dato del momento de la operación.</p>
+      </article>
+      <article class="mini">
+        <span class="k">Persistencia invertida</span>
+        <h3>El gestor depende de la interfaz</h3>
+        <p><code>GestorConcesionaria</code> no instancia los archivos de clientes y ventas: recibe <code>IPersistibleArchivo</code> y deriva las rutas hermanas. <code>Main</code> decide la implementación concreta. Es el punto donde el contrato de <b>diseno</b> permite sustituir la persistencia sin tocar las reglas de negocio.</p>
+      </article>
+    </div>
+  </section>
+
+  <p class="foot">Generado a partir de <code>tfi/src/diseno</code> y <code>tfi/src/negocio</code> · sin incluir <code>docs/</code>, <code>out/</code> ni pruebas.</p>
+</div>
+</body>
+</html>
