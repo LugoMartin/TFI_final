@@ -30,10 +30,11 @@
   <p class="eyebrow">Trabajo Final Integrador · Java</p>
   <h1>¿Cómo funciona la <span class="accent">Concesionaria Multimarcas</span>?</h1>
   <p class="lead">
-    Es un programa de consola que administra el inventario de una concesionaria que vende
+    Es un programa de consola que administra una concesionaria que vende
     <b>automóviles</b>, <b>camionetas</b> y <b>motocicletas</b>, nuevos (0 Km) o usados.
-    Permite dar de alta, buscar, filtrar, modificar y eliminar vehículos, genera un informe
-    para los directivos y guarda todo en un archivo de texto (CSV), sin base de datos.
+    Permite dar de alta, buscar, filtrar, modificar y eliminar vehículos, registrar
+    <b>clientes</b>, concretar <b>ventas</b> que descuentan stock, generar un informe para
+    los directivos y guardar todo en <b>tres archivos de texto (CSV)</b>, sin base de datos.
   </p>
 
   <div class="analogy">
@@ -43,11 +44,11 @@
       <div class="arrow-r">➜</div>
       <div class="actor" style="--d:.15s"><div class="emoji">📋</div><b>Control de calidad</b><small>ValidadorDataEntry</small><p>Revisa que cada dato escrito tenga sentido antes de aceptarlo.</p></div>
       <div class="arrow-r">➜</div>
-      <div class="actor" style="--d:.3s"><div class="emoji">🧠</div><b>Gerente</b><small>GestorConcesionaria</small><p>Guarda la lista de vehículos y aplica las reglas del negocio.</p></div>
+      <div class="actor" style="--d:.3s"><div class="emoji">🧠</div><b>Gerente</b><small>GestorConcesionaria</small><p>Guarda las listas de vehículos, clientes y ventas, y aplica las reglas del negocio.</p></div>
       <div class="arrow-r">➜</div>
-      <div class="actor" style="--d:.45s"><div class="emoji">🗄️</div><b>Archivista</b><small>ArchivoVehiculosPersistidor</small><p>Escribe y lee el archivo <code>vehiculos.csv</code>.</p></div>
+      <div class="actor" style="--d:.45s"><div class="emoji">🗄️</div><b>Archivistas</b><small>3 persistidores</small><p>Escriben y leen <code>vehiculos.csv</code>, <code>clientes.csv</code> y <code>ventas.csv</code>.</p></div>
     </div>
-    <p class="note">Y los <b>vehículos</b> (<code>Automovil</code>, <code>Camioneta</code>, <code>Motocicleta</code>) son las “fichas” que viajan entre ellos. Cada ficha sabe validarse sola.</p>
+    <p class="note">Y las <b>fichas</b> que viajan entre ellos son los <b>vehículos</b> (<code>Automovil</code>, <code>Camioneta</code>, <code>Motocicleta</code>), los <b>clientes</b> (<code>Cliente</code>) y las <b>ventas</b> (<code>Venta</code>). Cada ficha sabe validarse sola.</p>
   </div>
 
   <div class="road" aria-hidden="true">
@@ -65,6 +66,7 @@
     <div class="pkg pkg-diseno">
       <h3>📐 <code>diseno</code> <small>— el plano: qué existe y qué se promete</small></h3>
       <div class="group"><span class="glabel">Clase abstracta</span><div class="chips" data-group="abstract"></div></div>
+      <div class="group"><span class="glabel">Entidades</span><div class="chips" data-group="entity"></div></div>
       <div class="group"><span class="glabel">Interfaces (contratos)</span><div class="chips" data-group="interface"></div></div>
       <div class="group"><span class="glabel">Enums (listas cerradas de valores)</span><div class="chips" data-group="enum"></div></div>
       <div class="group"><span class="glabel">Excepciones (errores propios)</span><div class="chips" data-group="exception"></div></div>
@@ -85,7 +87,7 @@
 <!-- ============ 3. ARRANQUE ============ -->
 <section id="arranque">
   <h2><span class="num">2</span> El arranque: ¿quién crea a quién?</h2>
-  <p class="lead">Todo empieza en <code>Main.main()</code>. Ahí se “arma” el programa como un mecano: se crean los objetos y se le pasa a cada uno lo que necesita. Esto se llama <b>inyección de dependencias</b>.</p>
+  <p class="lead">Todo empieza en <code>Main.main()</code>. Ahí se “arma” el programa como un mecano: se crean los objetos y se le pasa a cada uno lo que necesita. Cuando una dependencia se entrega desde afuera (como el persistidor de vehículos) eso se llama <b>inyección de dependencias</b>.</p>
 
   <div class="boot">
     <pre class="code" id="boot-code"></pre>
@@ -94,7 +96,7 @@
       <div class="bnode" data-step="3" style="--x:38%;--y:40%">🧠<b>Gestor<br>Concesionaria</b></div>
       <div class="bnode" data-step="4" style="--x:70%;--y:12%">🧑‍💼<b>MenuConsola</b></div>
       <div class="bnode" data-step="4" style="--x:70%;--y:62%">📋<b>Validador<br>DataEntry</b></div>
-      <div class="bnode file" data-step="5" style="--x:8%;--y:8%">📄<b>datos/<br>vehiculos.csv</b></div>
+      <div class="bnode file" data-step="5" style="--x:8%;--y:8%">📄<b>datos/<br>*.csv</b></div>
       <svg class="boot-lines" viewBox="0 0 100 100" preserveAspectRatio="none">
         <line data-step="3" x1="24" y1="78" x2="40" y2="55"/>
         <line data-step="4" x1="54" y1="47" x2="70" y2="24"/>
@@ -103,6 +105,7 @@
       </svg>
     </div>
   </div>
+  <p class="note">El diagrama muestra el persistidor de vehículos porque es el único que <code>Main</code> crea a mano. El gestor deriva <code>clientes.csv</code> y <code>ventas.csv</code> con <code>rutaHermana()</code>: los tres quedan en la misma carpeta.</p>
   <div class="stepper">
     <button class="btn ghost" id="boot-prev">◀ Anterior</button>
     <span id="boot-counter">Paso 0 / 6</span>
@@ -158,7 +161,7 @@
   </div>
   <div class="center"><button class="btn" id="toggle-inherit">👀 Mostrar lo que cada hijo hereda</button></div>
   <div class="explain">
-    <b>¿Por qué sirve?</b> El gestor guarda una sola lista <code>List&lt;Vehiculo&gt;</code> y puede tener adentro autos, camionetas y motos mezclados. No le importa cuál es cuál: les habla a todos como “Vehiculo”.
+    <b>¿Por qué sirve?</b> El gestor guarda una lista <code>List&lt;Vehiculo&gt;</code> y puede tener adentro autos, camionetas y motos mezclados. No le importa cuál es cuál: les habla a todos como “Vehiculo”.
   </div>
 </section>
 
@@ -247,7 +250,7 @@
 <!-- ============ 7. CSV ============ -->
 <section id="csv">
   <h2><span class="num">6</span> Persistencia: de objeto a texto y de texto a objeto</h2>
-  <p class="lead">La memoria se borra al cerrar el programa. Por eso el <b>Archivista</b> (<code>ArchivoVehiculosPersistidor</code>) guarda cada vehículo como una línea de texto separada por <code>;</code>. Al volver a abrir, lee cada línea, la corta y reconstruye el objeto.</p>
+  <p class="lead">La memoria se borra al cerrar el programa. Por eso hay <b>tres archivistas</b>: <code>ArchivoVehiculosPersistidor</code>, <code>ArchivoClientesPersistidor</code> y <code>ArchivoVentasPersistidor</code>. Cada uno guarda su entidad como una línea de texto separada por <code>;</code>. Al volver a abrir, lee cada línea, la corta y reconstruye el objeto: para vehículos, <code>parsearLinea()</code> decide la subclase; clientes y ventas usan <code>desdeRegistroArchivo()</code>.</p>
 
   <div class="card csv-box">
     <div class="csv-pick">Elegí un vehículo del inventario: <select id="csv-select"></select></div>
@@ -259,6 +262,8 @@
     <div class="csv-line" id="csv-line"></div>
     <div class="explain" id="csv-explain">Presioná un botón para ver la transformación.</div>
   </div>
+
+  <p class="note">Los otros dos archivos siguen el mismo esquema de una línea por registro: <code>clientes.csv</code> guarda <code>DNI;NOMBRE;APELLIDO;TELEFONO;EMAIL;DIRECCION</code> y <code>ventas.csv</code> guarda <code>ID_VENTA;FECHA;DNI_CLIENTE;NOMBRE_CLIENTE;CODIGO_VEHICULO;DESCRIPCION_VEHICULO;PRECIO_VENTA</code>.</p>
 </section>
 
 <!-- ============ 8. EXCEPCIONES ============ -->
@@ -275,6 +280,10 @@
         <button class="ex leaf" data-ex="dup">Vehiculo<br>DuplicadoException</button>
         <button class="ex leaf" data-ex="nf">VehiculoNo<br>EncontradoException</button>
         <button class="ex leaf" data-ex="pers">Persistencia<br>ArchivoException</button>
+        <button class="ex leaf" data-ex="cliDatos">DatosCliente<br>InvalidosException</button>
+        <button class="ex leaf" data-ex="cliDup">Cliente<br>DuplicadoException</button>
+        <button class="ex leaf" data-ex="cliNf">ClienteNo<br>EncontradoException</button>
+        <button class="ex leaf" data-ex="venta">VentaInvalida<br>Exception</button>
       </div>
     </div>
     <div class="card exc-flow">
@@ -287,7 +296,7 @@
 <!-- ============ 9. MENÚ ============ -->
 <section id="menu">
   <h2><span class="num">8</span> Cada opción del menú, ¿qué métodos dispara?</h2>
-  <p class="lead">El menú es un bucle <code>do { … } while (opcion != 0)</code> con un <code>switch</code>. Cada número llama a un método privado del menú, que a su vez le pide algo al Gestor.</p>
+  <p class="lead">El menú es un bucle <code>while (continuar)</code> con un <code>switch</code> de 14 opciones (0 a 13). Cada número llama a un método privado del menú, que a su vez le pide algo al Gestor.</p>
   <div class="menu-grid">
     <div class="terminal menu-term" id="menu-term"></div>
     <div class="card">
@@ -300,7 +309,7 @@
   <h2>Resumen en una frase</h2>
   <p class="lead big">
     El <b>Menú</b> pregunta, el <b>Validador</b> filtra lo que se escribe, el <b>Vehículo</b> se protege con sus reglas,
-    el <b>Gestor</b> organiza la lista y el <b>Persistidor</b> la escribe en el archivo.
+    el <b>Gestor</b> organiza las listas y los <b>persistidores</b> las escriben en los tres archivos.
     Las <b>interfaces</b> definen los acuerdos entre ellos y las <b>excepciones</b> avisan cuando algo falla.
   </p>
 </section>

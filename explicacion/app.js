@@ -103,12 +103,52 @@
     public abstract Double calcularGastoAdministrativo();
 }`,
     },
+    Cliente: {
+      group: 'entity', kind: 'class', pkg: 'diseno',
+      role: 'Representa al comprador (o al particular que entrega un usado). Normaliza el DNI a solo digitos, valida telefono (6 a 15 digitos), email y textos obligatorios, y sabe convertirse a y desde una linea CSV.',
+      analogy: 'La ficha del cliente: si el DNI no tiene 7 u 8 digitos, no entra.',
+      methods: ['getDni() / setDni() → normaliza a solo digitos (7 u 8)', 'getNombre() · getApellido() · getTelefono() · getEmail() · getDireccion()', 'obtenerApellidoNombre() → "Apellido, Nombre"', 'aRegistroArchivo() / desdeRegistroArchivo() → CSV', 'compareTo() → apellido, nombre, DNI', 'equals()/hashCode() → dos clientes son iguales si tienen el mismo DNI'],
+      rel: ['GestorConcesionaria', 'Venta', 'DatosClienteInvalidosException', 'ClienteDuplicadoException', 'ClienteNoEncontradoException', 'ArchivoClientesPersistidor', 'MenuConsola'],
+      code: `public class Cliente implements Serializable, Comparable<Cliente> {
+
+    public static final Integer DIGITOS_MINIMOS_DNI = Integer.valueOf(7);
+    public static final Integer DIGITOS_MAXIMOS_DNI = Integer.valueOf(8);
+
+    public String aRegistroArchivo() {
+        return dni + ";" + nombre + ";" + apellido + ";"
+             + telefono + ";" + email + ";" + direccion;
+    }
+
+    public int compareTo(Cliente otro) {
+        // apellido -> nombre -> DNI
+    }
+}`,
+    },
+    Venta: {
+      group: 'entity', kind: 'class', pkg: 'diseno',
+      role: 'Representa una operacion cerrada. Guarda una foto historica: codigo y descripcion del vehiculo, DNI y nombre del cliente, fecha y precio. Asi la venta sigue siendo legible aunque la unidad ya no este en el inventario.',
+      analogy: 'La factura: aunque el auto ya salio del salon, la operacion queda registrada.',
+      methods: ['getIdVenta() / setIdVenta() → identificador único (el gestor genera VTA-0001)', 'getFecha() / setFecha(LocalDate)', 'getDniCliente() · getNombreCliente() · getCodigoVehiculo() · getDescripcionVehiculo() · getPrecioVenta()', 'aRegistroArchivo() / desdeRegistroArchivo() → CSV', 'compareTo() → fecha, luego ID', 'equals()/hashCode() → dos ventas son iguales si tienen el mismo ID'],
+      rel: ['GestorConcesionaria', 'Cliente', 'Vehiculo', 'VentaInvalidaException', 'ArchivoVentasPersistidor', 'MenuConsola'],
+      code: `public class Venta implements Serializable, Comparable<Venta> {
+
+    public String aRegistroArchivo() {
+        return idVenta + ";" + fecha + ";" + dniCliente + ";"
+             + nombreCliente + ";" + codigoVehiculo + ";"
+             + descripcionVehiculo + ";" + precioVenta;
+    }
+
+    public int compareTo(Venta otro) {
+        // fecha -> idVenta
+    }
+}`,
+    },
     IGestionConcesionaria: {
       group: 'interface', kind: 'interface', pkg: 'diseno',
-      role: 'El contrato de “qué puede hacer” la concesionaria: registrar, buscar, eliminar, listar, filtrar, generar el informe, guardar y cargar. No dice cómo, solo promete.',
+      role: 'El contrato de “qué puede hacer” la concesionaria con inventario, clientes y ventas: registrar, buscar, eliminar, listar, filtrar, vender, generar el informe, guardar y cargar. No dice cómo, solo promete.',
       analogy: 'Es la descripción del puesto de “Gerente”. GestorConcesionaria es la persona contratada que lo cumple.',
-      methods: ['registrarVehiculo(Vehiculo)', 'buscarPorCodigo(String)', 'eliminarPorCodigo(String)', 'listarTodos() · filtrarPorCondicion() · filtrarPorMarca()', 'generarInformeDirectivos()', 'guardarEnArchivo() · cargarDesdeArchivo()'],
-      rel: ['GestorConcesionaria'],
+      methods: ['registrarVehiculo(Vehiculo) · buscarPorCodigo(String) · eliminarPorCodigo(String)', 'listarTodos() · filtrarPorCondicion() · filtrarPorMarca()', 'registrarCliente(Cliente) · buscarClientePorDni(String) · listarClientes()', 'registrarVenta(codigo, dni) · listarVentas() · listarVentasDeCliente(dni)', 'generarInformeDirectivos()', 'guardarEnArchivo() · cargarDesdeArchivo()'],
+      rel: ['GestorConcesionaria', 'Cliente', 'Venta'],
       code: `public interface IGestionConcesionaria {
     void registrarVehiculo(Vehiculo vehiculo)
         throws DatosVehiculoInvalidosException, VehiculoDuplicadoException;
@@ -119,10 +159,10 @@
     },
     'IPersistibleArchivo<T>': {
       group: 'interface', kind: 'interface genérica', pkg: 'diseno',
-      role: 'Contrato para guardar y leer una lista de objetos en un archivo. Es genérica (<T>): sirve para cualquier tipo, acá se usa con Vehiculo.',
+      role: 'Contrato para guardar y leer una lista de objetos en un archivo. Es genérica (<T>): se usa con Vehiculo, Cliente y Venta.',
       analogy: 'Es el “manual del archivista”. Si mañana quisieras guardar en JSON, harías otro archivista que cumpla este mismo manual y el Gestor ni se enteraría.',
       methods: ['guardarTodos(List<T>)', 'cargarTodos() → List<T>', 'exportarTexto(ruta, contenido)', 'getRutaArchivo()'],
-      rel: ['ArchivoVehiculosPersistidor', 'GestorConcesionaria', 'Main'],
+      rel: ['ArchivoVehiculosPersistidor', 'ArchivoClientesPersistidor', 'ArchivoVentasPersistidor', 'GestorConcesionaria', 'Main'],
       code: `public interface IPersistibleArchivo<T> {
     void guardarTodos(List<T> elementos) throws PersistenciaArchivoException;
     List<T> cargarTodos() throws PersistenciaArchivoException;
@@ -207,7 +247,7 @@
       role: 'La “madre” de todos los errores propios del sistema. Hereda de Exception, por eso es checked: Java obliga a atraparla o declararla.',
       analogy: 'La categoría general “problema en la concesionaria”.',
       methods: ['ConcesionariaException(mensaje)', 'ConcesionariaException(mensaje, causa)'],
-      rel: ['DatosVehiculoInvalidosException', 'VehiculoDuplicadoException', 'VehiculoNoEncontradoException', 'PersistenciaArchivoException'],
+      rel: ['DatosVehiculoInvalidosException', 'VehiculoDuplicadoException', 'VehiculoNoEncontradoException', 'PersistenciaArchivoException', 'DatosClienteInvalidosException', 'ClienteDuplicadoException', 'ClienteNoEncontradoException', 'VentaInvalidaException'],
       code: `public class ConcesionariaException extends Exception {
     public ConcesionariaException(String mensaje) { super(mensaje); }
 }`,
@@ -241,10 +281,45 @@
       group: 'exception', kind: 'exception', pkg: 'diseno',
       role: 'Se lanza si falla leer o escribir el archivo, o si una línea del CSV está corrupta. Envuelve la causa original.',
       analogy: '“Se trabó el cajón del archivo” o “esta hoja está ilegible”.',
-      methods: ['La lanza ArchivoVehiculosPersistidor'],
-      rel: ['ArchivoVehiculosPersistidor', 'GestorConcesionaria', 'MenuConsola'],
+      methods: ['La lanzan los tres persistidores y GestorConcesionaria al guardar o cargar'],
+      rel: ['ArchivoVehiculosPersistidor', 'ArchivoClientesPersistidor', 'ArchivoVentasPersistidor', 'GestorConcesionaria', 'MenuConsola'],
       code: `throw new PersistenciaArchivoException(
     "Datos corruptos en la linea " + numeroLinea + " del archivo: " + ex.getMessage(), ex);`,
+    },
+    DatosClienteInvalidosException: {
+      group: 'exception', kind: 'exception', pkg: 'diseno',
+      role: 'Se lanza cuando un dato del cliente rompe una regla: DNI fuera de 7 u 8 digitos, telefono fuera de 6 a 15 digitos, email invalido o un texto obligatorio vacio.',
+      analogy: '“Esta ficha de cliente esta mal completada”.',
+      methods: ['La lanzan los setters y el constructor de Cliente'],
+      rel: ['Cliente', 'ArchivoClientesPersistidor', 'MenuConsola'],
+      code: `throw new DatosClienteInvalidosException(
+    "El DNI debe contener entre 7 y 8 digitos numericos.");`,
+    },
+    ClienteDuplicadoException: {
+      group: 'exception', kind: 'exception', pkg: 'diseno',
+      role: 'Se lanza al registrar un cliente cuyo DNI ya existe en la lista de clientes.',
+      analogy: '“Ese DNI ya esta en el registro de clientes”.',
+      methods: ['La lanza GestorConcesionaria.registrarCliente()'],
+      rel: ['GestorConcesionaria', 'Cliente', 'MenuConsola'],
+      code: `throw new ClienteDuplicadoException(cliente.getDni());`,
+    },
+    ClienteNoEncontradoException: {
+      group: 'exception', kind: 'exception', pkg: 'diseno',
+      role: 'Se lanza al buscar un DNI que no existe: al consultar un cliente, al vender o al pedir su historial de ventas.',
+      analogy: '“No encuentro esa ficha en el registro de clientes”.',
+      methods: ['La lanza GestorConcesionaria.buscarClientePorDni()'],
+      rel: ['GestorConcesionaria', 'Cliente', 'Venta', 'MenuConsola'],
+      code: `throw new ClienteNoEncontradoException(
+    "No se encontro ningun cliente con el DNI: " + dni);`,
+    },
+    VentaInvalidaException: {
+      group: 'exception', kind: 'exception', pkg: 'diseno',
+      role: 'Se lanza cuando los datos de la operacion no cierran: ID, fecha, DNI, codigo, descripcion o precio de venta invalidos.',
+      analogy: '“Esta factura no se puede emitir”.',
+      methods: ['La lanzan el constructor y los setters de Venta; la propaga registrarVenta()'],
+      rel: ['Venta', 'GestorConcesionaria', 'MenuConsola'],
+      code: `throw new VentaInvalidaException(
+    "El precio de venta debe ser un valor mayor a cero.");`,
     },
     Automovil: {
       group: 'vehicle', kind: 'class', pkg: 'negocio',
@@ -293,13 +368,18 @@
     },
     GestorConcesionaria: {
       group: 'service', kind: 'class', pkg: 'negocio',
-      role: 'El corazón del sistema. Tiene la lista List<Vehiculo> inventario y cumple IGestionConcesionaria: registra (sin duplicados), busca, elimina, filtra, arma el informe para directivos y le pide al persistidor que guarde o cargue.',
-      analogy: 'El gerente: tiene el fichero en el escritorio y decide qué entra y qué sale.',
-      methods: ['registrarVehiculo() → contains() usa equals(); si no está, add() y sort()', 'buscarPorCodigo() · eliminarPorCodigo()', 'filtrarPorCondicion() · filtrarPorMarca() · filtrarPorTipoVehiculo()', 'generarInformeDirectivos() → StringBuilder con tabla y totales', 'guardarEnArchivo() → persistidor.guardarTodos(inventario)'],
-      rel: ['IGestionConcesionaria', 'IPersistibleArchivo<T>', 'Vehiculo', 'MenuConsola', 'Main', 'ArchivoVehiculosPersistidor'],
+      role: 'El corazón del sistema. Tiene tres listas (inventario, clientes y ventas) y tres persistidores, y cumple IGestionConcesionaria: registra sin duplicados, busca, elimina, filtra, vende descontando stock, arma el informe para directivos y coordina guardado y carga.',
+      analogy: 'El gerente: tiene los tres ficheros en el escritorio y decide qué entra y qué sale.',
+      methods: ['registrarVehiculo() → contains() usa equals(); si no está, add() y sort()', 'registrarCliente() → equals() por DNI', 'buscarPorCodigo() · eliminarPorCodigo() · buscarClientePorDni()', 'filtrarPorCondicion() · filtrarPorMarca() · filtrarPorTipoVehiculo()', 'registrarVenta() → busca cliente y unidad, descuenta stock, guarda y hace rollback si falla', 'generarInformeDirectivos() → StringBuilder con tabla y totales', 'guardarEnArchivo() → ventas, vehículos y clientes, en ese orden'],
+      rel: ['IGestionConcesionaria', 'IPersistibleArchivo<T>', 'Vehiculo', 'Cliente', 'Venta', 'MenuConsola', 'Main', 'ArchivoVehiculosPersistidor', 'ArchivoClientesPersistidor', 'ArchivoVentasPersistidor'],
       code: `public class GestorConcesionaria implements IGestionConcesionaria {
     private final List<Vehiculo> inventario;
-    private final IPersistibleArchivo<Vehiculo> persistidor; // inyectado
+    private final List<Cliente> clientes;
+    private final List<Venta> ventas;
+
+    private final IPersistibleArchivo<Vehiculo> persistidor;
+    private final IPersistibleArchivo<Cliente> persistidorClientes;
+    private final IPersistibleArchivo<Venta> persistidorVentas;
 
     public void registrarVehiculo(Vehiculo vehiculo) throws ... {
         if (inventario.contains(vehiculo))           // usa equals()
@@ -324,12 +404,42 @@
     // CAMIONETA / MOTOCICLETA ...
 }`,
     },
+    ArchivoClientesPersistidor: {
+      group: 'service', kind: 'class', pkg: 'negocio',
+      role: 'Implementa IPersistibleArchivo<Cliente>. Escribe y lee datos/clientes.csv. Cada linea guarda DNI;NOMBRE;APELLIDO;TELEFONO;EMAIL;DIRECCION y se reconstruye con Cliente.desdeRegistroArchivo().',
+      analogy: 'El archivista de las fichas de clientes.',
+      methods: ['getRutaArchivo() → datos/clientes.csv', 'guardarTodos() → encabezado + cliente.aRegistroArchivo()', 'cargarTodos() → Cliente.desdeRegistroArchivo() por linea', 'exportarTexto() → informe de texto', 'reemplazarArchivo() / asegurarDirectorioPadre() → privados'],
+      rel: ['IPersistibleArchivo<T>', 'GestorConcesionaria', 'Cliente', 'PersistenciaArchivoException'],
+      code: `public class ArchivoClientesPersistidor
+        implements IPersistibleArchivo<Cliente> {
+
+    public List<Cliente> cargarTodos() throws PersistenciaArchivoException {
+        // ... por cada linea:
+        resultado.add(Cliente.desdeRegistroArchivo(limpia));
+    }
+}`,
+    },
+    ArchivoVentasPersistidor: {
+      group: 'service', kind: 'class', pkg: 'negocio',
+      role: 'Implementa IPersistibleArchivo<Venta>. Escribe y lee datos/ventas.csv. Cada linea guarda ID;FECHA;DNI;NOMBRE;CODIGO;DESCRIPCION;PRECIO y se reconstruye con Venta.desdeRegistroArchivo().',
+      analogy: 'El archivista del libro de ventas.',
+      methods: ['getRutaArchivo() → datos/ventas.csv', 'guardarTodos() → encabezado + venta.aRegistroArchivo()', 'cargarTodos() → Venta.desdeRegistroArchivo() por linea', 'exportarTexto() → informe de texto', 'reemplazarArchivo() / asegurarDirectorioPadre() → privados'],
+      rel: ['IPersistibleArchivo<T>', 'GestorConcesionaria', 'Venta', 'PersistenciaArchivoException'],
+      code: `public class ArchivoVentasPersistidor
+        implements IPersistibleArchivo<Venta> {
+
+    public List<Venta> cargarTodos() throws PersistenciaArchivoException {
+        // ... por cada linea:
+        resultado.add(Venta.desdeRegistroArchivo(limpia));
+    }
+}`,
+    },
     ValidadorDataEntry: {
       group: 'service', kind: 'class', pkg: 'negocio',
       role: 'Lee del teclado (Scanner) y no deja pasar un dato mal escrito: si pedís un número entre 2 y 5 y escribís “hola” o “9”, te lo vuelve a preguntar. También muestra solo las carrocerías compatibles.',
       analogy: 'El control de calidad de la puerta: no te deja entrar con el formulario incompleto.',
-      methods: ['leerTextoObligatorio()', 'leerEnteroEnRango(msg, min, max)', 'leerDecimalEnRango()', 'leerConfirmacionSiNo()', 'seleccionarMarca() · seleccionarColor() · seleccionarCondicion()', 'seleccionarCarroceriaCompatible(esAutomovil)'],
-      rel: ['MenuConsola', 'Marca', 'Color', 'TipoCarroceria'],
+      methods: ['leerTextoObligatorio()', 'leerEnteroEnRango(msg, min, max)', 'leerDecimalEnRango()', 'leerConfirmacionSiNo()', 'seleccionarMarca() · seleccionarColor() · seleccionarCondicion()', 'seleccionarCarroceriaCompatible(esAutomovil)', 'seleccionarTipoMotocicleta()'],
+      rel: ['MenuConsola', 'Marca', 'Color', 'TipoCarroceria', 'TipoMotocicleta'],
       code: `Integer puertas = validador.leerEnteroEnRango(
         " Ingrese Cantidad de Puertas (2-5): ",
         Integer.valueOf(2), Integer.valueOf(5));
@@ -337,28 +447,35 @@
     },
     MenuConsola: {
       group: 'ui', kind: 'class', pkg: 'negocio',
-      role: 'La cara del programa. Muestra el menú, lee la opción y llama al método correspondiente del Gestor. Es quien atrapa (catch) las excepciones y muestra el mensaje sin que el programa se cierre.',
+      role: 'La cara del programa. Muestra el menú de 14 opciones, lee la elegida y llama al método correspondiente del Gestor. Es quien atrapa (catch) las excepciones y muestra el mensaje sin que el programa se cierre.',
       analogy: 'El recepcionista: atiende, pregunta y deriva al gerente.',
-      methods: ['iniciar() → carga datos y entra al bucle do-while', 'registrarNuevoVehiculoInteractivo()', 'buscar… · filtrar… · modificar… · eliminar…', 'guardarAlSalir()'],
-      rel: ['GestorConcesionaria', 'ValidadorDataEntry', 'Main'],
-      code: `do {
+      methods: ['iniciar() → inicializa datos y entra al bucle while (continuar)', 'registrarNuevoVehiculoInteractivo()', 'buscar… · filtrar… · modificar… · eliminar…', 'registrarClienteInteractivo() · listarClientesInteractivo()', 'registrarVentaInteractiva() · listarVentasInteractivo()', 'guardarAlSalir()'],
+      rel: ['GestorConcesionaria', 'ValidadorDataEntry', 'Cliente', 'Venta', 'Main'],
+      code: `boolean continuar = true;
+while (continuar) {
     mostrarOpcionesMenuPrincipal();
-    opcion = validador.leerEnteroEnRango(" Opcion: ", 0, 9);
+    opcion = validador.leerEnteroEnRango(" Opcion: ", 0, 13);
     switch (opcion) {
         case 1: mostrarInformeDirectivosEnConsola(); break;
         case 3: registrarNuevoVehiculoInteractivo(); break;
+        case 12: registrarVentaInteractiva(); break;
+        case 0: continuar = false; guardarAlSalir(); break;
         // ...
     }
-} while (opcion != 0);`,
+}`,
     },
     Main: {
       group: 'ui', kind: 'class', pkg: 'negocio',
-      role: 'El punto de entrada. Solo arma las piezas: crea el persistidor, se lo pasa al gestor, crea el menú con el gestor y lo inicia.',
+      role: 'El punto de entrada. Arma las piezas: decide la ruta, crea el persistidor de vehículos y se lo pasa al gestor; el gestor deriva los persistidores de clientes y ventas. Después crea el menú y lo inicia.',
       analogy: 'El que abre el local a la mañana y ubica a cada empleado en su puesto.',
       methods: ['main(String[] args)'],
       rel: ['ArchivoVehiculosPersistidor', 'GestorConcesionaria', 'MenuConsola'],
-      code: `IPersistibleArchivo<Vehiculo> persistidor = new ArchivoVehiculosPersistidor(ruta);
+      code: `IPersistibleArchivo<Vehiculo> persistidor =
+        new ArchivoVehiculosPersistidor(ruta);
+
+// El gestor deriva clientes.csv y ventas.csv con rutaHermana()
 GestorConcesionaria gestor = new GestorConcesionaria("...", persistidor);
+
 MenuConsola menu = new MenuConsola(gestor, scanner);
 menu.iniciar();`,
     },
@@ -400,16 +517,19 @@ menu.iniciar();`,
      ===================================================================== */
   const BOOT_LINES = [
     [1, 'public static void main(String[] args) {'],
-    [1, '    String rutaArchivo = (args.length > 0)'],
-    [1, '        ? args[0] : "datos/vehiculos.csv";'],
+    [1, '    String rutaArchivo = (args != null && args.length > 0'],
+    [1, '            && !args[0].trim().isEmpty())'],
+    [1, '        ? args[0].trim() : "datos/vehiculos.csv";'],
     [-1, ''],
     [2, '    IPersistibleArchivo<Vehiculo> persistidor ='],
     [2, '        new ArchivoVehiculosPersistidor(rutaArchivo);'],
     [-1, ''],
     [3, '    GestorConcesionaria gestor = new GestorConcesionaria('],
     [3, '        "Concesionaria Multimarcas Austral", persistidor);'],
+    [3, '    // deriva clientes.csv y ventas.csv con rutaHermana()'],
     [-1, ''],
-    [4, '    try (Scanner scanner = new Scanner(System.in)) {'],
+    [4, '    try (Scanner scanner ='],
+    [4, '            new Scanner(System.in, StandardCharsets.UTF_8.name())) {'],
     [4, '        MenuConsola menu = new MenuConsola(gestor, scanner);'],
     [5, '        menu.iniciar();   // carga datos y muestra el menú'],
     [-1, '    }'],
@@ -419,10 +539,10 @@ menu.iniciar();`,
     'Presioná <b>Siguiente</b> para ver cómo arranca el programa paso a paso.',
     '<b>Paso 1 · Elegir el archivo.</b> Si al ejecutar el programa le pasás una ruta, usa esa; si no, usa <code>datos/vehiculos.csv</code>. Todavía no existe ningún objeto.',
     '<b>Paso 2 · Nace el Archivista.</b> Se crea <code>ArchivoVehiculosPersistidor</code> con la ruta. Fijate que la variable es del tipo de la <b>interfaz</b> <code>IPersistibleArchivo</code>: al resto del programa solo le importa el contrato, no la clase concreta.',
-    '<b>Paso 3 · Nace el Gerente.</b> Se crea <code>GestorConcesionaria</code> y <b>se le entrega</b> el persistidor por el constructor. Esto es <b>inyección de dependencias</b>: el gestor no crea su archivista, se lo dan. Por dentro arranca con una lista vacía <code>inventario = new ArrayList&lt;&gt;()</code>.',
+    '<b>Paso 3 · Nace el Gerente.</b> Se crea <code>GestorConcesionaria</code> y <b>se le entrega</b> el persistidor de vehículos por el constructor. Eso es <b>inyección de dependencias</b> para ese archivista. Ojo: los persistidores de <b>clientes</b> y <b>ventas</b> sí los crea el propio gestor, derivando <code>clientes.csv</code> y <code>ventas.csv</code> de la ruta del de vehículos con <code>rutaHermana()</code>. Por dentro arranca con las tres listas vacías.',
     '<b>Paso 4 · Nace el Recepcionista.</b> Se crea <code>MenuConsola</code> con el gestor y el <code>Scanner</code> (el teclado). En su constructor el menú crea su propio <code>ValidadorDataEntry(scanner)</code>.',
-    '<b>Paso 5 · Se cargan los datos.</b> <code>menu.iniciar()</code> llama a <code>gestor.inicializarInventarioConDatosDePruebaSiNoExisteArchivo()</code>. Si el CSV existe, el gestor le pide al persistidor <code>cargarTodos()</code>; si no existe, carga un lote de demostración y lo guarda.',
-    '<b>Paso 6 · El bucle del menú.</b> Ahora el programa queda dando vueltas en un <code>do { … } while (opcion != 0)</code>: muestra opciones, lee un número y llama al método que corresponde. Con la opción <b>0</b> guarda todo en el archivo y termina.',
+    '<b>Paso 5 · Se cargan los datos.</b> <code>menu.iniciar()</code> llama a <code>gestor.inicializarInventarioConDatosDePruebaSiNoExisteArchivo()</code>. Si los CSV existen, el gestor les pide <code>cargarTodos()</code> a los tres persistidores; si no existen, carga los lotes de demostración de vehículos y clientes, y guarda los tres archivos.',
+    '<b>Paso 6 · El bucle del menú.</b> Ahora el programa queda dando vueltas en un <code>while (continuar)</code> con un <code>switch</code> de 14 opciones (0 a 13): muestra opciones, lee un número y llama al método que corresponde. Con la opción <b>0</b> guarda los tres archivos y termina.',
   ];
   const bootCode = $('#boot-code');
   bootCode.innerHTML = BOOT_LINES.map(([s, l]) => `<span class="ln" data-step="${s}">${highlight(l) || ' '}</span>`).join('');
@@ -693,8 +813,9 @@ menu.iniciar();`,
       renderInventory(v.codigo);
 
       await moveTo('persist');
-      log('MenuConsola', '<code>gestor.guardarEnArchivo()</code> → <code>persistidor.guardarTodos(inventario)</code>');
-      log('ArchivoVehiculosPersistidor', `reescribe el archivo completo: cabecera + ${inventario.length} líneas, cada una con <code>v.aRegistroArchivo()</code>`);
+      log('MenuConsola', '<code>gestor.guardarEnArchivo()</code> → guarda los tres CSV en orden: ventas, vehículos y clientes');
+      log('ArchivoVehiculosPersistidor', `reescribe <code>vehiculos.csv</code> completo: cabecera + ${inventario.length} líneas, cada una con <code>v.aRegistroArchivo()</code>`);
+      log('', 'Los otros dos persistidores reescriben <code>clientes.csv</code> y <code>ventas.csv</code> en la misma operación.', 'dim');
       node('persist').classList.add('done');
 
       await moveTo('csv');
@@ -735,7 +856,7 @@ menu.iniciar();`,
       inventario = inventario.filter((v) => v.codigo !== code);
       renderInventory();
       await moveTo('persist', 500);
-      log('ArchivoVehiculosPersistidor', `<code>guardarTodos()</code> reescribe el archivo, ahora con ${inventario.length} vehículos.`);
+      log('ArchivoVehiculosPersistidor', `<code>guardarTodos()</code> reescribe los tres archivos; <code>vehiculos.csv</code> queda con ${inventario.length} vehículos.`);
       await moveTo('csv', 500);
       log('vehiculos.csv', `la línea de ${esc(code)} ya no está.`, 'ok');
       refreshCsvSelect();
@@ -796,7 +917,7 @@ menu.iniciar();`,
   /* =====================================================================
      6. CSV round trip
      ===================================================================== */
-  const HEADER = ['TIPO', 'CODIGO', 'MARCA', 'MODELO', 'ANIO', 'COLOR', 'CONDICION', 'KILOMETRAJE', 'PRECIO', 'CARROCERIA_O_TIPO', 'EXTRA_1', 'EXTRA_2'];
+  const HEADER = ['TIPO', 'CODIGO', 'MARCA', 'MODELO', 'ANIO', 'COLOR', 'CONDICION', 'KILOMETRAJE', 'PRECIO', 'CARROCERIA_O_TIPO', 'ATRIBUTO_EXTRA_1', 'ATRIBUTO_EXTRA_2'];
   const csvSelect = $('#csv-select');
   function refreshCsvSelect() {
     const prev = csvSelect.value;
@@ -889,7 +1010,38 @@ menu.iniciar();`,
         ['passing', 'GestorConcesionaria.cargarDesdeArchivo()', 'throws ↑'],
         ['catcher', 'MenuConsola.recargarInventarioDesdeArchivo()', 'catch ✔'],
       ],
-      text: 'Aparece si el disco falla o una línea del CSV está corrupta (columnas faltantes, un número ilegible, un tipo desconocido). Guarda la causa original (<code>new PersistenciaArchivoException(msg, ex)</code>), así no se pierde información del error.',
+      text: 'Aparece si el disco falla o una línea del CSV está corrupta (columnas faltantes, un número ilegible, un tipo desconocido). Guarda la causa original (<code>new PersistenciaArchivoException(msg, ex)</code>), así no se pierde información del error. Clientes y ventas la lanzan desde sus propios persistidores.',
+    },
+    cliDatos: {
+      frames: [
+        ['thrower', 'Cliente constructor / setDni() / setEmail()', 'throw 💥'],
+        ['passing', 'new Cliente(…)  → constructor', 'throws ↑'],
+        ['catcher', 'MenuConsola.registrarClienteInteractivo()', 'catch ✔'],
+      ],
+      text: 'Nace cuando un dato del cliente rompe una regla: DNI fuera de 7 u 8 dígitos, teléfono fuera de 6 a 15 dígitos, email sin arroba o texto obligatorio vacío. El menú la atrapa y muestra el mensaje. Si la línea viene del CSV, <code>ArchivoClientesPersistidor</code> la envuelve en <code>PersistenciaArchivoException</code>.',
+    },
+    cliDup: {
+      frames: [
+        ['thrower', 'GestorConcesionaria.registrarCliente()', 'throw 💥'],
+        ['catcher', 'MenuConsola.registrarClienteInteractivo()', 'catch ✔'],
+      ],
+      text: '<code>clientes.contains(cliente)</code> da <code>true</code> porque <code>Cliente.equals()</code> compara el DNI normalizado. El gestor lanza la excepción y no agrega nada.',
+    },
+    cliNf: {
+      frames: [
+        ['thrower', 'GestorConcesionaria.buscarClientePorDni()', 'throw 💥'],
+        ['passing', 'registrarVenta() / listarVentasDeCliente()', 'throws ↑'],
+        ['catcher', 'MenuConsola.registrarVentaInteractiva()', 'catch ✔'],
+      ],
+      text: 'Se lanza al buscar un DNI que no existe: al consultar un cliente, al vender o al pedir su historial. El menú muestra el mensaje y el programa sigue.',
+    },
+    venta: {
+      frames: [
+        ['thrower', 'Venta constructor / setters', 'throw 💥'],
+        ['passing', 'GestorConcesionaria.registrarVenta()', 'throws ↑'],
+        ['catcher', 'MenuConsola.registrarVentaInteractiva()', 'catch ✔'],
+      ],
+      text: 'Aparece si la operación no cierra: ID vacío, fecha nula, DNI o código vacíos, descripción vacía o precio de venta menor o igual a cero. Si además falla el guardado, <code>registrarVenta()</code> hace <b>rollback</b> en memoria: vuelve a poner la unidad en el inventario y no deja la venta registrada.',
     },
   };
   let excToken = 0;
@@ -913,19 +1065,23 @@ menu.iniciar();`,
   const MENU = [
     ['1', 'Ver Informe para Directivos', [[0, 'mostrarInformeDirectivosEnConsola()'], [1, 'gestor.generarInformeDirectivos()'], [2, 'v.obtenerTipoVehiculo()  · polimórfico'], [2, 'v.obtenerDetalleCarroceriaOTipo()  · polimórfico']], 'Arma con un StringBuilder una tabla con Marca, Modelo, Año, Color y Carrocería/Tipo, y al final cuenta nuevos, usados, cantidad por tipo y el valor total del inventario.'],
     ['2', 'Listar Inventario Completo', [[0, 'listarInventarioDetallado()'], [1, 'gestor.listarTodos()  → copia ordenada'], [2, 'v.toString()  · cada subclase muestra sus datos']], 'Devuelve una COPIA de la lista para que nadie de afuera pueda modificar el inventario original.'],
-    ['3', 'Registrar un Nuevo Vehículo', [[0, 'registrarNuevoVehiculoInteractivo()'], [1, 'validador.leer…()  · por cada dato'], [1, 'new Automovil / Camioneta / Motocicleta(…)'], [1, 'gestor.registrarVehiculo(nuevo)'], [1, 'gestor.guardarEnArchivo()'], [2, 'persistidor.guardarTodos(inventario)']], '¡Es el recorrido que viste en el simulador!'],
+    ['3', 'Registrar un Nuevo Vehículo', [[0, 'registrarNuevoVehiculoInteractivo()'], [1, 'validador.leer…()  · por cada dato'], [1, 'new Automovil / Camioneta / Motocicleta(…)'], [1, 'gestor.registrarVehiculo(nuevo)'], [1, 'gestor.guardarEnArchivo()'], [2, 'guardarTodos()  · vehículos, clientes y ventas']], '¡Es el recorrido que viste en el simulador!'],
     ['4', 'Buscar un Vehículo por Código', [[0, 'buscarVehiculoPorCodigoInteractivo()'], [1, 'gestor.buscarPorCodigo(codigo)'], [2, 'for (Vehiculo v : inventario) … equalsIgnoreCase']], 'Si no lo encuentra, lanza VehiculoNoEncontradoException y el menú muestra el mensaje.'],
     ['5', 'Filtrar Vehículos', [[0, 'filtrarVehiculosInteractivo()'], [1, 'gestor.filtrarPorCondicion(NUEVO | USADO)'], [1, 'gestor.filtrarPorMarca(marca)'], [1, 'gestor.filtrarPorTipoVehiculo("Automovil")']], 'Cada filtro recorre la lista y arma una nueva List<Vehiculo> solo con los que cumplen.'],
     ['6', 'Modificar Precio, Color o Kilometraje', [[0, 'modificarVehiculoInteractivo()'], [1, 'gestor.buscarPorCodigo(codigo)'], [2, 'v.setColor() | v.validarYAsignarCondicionYKilometraje() | v.setPrecio()'], [1, 'gestor.guardarEnArchivo()']], 'Los setters vuelven a validar: no podés poner un precio negativo ni dejar un 0 Km con kilómetros.'],
     ['7', 'Eliminar / Dar de Baja un Vehículo', [[0, 'eliminarVehiculoInteractivo()'], [1, 'gestor.eliminarPorCodigo(codigo)'], [2, 'buscarPorCodigo() + inventario.remove(v)'], [1, 'gestor.guardarEnArchivo()']], 'Probalo con el botón “Eliminar” de la tabla del simulador.'],
     ['8', 'Exportar Informe a Archivo de Texto', [[0, 'exportarInformeDirectivosAArchivo()'], [1, 'gestor.exportarInformeDirectivos("datos/informe_directivos.txt")'], [2, 'generarInformeDirectivos()'], [2, 'persistidor.exportarTexto(ruta, informe)']], 'El mismo informe de la opción 1, pero escrito en un .txt.'],
-    ['9', 'Recargar Inventario desde el Archivo', [[0, 'recargarInventarioDesdeArchivo()'], [1, 'gestor.cargarDesdeArchivo()'], [2, 'persistidor.cargarTodos()'], [3, 'parsearLinea()  · por cada línea'], [1, 'inventario.clear() + add sin duplicados + sort']], 'Descarta lo que hay en memoria y lo vuelve a leer del CSV.'],
-    ['0', 'Guardar Cambios en Archivo y Salir', [[0, 'guardarAlSalir()'], [1, 'gestor.guardarEnArchivo()'], [2, 'persistidor.guardarTodos(inventario)']], 'Guarda y termina el bucle do-while: fin del programa.'],
+    ['9', 'Recargar Vehículos, Clientes y Ventas desde los Archivos', [[0, 'recargarInventarioDesdeArchivo()'], [1, 'gestor.cargarDesdeArchivo()'], [2, 'persistidor.cargarTodos()  · vehículos'], [2, 'persistidorClientes.cargarTodos()'], [2, 'persistidorVentas.cargarTodos()'], [3, 'parsearLinea()  · solo vehículos'], [1, 'clear() + addAll() + sort() en las tres listas']], 'Descarta lo que hay en memoria y vuelve a leer los tres CSV. Si un archivo está corrupto, marca cargaFallida para no sobrescribir datos buenos con una lista incompleta.'],
+    ['10', 'Registrar Cliente', [[0, 'registrarClienteInteractivo()'], [1, 'validador.leerTextoObligatorio()  · por cada dato'], [1, 'new Cliente(dni, nombre, apellido, …)'], [1, 'gestor.registrarCliente(nuevo)'], [1, 'gestor.guardarEnArchivo()'], [2, 'persistidorClientes.guardarTodos(clientes)']], 'Valida DNI, teléfono y email; si el DNI ya existe lanza ClienteDuplicadoException.'],
+    ['11', 'Listar / Buscar Clientes', [[0, 'listarClientesInteractivo()'], [1, 'gestor.listarClientes()  → copia ordenada'], [1, 'gestor.buscarClientePorDni(dni)'], [2, 'for (Cliente c : clientes) … equalsIgnoreCase']], 'La lista se muestra ordenada por apellido, nombre y DNI (compareTo). Si buscás un DNI inexistente, lanza ClienteNoEncontradoException.'],
+    ['12', 'Registrar Venta', [[0, 'registrarVentaInteractiva()'], [1, 'validador.leerTextoObligatorio()  · código y DNI'], [1, 'gestor.buscarPorCodigo(codigo)'], [1, 'gestor.buscarClientePorDni(dni)'], [1, 'validador.leerConfirmacionSiNo()'], [1, 'gestor.registrarVenta(codigo, dni)'], [2, 'new Venta(siguienteIdVenta(), hoy, …)'], [2, 'inventario.remove(unidad) + ventas.add(venta)'], [2, 'guardarEnArchivo()  · o rollback si falla']], 'Vincula una unidad disponible con un cliente, descuenta el stock y persiste. La venta guarda una foto del vehículo y del comprador.'],
+    ['13', 'Historial de Ventas', [[0, 'listarVentasInteractivo()'], [1, 'gestor.listarVentas()  → todas'], [1, 'gestor.listarVentasDeCliente(dni)'], [2, 'filtra por dniCliente']], 'Muestra todas las ventas ordenadas por fecha e ID, o solo las de un cliente.'],
+    ['0', 'Guardar Cambios en Archivo y Salir', [[0, 'guardarAlSalir()'], [1, 'gestor.guardarEnArchivo()'], [2, 'persistidorVentas.guardarTodos(ventas)'], [2, 'persistidor.guardarTodos(inventario)'], [2, 'persistidorClientes.guardarTodos(clientes)']], 'Guarda los tres archivos y termina el bucle while: fin del programa.'],
   ];
   const term = $('#menu-term');
-  term.innerHTML = '<div class="tline dim">==== CONCESIONARIA MULTIMARCAS AUSTRAL ====</div>' +
+  term.innerHTML = '<div class="tline dim">==== SISTEMA DE GESTION - CONCESIONARIA MULTIMARCAS AUSTRAL ====</div>' +
     MENU.map(([n, t]) => `<button class="mopt" data-opt="${n}"> ${n}) ${esc(t)}</button>`).join('') +
-    '<div class="tline" style="margin-top:6px">Ingrese una opcion (0-9): <span class="dim">_</span></div>';
+    '<div class="tline" style="margin-top:6px">Seleccione una opcion (0-13): <span class="dim">_</span></div>';
   term.addEventListener('click', (e) => {
     const b = e.target.closest('.mopt');
     if (!b) return;
