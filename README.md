@@ -37,10 +37,13 @@ El programa funciona a través de un **menú interactivo por consola** donde el 
 
 Desde la terminal, ubicado en la carpeta raíz del proyecto, ejecute los siguientes comandos para crear la carpeta de salida `out` y compilar el código fuente:
 
-```bash
-mkdir -p out
-javac -d out src/diseno/*.java src/negocio/*.java
+```powershell
+New-Item -ItemType Directory -Force out | Out-Null
+javac -d out (Get-ChildItem src -Recurse -Filter *.java).FullName
 ```
+
+> En Linux, macOS o Git Bash el equivalente es:
+> `javac -d out $(find src -name "*.java")`.
 
 > **Nota**: la carpeta `out/` no se incluye en el repositorio porque contiene archivos compilados. Para ejecutar el programa, primero hay que crearla y compilar con los comandos anteriores.
 
@@ -58,20 +61,28 @@ java -cp out negocio.Main
 
 | Acción | Comando |
 |--------|---------|
-| Ejecutar las pruebas automatizadas | `javac -d out src/diseno/*.java src/negocio/*.java test/ConcesionariaTest.java && java -cp out ConcesionariaTest` |
-| Generar documentación Javadoc | `javadoc -d docs/javadoc -quiet src/diseno/*.java src/negocio/*.java` |
+| Ejecutar las pruebas automatizadas | `javac -d out (Get-ChildItem src -Recurse -Filter *.java).FullName test/ConcesionariaTest.java && java -cp out ConcesionariaTest` |
+| Generar documentación Javadoc | `javadoc -encoding UTF-8 -charset UTF-8 -d docs/javadoc -quiet (Get-ChildItem src -Recurse -Filter *.java).FullName` |
 | Regenerar la referencia de la API en HTML | `python3 tools/generar-docs-api.py` |
 
 ---
 
 ## 4. Arquitectura general explicada de forma sencilla
 
-Para que el programa sea ordenado y fácil de mantener, está dividido en **dos grandes bloques** (esquema **Diseño vs. Negocio**), de forma similar a cómo se organiza la construcción de un edificio:
+Para que el programa sea ordenado y fácil de mantener, está dividido en **dos grandes capas** (esquema **Diseño vs. Negocio**), de forma similar a cómo se organiza la construcción de un edificio. Dentro de cada capa, los archivos se agrupan en **subpaquetes por responsabilidad**:
 
-| Bloque | Carpeta | ¿Qué hace en palabras simples? |
-|--------|---------|--------------------------------|
-| **1. Los Planos y Reglas (`diseno`)** | `src/diseno/` | Define las **reglas generales** y los **moldes base**. Aquí se establece qué datos básicos tiene cualquier vehículo (marca, modelo, año, color, condición, kilometraje y precio), qué datos identifican a un cliente (DNI, nombre, contacto) y cómo se registra una venta (fecha, comprador, unidad y precio). También viven las listas de opciones permitidas y los avisos de error del dominio. |
-| **2. La Operación Diaria (`negocio`)** | `src/negocio/` | Es la **concesionaria en funcionamiento**. Toma los moldes generales y crea los vehículos reales (**Automóvil**, **Camioneta** y **Motocicleta**), registra clientes, concreta ventas descontando stock, organiza las colecciones en memoria, guarda y lee los archivos en el disco (`datos/vehiculos.csv`, `datos/clientes.csv`, `datos/ventas.csv`) y muestra el menú en pantalla para conversar con el usuario. |
+| Capa | Subpaquete | Carpeta | ¿Qué contiene? |
+|------|------------|---------|----------------|
+| `diseno` | `diseno.entidades` | `src/diseno/entidades/` | `Vehiculo`, `Cliente` y `Venta`: los moldes del dominio. |
+| `diseno` | `diseno.interfaces` | `src/diseno/interfaces/` | `IDescriptibleDirectivo`, `IGestionConcesionaria` e `IPersistibleArchivo`: los contratos. |
+| `diseno` | `diseno.enums` | `src/diseno/enums/` | `Marca`, `Color`, `CondicionVehiculo`, `TipoCarroceria` y `TipoMotocicleta`. |
+| `diseno` | `diseno.excepciones` | `src/diseno/excepciones/` | `ConcesionariaException` y sus 8 subclases. |
+| `negocio` | `negocio` (raíz) | `src/negocio/` | `Main`: el punto de entrada que arma el programa. |
+| `negocio` | `negocio.vehiculos` | `src/negocio/vehiculos/` | `Automovil`, `Camioneta` y `Motocicleta`: los vehículos reales. |
+| `negocio` | `negocio.servicios` | `src/negocio/servicios/` | `GestorConcesionaria` y los 3 persistidores (`ArchivoVehiculosPersistidor`, `ArchivoClientesPersistidor` y `ArchivoVentasPersistidor`). |
+| `negocio` | `negocio.consola` | `src/negocio/consola/` | `MenuConsola` y `ValidadorDataEntry`: la conversación con el usuario. |
+
+En palabras simples: `diseno` define **qué es** cada cosa y **qué reglas** cumple; `negocio` define **cómo se usa** esa base para atender la concesionaria todos los días.
 
 ### Cómo fluye la información paso a paso
 

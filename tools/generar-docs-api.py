@@ -37,7 +37,14 @@ ALLOWED_TAGS = r"(?:p|ul|ol|li|b|i|em|strong|code|pre|br|tt|dl|dt|dd)"
 
 PACKAGE_LABEL = {
     "diseno": "Reglas y moldes base",
+    "diseno.entidades": "Entidades del dominio",
+    "diseno.interfaces": "Contratos e interfaces",
+    "diseno.enums": "Enumeraciones permitidas",
+    "diseno.excepciones": "Excepciones del dominio",
     "negocio": "Operacion diaria",
+    "negocio.vehiculos": "Vehiculos concretos",
+    "negocio.servicios": "Servicios y persistencia",
+    "negocio.consola": "Interfaz por consola",
 }
 
 
@@ -213,7 +220,7 @@ class TypeDoc:
         self.constructors: list[Member] = []
         self.methods: list[Member] = []
         self.constants: list[Member] = []
-        self.page = f"{self.package}/{self.name}.html"
+        self.page = f"{self.package.replace('.', '/')}/{self.name}.html"
 
     # etiqueta legible -----------------------------------------------------
     @property
@@ -804,8 +811,7 @@ class Site:
   </div>
   <nav>
     {a('index.html','Resumen','resumen')}
-    {a('diseno/paquete.html','Paquete diseno','diseno')}
-    {a('negocio/paquete.html','Paquete negocio','negocio')}
+    {a('index.html#tipos-por-paquete','Paquetes','paquetes')}
     {a('relaciones.html','Relaciones','relaciones')}
     {a('arbol-jerarquia.html','Árbol de jerarquía','arbol')}
     {a('indice-general.html','Índice general','indice')}
@@ -819,7 +825,7 @@ class Site:
             f'<li><a href="{rel_href(page, "index.html")}"{act}>Resumen general</a></li>'
         )
         for pkg in sorted(self.by_pkg):
-            dot = "diseno" if pkg == "diseno" else "negocio"
+            dot = "diseno" if pkg.startswith("diseno") else "negocio"
             parts.append(
                 f'<li class="pkg"><span class="dot {dot}"></span>{pkg}'
                 f'<span style="font-weight:400"> ({len(self.by_pkg[pkg])})</span></li>'
@@ -880,7 +886,7 @@ class Site:
         return f'<a href="{rel_href(page, t.page)}">{html.escape(label or t.name)}</a>'
 
     def type_chip(self, page: str, t: TypeDoc) -> str:
-        pkg = "diseno" if t.package == "diseno" else "negocio"
+        pkg = "diseno" if t.package.startswith("diseno") else "negocio"
         return f'<a class="chip {pkg}" href="{rel_href(page, t.page)}">{t.name}</a>'
 
     def external_type(self, name: str, page: str) -> str:
@@ -972,20 +978,40 @@ class Site:
             rows.append("</tbody></table>")
 
         # diagramas
+        def caja(nombre: str) -> str:
+            t = self.graph.by_name.get(nombre)
+            if not t:
+                return f'<span class="caja">{html.escape(nombre)}</span>'
+            etiqueta = nombre
+            if "abstract" in t.mods:
+                etiqueta += " · abstract"
+            elif t.kind == "interface":
+                etiqueta += " · interfaz"
+            top = "diseno" if t.package.startswith("diseno") else "negocio"
+            return f'<a class="caja {top}" href="{t.page}">{html.escape(etiqueta)}</a>'
+
+        def subarbol(nombre: str, seen: set[str]) -> str:
+            t = self.graph.by_name.get(nombre)
+            if not t or nombre in seen:
+                return ""
+            seen = seen | {nombre}
+            hijos = [c for c in self.graph.children(nombre) if c.name not in seen]
+            if not hijos:
+                return caja(nombre)
+            inner = "".join(f"<li>{subarbol(c.name, seen)}</li>" for c in hijos)
+            return caja(nombre) + f"<ul>{inner}</ul>"
+
+        jerarquia_vehiculos = subarbol("Vehiculo", set())
+        jerarquia_excepciones = subarbol("ConcesionariaException", set())
+
         diagramas = f"""
 <div class="grid-2">
   <div class="diagrama">
     <div class="titulo">Jerarquía de vehículos</div>
     <ul class="arbol">
-      <li><a class="caja" href="diseno/IDescriptibleDirectivo.html">IDescriptibleDirectivo</a>
+      <li>{caja("IDescriptibleDirectivo")}
         <ul>
-          <li><a class="caja" href="diseno/Vehiculo.html">Vehiculo · abstract</a>
-            <ul>
-              <li><a class="caja" href="negocio/Automovil.html">Automovil</a></li>
-              <li><a class="caja" href="negocio/Camioneta.html">Camioneta</a></li>
-              <li><a class="caja" href="negocio/Motocicleta.html">Motocicleta</a></li>
-            </ul>
-          </li>
+          <li>{jerarquia_vehiculos}</li>
         </ul>
       </li>
     </ul>
@@ -995,24 +1021,26 @@ class Site:
   <div class="diagrama">
     <div class="titulo">Cadena de arranque y composición</div>
     <div class="flujo">
-      <div class="paso"><a class="caja negocio" href="negocio/Main.html">Main</a></div>
+      <div class="paso">{caja("Main")}</div>
       <div class="flecha">crea</div>
       <div class="paso">
         <div class="fila">
-          <a class="caja negocio" href="negocio/MenuConsola.html">MenuConsola</a>
-          <a class="caja negocio" href="negocio/ValidadorDataEntry.html">ValidadorDataEntry</a>
+          {caja("MenuConsola")}
+          {caja("ValidadorDataEntry")}
         </div>
       </div>
       <div class="flecha">tiene</div>
-      <div class="paso">
-        <a class="caja negocio" href="negocio/GestorConcesionaria.html">GestorConcesionaria</a>
-      </div>
+      <div class="paso">{caja("GestorConcesionaria")}</div>
       <div class="flecha">tiene (IPersistibleArchivo)</div>
       <div class="paso">
-        <a class="caja negocio" href="negocio/ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor</a>
+        <div class="fila">
+          {caja("ArchivoVehiculosPersistidor")}
+          {caja("ArchivoClientesPersistidor")}
+          {caja("ArchivoVentasPersistidor")}
+        </div>
       </div>
       <div class="flecha">lee / escribe</div>
-      <div class="paso"><span class="caja">datos/vehiculos.csv</span></div>
+      <div class="paso"><span class="caja">datos/vehiculos.csv · clientes.csv · ventas.csv</span></div>
     </div>
   </div>
 </div>
@@ -1020,14 +1048,7 @@ class Site:
 <div class="diagrama">
   <div class="titulo">Excepciones del dominio</div>
   <ul class="arbol">
-    <li><a class="caja" href="diseno/ConcesionariaException.html">ConcesionariaException · extends Exception</a>
-      <ul>
-        <li><a class="caja" href="diseno/DatosVehiculoInvalidosException.html">DatosVehiculoInvalidosException</a></li>
-        <li><a class="caja" href="diseno/PersistenciaArchivoException.html">PersistenciaArchivoException</a></li>
-        <li><a class="caja" href="diseno/VehiculoDuplicadoException.html">VehiculoDuplicadoException</a></li>
-        <li><a class="caja" href="diseno/VehiculoNoEncontradoException.html">VehiculoNoEncontradoException</a></li>
-      </ul>
-    </li>
+    <li>{jerarquia_excepciones}</li>
   </ul>
 </div>
 """
@@ -1039,11 +1060,11 @@ class Site:
   <span class="badge tipo">{len(self.types)} tipos</span>
   <span class="badge tipo">{total_methods} métodos</span>
   <span class="badge tipo">{total_fields} campos y constantes</span>
-  <span class="badge tipo">2 paquetes</span>
+  <span class="badge tipo">{len(self.by_pkg)} paquetes</span>
 </div>
 
-<p>Aplicación de consola en Java para administrar el inventario de una concesionaria multimarcas
-(Automóviles, Camionetas y Motocicletas, nuevos y usados) con persistencia en archivos de texto.
+<p>Aplicación de consola en Java para administrar una concesionaria multimarcas
+(vehículos, clientes y ventas) con persistencia en archivos de texto.
 Esta página documenta <strong>todas las clases, interfaces y enumeraciones</strong> del proyecto,
 sus métodos y las relaciones que las conectan.</p>
 
@@ -1054,13 +1075,14 @@ La página <a href="relaciones.html">Relaciones</a> muestra el mapa completo y l
 <a href="arbol-jerarquia.html">jerarquía</a> muestra el árbol de herencia.
 </div>
 
-<h2>Arquitectura en dos paquetes</h2>
+<h2>Arquitectura en dos capas y siete subpaquetes</h2>
 <p>El proyecto aplica el esquema <strong>Diseño vs. Negocio</strong>: <code>diseno</code> contiene las
-reglas y los moldes (dominio), y <code>negocio</code> contiene la operación concreta (menú, gestor y
-persistencia).</p>
+reglas y los moldes (entidades, interfaces, enums y excepciones), y <code>negocio</code> contiene la
+operación concreta (vehículos, servicios/persistencia y consola). Los subpaquetes solo ordenan los
+archivos; la separación de fondo sigue siendo entre diseño y negocio.</p>
 {diagramas}
 
-<h2>Tipos por paquete</h2>
+<h2 id="tipos-por-paquete">Tipos por paquete</h2>
 {''.join(rows)}
 """
         self.page(page, "Referencia de la API · Concesionaria Multimarcas", "resumen", body)
@@ -1068,7 +1090,8 @@ persistencia).</p>
     # ------------------------------------------------------------ paquetes
     def build_packages(self) -> None:
         for pkg, types in self.by_pkg.items():
-            page = f"{pkg}/paquete.html"
+            page = f"{pkg.replace('.', '/')}/paquete.html"
+            top = "diseno" if pkg.startswith("diseno") else "negocio"
             rows = "".join(
                 "<tr>"
                 f'<td><a href="{t.name}.html"><strong>{t.name}</strong></a></td>'
@@ -1078,10 +1101,10 @@ persistencia).</p>
                 for t in types
             )
             body = f"""
-<div class="miga"><a href="../index.html">Resumen</a> › Paquete</div>
+<div class="miga"><a href="{rel_href(page, 'index.html')}">Resumen</a> › Paquete</div>
 <h1>Paquete <code>{pkg}</code></h1>
 <div class="meta">
-  <span class="badge {pkg}">{pkg}</span>
+  <span class="badge {top}">{pkg}</span>
   <span class="badge tipo">{len(types)} tipos</span>
 </div>
 <p>{PACKAGE_LABEL.get(pkg, '')}.</p>
@@ -1270,11 +1293,11 @@ persistencia).</p>
                 )
 
         body = f"""
-<div class="miga"><a href="../index.html">Resumen</a> ›
+<div class="miga"><a href="{rel_href(page, 'index.html')}">Resumen</a> ›
 <a href="paquete.html">{t.package}</a> › {t.name}</div>
 <h1>{t.name}</h1>
 <div class="meta">
-  <span class="badge {t.package}">{t.package}</span>
+  <span class="badge {'diseno' if t.package.startswith('diseno') else 'negocio'}">{t.package}</span>
   <span class="badge tipo">{t.label}</span>
 </div>
 <div class="firma">{html.escape(declaracion)}</div>
@@ -1351,6 +1374,13 @@ persistencia).</p>
 <th>Origen</th><th>Destino</th><th>Evidencia</th>
 </tr></thead><tbody>{''.join(rows)}</tbody></table>""")
 
+        def link(nombre: str, sufijo: str = "") -> str:
+            t = self.graph.by_name.get(nombre)
+            etiqueta = html.escape(nombre + sufijo)
+            if not t:
+                return f'<span class="caja">{etiqueta}</span>'
+            return f'<a class="caja" href="{rel_href(page, t.page)}">{etiqueta}</a>'
+
         body = f"""
 <div class="miga"><a href="index.html">Resumen</a> › Relaciones</div>
 <h1>Mapa de relaciones</h1>
@@ -1360,21 +1390,25 @@ interfaces, campos, firmas de métodos e instanciaciones con <code>new</code>.</
 <div class="diagrama">
   <div class="titulo">Resumen visual</div>
   <ul class="arbol">
-    <li><a class="caja" href="diseno/IGestionConcesionaria.html">IGestionConcesionaria</a>
-      <ul><li><a class="caja" href="negocio/GestorConcesionaria.html">GestorConcesionaria · implementa</a></li></ul>
+    <li>{link('IGestionConcesionaria')}
+      <ul><li>{link('GestorConcesionaria', ' · implementa')}</li></ul>
     </li>
   </ul>
   <ul class="arbol">
-    <li><a class="caja" href="diseno/IPersistibleArchivo.html">IPersistibleArchivo&lt;Vehiculo&gt;</a>
-      <ul><li><a class="caja" href="negocio/ArchivoVehiculosPersistidor.html">ArchivoVehiculosPersistidor · implementa</a></li></ul>
-    </li>
-  </ul>
-  <ul class="arbol">
-    <li><a class="caja" href="diseno/Vehiculo.html">Vehiculo</a>
+    <li>{link('IPersistibleArchivo', '<Vehiculo>')}
       <ul>
-        <li><a class="caja" href="negocio/Automovil.html">Automovil</a></li>
-        <li><a class="caja" href="negocio/Camioneta.html">Camioneta</a></li>
-        <li><a class="caja" href="negocio/Motocicleta.html">Motocicleta</a></li>
+        <li>{link('ArchivoVehiculosPersistidor', ' · implementa')}</li>
+        <li>{link('ArchivoClientesPersistidor', ' · implementa')}</li>
+        <li>{link('ArchivoVentasPersistidor', ' · implementa')}</li>
+      </ul>
+    </li>
+  </ul>
+  <ul class="arbol">
+    <li>{link('Vehiculo')}
+      <ul>
+        <li>{link('Automovil')}</li>
+        <li>{link('Camioneta')}</li>
+        <li>{link('Motocicleta')}</li>
       </ul>
     </li>
   </ul>

@@ -51,7 +51,7 @@ Ubicate en la carpeta raíz del proyecto (donde están `src/`, `datos/` y `READM
 
 ```bash
 mkdir -p out
-javac -d out src/diseno/*.java src/negocio/*.java
+javac -d out $(find src -name "*.java")
 ```
 
 - `mkdir -p out` crea la carpeta de salida si no existe. Esa carpeta no se incluye en el repositorio,
@@ -63,7 +63,7 @@ En Windows con CMD/PowerShell, creá la carpeta de salida primero:
 
 ```powershell
 mkdir out
-javac -d out src\diseno\*.java src\negocio\*.java
+javac -d out (Get-ChildItem src -Recurse -Filter *.java).FullName
 ```
 
 ---
@@ -487,8 +487,8 @@ operación, aunque el cliente ya no esté registrado.
 
 Si querés comprobar que el sistema funciona correctamente:
 
-```bash
-javac -d out src/diseno/*.java src/negocio/*.java test/ConcesionariaTest.java
+```powershell
+javac -d out (Get-ChildItem src -Recurse -Filter *.java).FullName test/ConcesionariaTest.java
 java -cp out ConcesionariaTest
 ```
 
@@ -499,5 +499,5 @@ El resultado indica cuántas pruebas pasaron. Este comando no modifica tu invent
 ## ¿Y si quiero entender el código?
 
 - [README](README.md) — arquitectura general explicada de forma sencilla.
-- `src/diseno/` — reglas, moldes base y validaciones del dominio.
-- `src/negocio/` — operación diaria: menú, gestor y persistencia en archivos.
+- `src/diseno/` — reglas y moldes base, ordenados en `entidades/`, `interfaces/`, `enums/` y `excepciones/`.
+- `src/negocio/` — operación diaria: `vehiculos/`, `servicios/` (gestor y persistencia) y `consola/`.

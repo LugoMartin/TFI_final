@@ -44,7 +44,7 @@ OpenCode se utilizó dentro del repositorio, con tareas acotadas y verificables:
 
 - Lectura de la estructura existente (`src/diseno`, `src/negocio`, `test`, `docs`, `datos`) antes de proponer cambios.
 - Implementación y ajuste de clases del dominio, persistencia en archivos CSV, gestor de la concesionaria y menú por consola.
-- Revisión de la separación entre **diseño** (contratos, reglas y excepciones del dominio) y **negocio** (implementaciones, servicios y persistencia).
+- Revisión de la separación entre **diseño** (contratos, reglas y excepciones del dominio) y **negocio** (implementaciones, servicios y persistencia), organizados en subpaquetes: `entidades`, `interfaces`, `enums` y `excepciones`; `vehiculos`, `servicios` y `consola`.
 - Generación de documentación y del mapa de relaciones UML.
 - Ejecución de la compilación y de la suite `ConcesionariaTest` para comprobar que los cambios no rompieran el comportamiento existente.
 

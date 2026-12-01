@@ -58,24 +58,35 @@
 
 <!-- ============ 2. ARQUITECTURA ============ -->
 <section id="arquitectura">
-  <h2><span class="num">1</span> Arquitectura: dos paquetes</h2>
-  <p class="lead">El código está dividido en dos carpetas (paquetes). La idea es separar <b>el “qué”</b> (contratos y conceptos) del <b>“cómo”</b> (la implementación concreta).</p>
+  <h2><span class="num">1</span> Arquitectura: dos capas y siete subpaquetes</h2>
+  <p class="lead">El código se organiza en dos <b>capas</b> (<code>diseno</code> y <code>negocio</code>) y, dentro de cada una, en <b>subpaquetes</b> por responsabilidad. La idea sigue siendo separar <b>el “qué”</b> (contratos y conceptos) del <b>“cómo”</b> (la implementación concreta), pero ahora cada archivo tiene una carpeta fácil de ubicar.</p>
+  <pre class="code">src/
+├── diseno/
+│   ├── entidades/      ← Vehiculo, Cliente, Venta
+│   ├── interfaces/     ← los 3 contratos
+│   ├── enums/          ← Marca, Color, Condicion, Carroceria, TipoMoto
+│   └── excepciones/    ← ConcesionariaException + 8 subclases
+└── negocio/
+    ├── Main.java       ← arranque (queda en la raíz)
+    ├── vehiculos/      ← Automovil, Camioneta, Motocicleta
+    ├── servicios/      ← Gestor + los 3 persistidores
+    └── consola/        ← MenuConsola, ValidadorDataEntry</pre>
   <p class="hint">👆 Hacé clic en cualquier clase para ver qué hace y un fragmento de su código.</p>
 
   <div class="packages">
     <div class="pkg pkg-diseno">
       <h3>📐 <code>diseno</code> <small>— el plano: qué existe y qué se promete</small></h3>
-      <div class="group"><span class="glabel">Clase abstracta</span><div class="chips" data-group="abstract"></div></div>
-      <div class="group"><span class="glabel">Entidades</span><div class="chips" data-group="entity"></div></div>
-      <div class="group"><span class="glabel">Interfaces (contratos)</span><div class="chips" data-group="interface"></div></div>
-      <div class="group"><span class="glabel">Enums (listas cerradas de valores)</span><div class="chips" data-group="enum"></div></div>
-      <div class="group"><span class="glabel">Excepciones (errores propios)</span><div class="chips" data-group="exception"></div></div>
+      <div class="group"><span class="glabel">Clase abstracta · <code>diseno.entidades</code></span><div class="chips" data-group="abstract"></div></div>
+      <div class="group"><span class="glabel">Entidades · <code>diseno.entidades</code></span><div class="chips" data-group="entity"></div></div>
+      <div class="group"><span class="glabel">Interfaces (contratos) · <code>diseno.interfaces</code></span><div class="chips" data-group="interface"></div></div>
+      <div class="group"><span class="glabel">Enums (listas cerradas de valores) · <code>diseno.enums</code></span><div class="chips" data-group="enum"></div></div>
+      <div class="group"><span class="glabel">Excepciones (errores propios) · <code>diseno.excepciones</code></span><div class="chips" data-group="exception"></div></div>
     </div>
     <div class="pkg pkg-negocio">
       <h3>🏗️ <code>negocio</code> <small>— la obra: cómo se hace</small></h3>
-      <div class="group"><span class="glabel">Vehículos concretos</span><div class="chips" data-group="vehicle"></div></div>
-      <div class="group"><span class="glabel">Servicios</span><div class="chips" data-group="service"></div></div>
-      <div class="group"><span class="glabel">Interfaz de usuario y arranque</span><div class="chips" data-group="ui"></div></div>
+      <div class="group"><span class="glabel">Vehículos concretos · <code>negocio.vehiculos</code></span><div class="chips" data-group="vehicle"></div></div>
+      <div class="group"><span class="glabel">Servicios · <code>negocio.servicios</code></span><div class="chips" data-group="service"></div></div>
+      <div class="group"><span class="glabel">Consola y arranque · <code>negocio.consola</code> + <code>negocio</code></span><div class="chips" data-group="ui"></div></div>
     </div>
   </div>
 

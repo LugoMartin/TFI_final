@@ -1,2 +1,8 @@
-diseno
+diseno.entidades
+diseno.enums
+diseno.excepciones
+diseno.interfaces
 negocio
+negocio.consola
+negocio.servicios
+negocio.vehiculos

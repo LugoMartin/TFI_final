@@ -87,7 +87,7 @@
      ===================================================================== */
   const CLASSES = {
     Vehiculo: {
-      group: 'abstract', kind: 'abstract class', pkg: 'diseno',
+      group: 'abstract', kind: 'abstract class', pkg: 'diseno.entidades',
       role: 'El molde común de todos los vehículos. Guarda los datos que comparten (código, marca, modelo, año, color, condición, kilometraje, precio) y protege sus reglas: cada setter valida antes de asignar.',
       analogy: 'Es el “formulario base” que cualquier vehículo tiene que completar bien para poder existir.',
       methods: ['validarYAsignarCondicionYKilometraje() → regla: Nuevo = 0 Km, Usado > 0 Km', 'calcularGastoAdministrativo() → abstracto, cada hijo lo resuelve', 'obtenerFichaDirectivo() → resumen de una línea', 'compareTo() → ordena por marca, modelo, código', 'equals()/hashCode() → dos vehículos son iguales si tienen el mismo código'],
@@ -104,7 +104,7 @@
 }`,
     },
     Cliente: {
-      group: 'entity', kind: 'class', pkg: 'diseno',
+      group: 'entity', kind: 'class', pkg: 'diseno.entidades',
       role: 'Representa al comprador (o al particular que entrega un usado). Normaliza el DNI a solo digitos, valida telefono (6 a 15 digitos), email y textos obligatorios, y sabe convertirse a y desde una linea CSV.',
       analogy: 'La ficha del cliente: si el DNI no tiene 7 u 8 digitos, no entra.',
       methods: ['getDni() / setDni() → normaliza a solo digitos (7 u 8)', 'getNombre() · getApellido() · getTelefono() · getEmail() · getDireccion()', 'obtenerApellidoNombre() → "Apellido, Nombre"', 'aRegistroArchivo() / desdeRegistroArchivo() → CSV', 'compareTo() → apellido, nombre, DNI', 'equals()/hashCode() → dos clientes son iguales si tienen el mismo DNI'],
@@ -125,7 +125,7 @@
 }`,
     },
     Venta: {
-      group: 'entity', kind: 'class', pkg: 'diseno',
+      group: 'entity', kind: 'class', pkg: 'diseno.entidades',
       role: 'Representa una operacion cerrada. Guarda una foto historica: codigo y descripcion del vehiculo, DNI y nombre del cliente, fecha y precio. Asi la venta sigue siendo legible aunque la unidad ya no este en el inventario.',
       analogy: 'La factura: aunque el auto ya salio del salon, la operacion queda registrada.',
       methods: ['getIdVenta() / setIdVenta() → identificador único (el gestor genera VTA-0001)', 'getFecha() / setFecha(LocalDate)', 'getDniCliente() · getNombreCliente() · getCodigoVehiculo() · getDescripcionVehiculo() · getPrecioVenta()', 'aRegistroArchivo() / desdeRegistroArchivo() → CSV', 'compareTo() → fecha, luego ID', 'equals()/hashCode() → dos ventas son iguales si tienen el mismo ID'],
@@ -144,7 +144,7 @@
 }`,
     },
     IGestionConcesionaria: {
-      group: 'interface', kind: 'interface', pkg: 'diseno',
+      group: 'interface', kind: 'interface', pkg: 'diseno.interfaces',
       role: 'El contrato de “qué puede hacer” la concesionaria con inventario, clientes y ventas: registrar, buscar, eliminar, listar, filtrar, vender, generar el informe, guardar y cargar. No dice cómo, solo promete.',
       analogy: 'Es la descripción del puesto de “Gerente”. GestorConcesionaria es la persona contratada que lo cumple.',
       methods: ['registrarVehiculo(Vehiculo) · buscarPorCodigo(String) · eliminarPorCodigo(String)', 'listarTodos() · filtrarPorCondicion() · filtrarPorMarca()', 'registrarCliente(Cliente) · buscarClientePorDni(String) · listarClientes()', 'registrarVenta(codigo, dni) · listarVentas() · listarVentasDeCliente(dni)', 'generarInformeDirectivos()', 'guardarEnArchivo() · cargarDesdeArchivo()'],
@@ -158,7 +158,7 @@
 }`,
     },
     'IPersistibleArchivo<T>': {
-      group: 'interface', kind: 'interface genérica', pkg: 'diseno',
+      group: 'interface', kind: 'interface genérica', pkg: 'diseno.interfaces',
       role: 'Contrato para guardar y leer una lista de objetos en un archivo. Es genérica (<T>): se usa con Vehiculo, Cliente y Venta.',
       analogy: 'Es el “manual del archivista”. Si mañana quisieras guardar en JSON, harías otro archivista que cumpla este mismo manual y el Gestor ni se enteraría.',
       methods: ['guardarTodos(List<T>)', 'cargarTodos() → List<T>', 'exportarTexto(ruta, contenido)', 'getRutaArchivo()'],
@@ -171,7 +171,7 @@
 }`,
     },
     IDescriptibleDirectivo: {
-      group: 'interface', kind: 'interface', pkg: 'diseno',
+      group: 'interface', kind: 'interface', pkg: 'diseno.interfaces',
       role: 'Contrato que obliga a cada vehículo a saber describirse para los directivos (Marca, Modelo, Año, Color, Carrocería/Tipo) y a convertirse en una línea de CSV.',
       analogy: 'Es como exigir que cada vehículo traiga su propia “etiqueta de vidriera”.',
       methods: ['obtenerTipoVehiculo()', 'obtenerDetalleCarroceriaOTipo()', 'obtenerFichaDirectivo()', 'aRegistroArchivo() → línea CSV'],
@@ -184,7 +184,7 @@
 }`,
     },
     Marca: {
-      group: 'enum', kind: 'enum', pkg: 'diseno',
+      group: 'enum', kind: 'enum', pkg: 'diseno.enums',
       role: 'Lista cerrada de marcas permitidas (Toyota, Ford, Honda, Yamaha…), cada una con su nombre para mostrar y país de origen.',
       analogy: 'Es un menú fijo: no podés inventar una marca, solo elegir una de la lista.',
       methods: ['getNombreMostrar()', 'getPaisOrigen()', 'desdeTextoOIndice(String) → convierte "TOYOTA" o "1" en Marca.TOYOTA'],
@@ -197,7 +197,7 @@
 }`,
     },
     Color: {
-      group: 'enum', kind: 'enum', pkg: 'diseno',
+      group: 'enum', kind: 'enum', pkg: 'diseno.enums',
       role: 'Lista cerrada de colores disponibles con su descripción.',
       analogy: 'La carta de colores de fábrica.',
       methods: ['getDescripcion()', 'desdeTextoOIndice(String)'],
@@ -208,7 +208,7 @@
 }`,
     },
     CondicionVehiculo: {
-      group: 'enum', kind: 'enum', pkg: 'diseno',
+      group: 'enum', kind: 'enum', pkg: 'diseno.enums',
       role: 'Solo dos valores: NUEVO (0 Km) o USADO. Cada uno sabe si es cero kilómetro, y eso usa Vehiculo para validar el kilometraje.',
       analogy: 'La etiqueta “0 Km” o “Usado” pegada en el parabrisas.',
       methods: ['getEtiqueta()', 'getEsCeroKilometro()', 'desdeTextoOIndice(String)'],
@@ -219,7 +219,7 @@
 }`,
     },
     TipoCarroceria: {
-      group: 'enum', kind: 'enum', pkg: 'diseno',
+      group: 'enum', kind: 'enum', pkg: 'diseno.enums',
       role: 'Carrocerías posibles. Cada una indica si es apta para Automóvil y/o para Camioneta (por ejemplo, SUV sirve para los dos; Pick-up solo para camioneta).',
       analogy: 'Un catálogo con “sirve para autos ✔ / sirve para camionetas ✔”.',
       methods: ['getDescripcion()', 'getAptoAutomovil()', 'getAptoCamioneta()'],
@@ -232,7 +232,7 @@
 }`,
     },
     TipoMotocicleta: {
-      group: 'enum', kind: 'enum', pkg: 'diseno',
+      group: 'enum', kind: 'enum', pkg: 'diseno.enums',
       role: 'Tipos de moto: Street, Scooter, Naked, Deportiva, Enduro, Touring, Custom. Es el equivalente a la “carrocería” pero para motos.',
       analogy: 'El estilo de la moto.',
       methods: ['getDescripcion()', 'desdeTextoOIndice(String)'],
@@ -243,7 +243,7 @@
 }`,
     },
     ConcesionariaException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'La “madre” de todos los errores propios del sistema. Hereda de Exception, por eso es checked: Java obliga a atraparla o declararla.',
       analogy: 'La categoría general “problema en la concesionaria”.',
       methods: ['ConcesionariaException(mensaje)', 'ConcesionariaException(mensaje, causa)'],
@@ -253,7 +253,7 @@
 }`,
     },
     DatosVehiculoInvalidosException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza cuando un dato rompe una regla: año fuera de rango, precio ≤ 0, código con “;”, un 0 Km con kilómetros, carrocería incompatible…',
       analogy: '“Este formulario está mal completado”.',
       methods: ['La lanzan los setters de Vehiculo y de sus subclases'],
@@ -262,7 +262,7 @@
     "El precio del vehiculo debe ser un valor mayor a cero.");`,
     },
     VehiculoDuplicadoException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza al registrar un vehículo cuyo código ya existe en el inventario.',
       analogy: '“Ya tenemos un auto con esa patente”.',
       methods: ['La lanza GestorConcesionaria.registrarVehiculo()'],
@@ -270,7 +270,7 @@
       code: `super("Ya existe un vehiculo registrado con el codigo: " + codigo);`,
     },
     VehiculoNoEncontradoException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza al buscar, modificar o eliminar un código que no existe.',
       analogy: '“No encuentro esa ficha en el fichero”.',
       methods: ['La lanza GestorConcesionaria.buscarPorCodigo()'],
@@ -278,7 +278,7 @@
       code: `super("No se encontro ningun vehiculo con el codigo: " + codigo);`,
     },
     PersistenciaArchivoException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza si falla leer o escribir el archivo, o si una línea del CSV está corrupta. Envuelve la causa original.',
       analogy: '“Se trabó el cajón del archivo” o “esta hoja está ilegible”.',
       methods: ['La lanzan los tres persistidores y GestorConcesionaria al guardar o cargar'],
@@ -287,7 +287,7 @@
     "Datos corruptos en la linea " + numeroLinea + " del archivo: " + ex.getMessage(), ex);`,
     },
     DatosClienteInvalidosException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza cuando un dato del cliente rompe una regla: DNI fuera de 7 u 8 digitos, telefono fuera de 6 a 15 digitos, email invalido o un texto obligatorio vacio.',
       analogy: '“Esta ficha de cliente esta mal completada”.',
       methods: ['La lanzan los setters y el constructor de Cliente'],
@@ -296,7 +296,7 @@
     "El DNI debe contener entre 7 y 8 digitos numericos.");`,
     },
     ClienteDuplicadoException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza al registrar un cliente cuyo DNI ya existe en la lista de clientes.',
       analogy: '“Ese DNI ya esta en el registro de clientes”.',
       methods: ['La lanza GestorConcesionaria.registrarCliente()'],
@@ -304,7 +304,7 @@
       code: `throw new ClienteDuplicadoException(cliente.getDni());`,
     },
     ClienteNoEncontradoException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza al buscar un DNI que no existe: al consultar un cliente, al vender o al pedir su historial de ventas.',
       analogy: '“No encuentro esa ficha en el registro de clientes”.',
       methods: ['La lanza GestorConcesionaria.buscarClientePorDni()'],
@@ -313,7 +313,7 @@
     "No se encontro ningun cliente con el DNI: " + dni);`,
     },
     VentaInvalidaException: {
-      group: 'exception', kind: 'exception', pkg: 'diseno',
+      group: 'exception', kind: 'exception', pkg: 'diseno.excepciones',
       role: 'Se lanza cuando los datos de la operacion no cierran: ID, fecha, DNI, codigo, descripcion o precio de venta invalidos.',
       analogy: '“Esta factura no se puede emitir”.',
       methods: ['La lanzan el constructor y los setters de Venta; la propaga registrarVenta()'],
@@ -322,7 +322,7 @@
     "El precio de venta debe ser un valor mayor a cero.");`,
     },
     Automovil: {
-      group: 'vehicle', kind: 'class', pkg: 'negocio',
+      group: 'vehicle', kind: 'class', pkg: 'negocio.vehiculos',
       role: 'Un Vehiculo con carrocería de auto, cantidad de puertas (2 a 5) y tipo de transmisión. Rechaza carrocerías que no son aptas para auto.',
       analogy: 'Una ficha de “auto” que hereda todo el formulario base y agrega sus casilleros.',
       methods: ['calcularGastoAdministrativo() → 3.5% nuevo / 2% usado + USD 150 si es automático', 'aRegistroArchivo() → "AUTOMOVIL;..."', 'obtenerTipoVehiculo() → "Automovil"'],
@@ -337,7 +337,7 @@
 }`,
     },
     Camioneta: {
-      group: 'vehicle', kind: 'class', pkg: 'negocio',
+      group: 'vehicle', kind: 'class', pkg: 'negocio.vehiculos',
       role: 'Un Vehiculo con carrocería de camioneta, capacidad de carga (200 a 5000 kg) y tracción 4x4 sí/no.',
       analogy: 'La ficha de “camioneta”.',
       methods: ['calcularGastoAdministrativo() → 4% nuevo / 2.5% usado + USD 250 si es 4x4', 'aRegistroArchivo() → "CAMIONETA;..."'],
@@ -352,7 +352,7 @@
 }`,
     },
     Motocicleta: {
-      group: 'vehicle', kind: 'class', pkg: 'negocio',
+      group: 'vehicle', kind: 'class', pkg: 'negocio.vehiculos',
       role: 'Un Vehiculo con tipo de moto y cilindrada (49 a 2500 cc). En vez de carrocería, informa su tipo.',
       analogy: 'La ficha de “moto”.',
       methods: ['calcularGastoAdministrativo() → 2% nueva / 1.2% usada + USD 90 si tiene 500 cc o más', 'aRegistroArchivo() → "MOTOCICLETA;..."'],
@@ -367,7 +367,7 @@
 }`,
     },
     GestorConcesionaria: {
-      group: 'service', kind: 'class', pkg: 'negocio',
+      group: 'service', kind: 'class', pkg: 'negocio.servicios',
       role: 'El corazón del sistema. Tiene tres listas (inventario, clientes y ventas) y tres persistidores, y cumple IGestionConcesionaria: registra sin duplicados, busca, elimina, filtra, vende descontando stock, arma el informe para directivos y coordina guardado y carga.',
       analogy: 'El gerente: tiene los tres ficheros en el escritorio y decide qué entra y qué sale.',
       methods: ['registrarVehiculo() → contains() usa equals(); si no está, add() y sort()', 'registrarCliente() → equals() por DNI', 'buscarPorCodigo() · eliminarPorCodigo() · buscarClientePorDni()', 'filtrarPorCondicion() · filtrarPorMarca() · filtrarPorTipoVehiculo()', 'registrarVenta() → busca cliente y unidad, descuenta stock, guarda y hace rollback si falla', 'generarInformeDirectivos() → StringBuilder con tabla y totales', 'guardarEnArchivo() → ventas, vehículos y clientes, en ese orden'],
@@ -390,7 +390,7 @@
 }`,
     },
     ArchivoVehiculosPersistidor: {
-      group: 'service', kind: 'class', pkg: 'negocio',
+      group: 'service', kind: 'class', pkg: 'negocio.servicios',
       role: 'Implementa IPersistibleArchivo<Vehiculo>. Escribe cada vehículo como una línea “;” en datos/vehiculos.csv y, al leer, corta cada línea y reconstruye el objeto correcto (Automovil, Camioneta o Motocicleta).',
       analogy: 'El archivista: pasa las fichas a papel y del papel otra vez a fichas.',
       methods: ['guardarTodos() → escribe cabecera + v.aRegistroArchivo() por cada uno', 'cargarTodos() → lee línea por línea', 'parsearLinea() → split(";") y new Automovil/Camioneta/Motocicleta', 'exportarTexto() → informe de directivos a .txt'],
@@ -405,7 +405,7 @@
 }`,
     },
     ArchivoClientesPersistidor: {
-      group: 'service', kind: 'class', pkg: 'negocio',
+      group: 'service', kind: 'class', pkg: 'negocio.servicios',
       role: 'Implementa IPersistibleArchivo<Cliente>. Escribe y lee datos/clientes.csv. Cada linea guarda DNI;NOMBRE;APELLIDO;TELEFONO;EMAIL;DIRECCION y se reconstruye con Cliente.desdeRegistroArchivo().',
       analogy: 'El archivista de las fichas de clientes.',
       methods: ['getRutaArchivo() → datos/clientes.csv', 'guardarTodos() → encabezado + cliente.aRegistroArchivo()', 'cargarTodos() → Cliente.desdeRegistroArchivo() por linea', 'exportarTexto() → informe de texto', 'reemplazarArchivo() / asegurarDirectorioPadre() → privados'],
@@ -420,7 +420,7 @@
 }`,
     },
     ArchivoVentasPersistidor: {
-      group: 'service', kind: 'class', pkg: 'negocio',
+      group: 'service', kind: 'class', pkg: 'negocio.servicios',
       role: 'Implementa IPersistibleArchivo<Venta>. Escribe y lee datos/ventas.csv. Cada linea guarda ID;FECHA;DNI;NOMBRE;CODIGO;DESCRIPCION;PRECIO y se reconstruye con Venta.desdeRegistroArchivo().',
       analogy: 'El archivista del libro de ventas.',
       methods: ['getRutaArchivo() → datos/ventas.csv', 'guardarTodos() → encabezado + venta.aRegistroArchivo()', 'cargarTodos() → Venta.desdeRegistroArchivo() por linea', 'exportarTexto() → informe de texto', 'reemplazarArchivo() / asegurarDirectorioPadre() → privados'],
@@ -435,7 +435,7 @@
 }`,
     },
     ValidadorDataEntry: {
-      group: 'service', kind: 'class', pkg: 'negocio',
+      group: 'service', kind: 'class', pkg: 'negocio.consola',
       role: 'Lee del teclado (Scanner) y no deja pasar un dato mal escrito: si pedís un número entre 2 y 5 y escribís “hola” o “9”, te lo vuelve a preguntar. También muestra solo las carrocerías compatibles.',
       analogy: 'El control de calidad de la puerta: no te deja entrar con el formulario incompleto.',
       methods: ['leerTextoObligatorio()', 'leerEnteroEnRango(msg, min, max)', 'leerDecimalEnRango()', 'leerConfirmacionSiNo()', 'seleccionarMarca() · seleccionarColor() · seleccionarCondicion()', 'seleccionarCarroceriaCompatible(esAutomovil)', 'seleccionarTipoMotocicleta()'],
@@ -446,7 +446,7 @@
 // Repite la pregunta hasta recibir un valor válido`,
     },
     MenuConsola: {
-      group: 'ui', kind: 'class', pkg: 'negocio',
+      group: 'ui', kind: 'class', pkg: 'negocio.consola',
       role: 'La cara del programa. Muestra el menú de 14 opciones, lee la elegida y llama al método correspondiente del Gestor. Es quien atrapa (catch) las excepciones y muestra el mensaje sin que el programa se cierre.',
       analogy: 'El recepcionista: atiende, pregunta y deriva al gerente.',
       methods: ['iniciar() → inicializa datos y entra al bucle while (continuar)', 'registrarNuevoVehiculoInteractivo()', 'buscar… · filtrar… · modificar… · eliminar…', 'registrarClienteInteractivo() · listarClientesInteractivo()', 'registrarVentaInteractiva() · listarVentasInteractivo()', 'guardarAlSalir()'],

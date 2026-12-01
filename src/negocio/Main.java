@@ -1,9 +1,12 @@
 package negocio;
 
-import diseno.IPersistibleArchivo;
-import diseno.Vehiculo;
+import diseno.entidades.Vehiculo;
+import diseno.interfaces.IPersistibleArchivo;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
+import negocio.consola.MenuConsola;
+import negocio.servicios.ArchivoVehiculosPersistidor;
+import negocio.servicios.GestorConcesionaria;
 
 /**
  * Punto de entrada principal de la aplicacion de Concesionaria Multimarcas.
