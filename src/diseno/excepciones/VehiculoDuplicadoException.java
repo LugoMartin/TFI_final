@@ -1,6 +1,5 @@
 package diseno.excepciones;
 
-import diseno.entidades.Vehiculo;
 
 /**
  * Excepcion propia lanzada al intentar registrar un vehiculo cuyo codigo interno

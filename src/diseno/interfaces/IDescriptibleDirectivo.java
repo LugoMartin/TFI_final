@@ -1,6 +1,5 @@
 package diseno.interfaces;
 
-import diseno.entidades.Vehiculo;
 import diseno.enums.Color;
 import diseno.enums.Marca;
 

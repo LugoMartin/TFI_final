@@ -1,6 +1,5 @@
 package diseno.excepciones;
 
-import diseno.entidades.Cliente;
 
 /**
  * Excepcion propia lanzada cuando se intenta registrar un cliente cuyo DNI

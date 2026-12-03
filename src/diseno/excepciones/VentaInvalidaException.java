@@ -1,6 +1,5 @@
 package diseno.excepciones;
 
-import diseno.entidades.Venta;
 
 /**
  * Excepcion propia lanzada cuando los datos de una venta no permiten construir

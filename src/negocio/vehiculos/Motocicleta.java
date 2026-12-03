@@ -1,7 +1,6 @@
 package negocio.vehiculos;
 
 import diseno.entidades.Vehiculo;
-import diseno.entidades.Venta;
 import diseno.enums.Color;
 import diseno.enums.CondicionVehiculo;
 import diseno.enums.Marca;

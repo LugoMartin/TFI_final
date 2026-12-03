@@ -1,6 +1,5 @@
 package diseno.excepciones;
 
-import diseno.entidades.Cliente;
 
 /**
  * Excepcion propia lanzada cuando se solicita un cliente que no se encuentra

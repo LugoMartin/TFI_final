@@ -1,6 +1,5 @@
 package diseno.enums;
 
-import diseno.entidades.Vehiculo;
 import diseno.excepciones.DatosVehiculoInvalidosException;
 
 /**

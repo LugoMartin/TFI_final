@@ -1,6 +1,5 @@
 package diseno.excepciones;
 
-import diseno.entidades.Vehiculo;
 
 /**
  * Excepcion propia lanzada cuando los datos ingresados o asignados a un vehiculo
