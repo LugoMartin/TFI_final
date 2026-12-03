@@ -382,7 +382,6 @@ public class GestorConcesionaria implements IGestionConcesionaria {
                     maximo = Math.max(maximo, Integer.parseInt(id.substring(4)));
                 } catch (NumberFormatException ex) {
                     // Remark: identificadores no correlativos se ignoran al calcular el siguiente
-                    maximo = maximo;
                 }
             }
         }
