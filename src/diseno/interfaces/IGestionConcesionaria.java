@@ -3,7 +3,6 @@ package diseno.interfaces;
 import diseno.entidades.Cliente;
 import diseno.entidades.Vehiculo;
 import diseno.entidades.Venta;
-import diseno.enums.Color;
 import diseno.enums.CondicionVehiculo;
 import diseno.enums.Marca;
 import diseno.excepciones.ClienteDuplicadoException;

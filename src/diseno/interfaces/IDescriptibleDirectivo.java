@@ -1,7 +1,5 @@
 package diseno.interfaces;
 
-import diseno.enums.Color;
-import diseno.enums.Marca;
 
 /**
  * Interfaz que transmite el comportamiento de exposicion de informacion clave

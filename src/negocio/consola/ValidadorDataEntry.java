@@ -1,6 +1,5 @@
 package negocio.consola;
 
-import diseno.entidades.Vehiculo;
 import diseno.enums.Color;
 import diseno.enums.CondicionVehiculo;
 import diseno.enums.Marca;
@@ -10,9 +9,6 @@ import diseno.excepciones.DatosVehiculoInvalidosException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import negocio.vehiculos.Automovil;
-import negocio.vehiculos.Camioneta;
-import negocio.vehiculos.Motocicleta;
 
 /**
  * Componente utilitario del paquete {@code negocio} especializado en los controles
