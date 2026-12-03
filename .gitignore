@@ -16,6 +16,10 @@ odd/
 *.rar
 *.log
 
+# Python (scripts de herramientas)
+__pycache__/
+*.pyc
+
 # IDE
 .idea/
 .vscode/

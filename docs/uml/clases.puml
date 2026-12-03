@@ -1,0 +1,412 @@
+@startuml
+' Diagrama de clases generado por tools/generar-uml.py
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classFontSize 11
+skinparam nodesep 28
+skinparam ranksep 55
+skinparam packageStyle rectangle
+skinparam ArrowColor #475569
+skinparam classBorderColor #94A3B8
+hide circle
+hide empty members
+
+package "diseno.entidades" {
+  abstract class Vehiculo {
+    + {static} ANIO_MINIMO : Integer
+    - codigo : String
+    - marca : Marca
+    - modelo : String
+    - anio : Integer
+    - color : Color
+    - condicion : CondicionVehiculo
+    - kilometraje : Integer
+    - precio : Double
+    --
+    + validarYAsignarCondicionYKilometraje(nuevaCondicion : CondicionVehiculo, nuevoKilometraje : Integer) : void
+    + calcularGastoAdministrativo() : Double {abstract}
+    + obtenerFichaDirectivo() : String
+    + compareTo(otro : Vehiculo) : int
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+  class Cliente {
+    + {static} DIGITOS_MINIMOS_DNI : Integer
+    + {static} DIGITOS_MAXIMOS_DNI : Integer
+    - dni : String
+    - nombre : String
+    - apellido : String
+    - telefono : String
+    - email : String
+    - direccion : String
+    --
+    + obtenerApellidoNombre() : String
+    - validarTextoObligatorio(valor : String, etiqueta : String) : String
+    + aRegistroArchivo() : String
+    + {static} desdeRegistroArchivo(linea : String) : Cliente
+    + compareTo(otro : Cliente) : int
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+  class Venta {
+    - idVenta : String
+    - fecha : LocalDate
+    - dniCliente : String
+    - nombreCliente : String
+    - codigoVehiculo : String
+    - descripcionVehiculo : String
+    - precioVenta : Double
+    --
+    - validarTextoObligatorio(valor : String, etiqueta : String) : String
+    + aRegistroArchivo() : String
+    + {static} desdeRegistroArchivo(linea : String) : Venta
+    + compareTo(otro : Venta) : int
+    + equals(obj : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+}
+
+package "diseno.interfaces" {
+  interface IDescriptibleDirectivo {
+    ~ obtenerTipoVehiculo() : String
+    ~ obtenerDetalleCarroceriaOTipo() : String
+    ~ obtenerFichaDirectivo() : String
+    ~ aRegistroArchivo() : String
+  }
+  interface IGestionConcesionaria {
+    ~ registrarVehiculo(vehiculo : Vehiculo) : void
+    ~ buscarPorCodigo(codigo : String) : Vehiculo
+    ~ eliminarPorCodigo(codigo : String) : Vehiculo
+    ~ listarTodos() : List<Vehiculo>
+    ~ filtrarPorCondicion(condicion : CondicionVehiculo) : List<Vehiculo>
+    ~ filtrarPorMarca(marca : Marca) : List<Vehiculo>
+    ~ registrarCliente(cliente : Cliente) : void
+    ~ buscarClientePorDni(dni : String) : Cliente
+    ~ listarClientes() : List<Cliente>
+    ~ registrarVenta(codigoVehiculo : String, dniCliente : String) : Venta
+    ~ listarVentas() : List<Venta>
+    ~ listarVentasDeCliente(dni : String) : List<Venta>
+    ~ generarInformeDirectivos() : String
+    ~ guardarEnArchivo() : void
+    ~ cargarDesdeArchivo() : void
+  }
+  interface "IPersistibleArchivo<T>" as IPersistibleArchivo {
+    ~ guardarTodos(elementos : List<T>) : void
+    ~ cargarTodos() : List<T>
+    ~ exportarTexto(rutaDestino : String, contenido : String) : void
+  }
+}
+
+package "diseno.enums" {
+  class "Color" as Color <<enumeration>> {
+    BLANCO
+    NEGRO
+    GRIS
+    ROJO
+    AZUL
+    VERDE
+    AMARILLO
+    BORDO
+    --
+    - descripcion : String
+    --
+    + getDescripcion() : String
+    + {static} desdeTextoOIndice(entrada : String) : Color
+    + toString() : String
+  }
+  class "CondicionVehiculo" as CondicionVehiculo <<enumeration>> {
+    NUEVO
+    USADO
+    --
+    - etiqueta : String
+    - esCeroKilometro : Boolean
+    --
+    + getEtiqueta() : String
+    + getEsCeroKilometro() : Boolean
+    + {static} desdeTextoOIndice(entrada : String) : CondicionVehiculo
+    + toString() : String
+  }
+  class "Marca" as Marca <<enumeration>> {
+    TOYOTA
+    FORD
+    VOLKSWAGEN
+    CHEVROLET
+    RENAULT
+    PEUGEOT
+    FIAT
+    HONDA
+    YAMAHA
+    KAWASAKI
+    SUZUKI
+    BMW
+    DUCATI
+    BAJAJ
+    --
+    - nombreMostrar : String
+    - paisOrigen : String
+    --
+    + getNombreMostrar() : String
+    + getPaisOrigen() : String
+    + {static} desdeTextoOIndice(entrada : String) : Marca
+    + toString() : String
+  }
+  class "TipoCarroceria" as TipoCarroceria <<enumeration>> {
+    SEDAN
+    HATCHBACK
+    COUPE
+    RURAL
+    SUV
+    PICKUP
+    FURGON
+    DOBLE_CABINA
+    --
+    - descripcion : String
+    - aptoAutomovil : Boolean
+    - aptoCamioneta : Boolean
+    --
+    + getDescripcion() : String
+    + getAptoAutomovil() : Boolean
+    + getAptoCamioneta() : Boolean
+    + {static} desdeTextoOIndice(entrada : String) : TipoCarroceria
+    + toString() : String
+  }
+  class "TipoMotocicleta" as TipoMotocicleta <<enumeration>> {
+    STREET
+    SCOOTER
+    NAKED
+    DEPORTIVA
+    ENDURO
+    TOURING
+    CUSTOM
+    --
+    - descripcion : String
+    --
+    + getDescripcion() : String
+    + {static} desdeTextoOIndice(entrada : String) : TipoMotocicleta
+    + toString() : String
+  }
+}
+
+package "diseno.excepciones" {
+  class ClienteDuplicadoException {
+  }
+  class ClienteNoEncontradoException {
+  }
+  class ConcesionariaException {
+  }
+  class DatosClienteInvalidosException {
+  }
+  class DatosVehiculoInvalidosException {
+  }
+  class PersistenciaArchivoException {
+  }
+  class VehiculoDuplicadoException {
+  }
+  class VehiculoNoEncontradoException {
+  }
+  class VentaInvalidaException {
+  }
+}
+
+package "negocio" {
+  class Main {
+    + {static} RUTA_ARCHIVO_DATOS : String
+    --
+    + {static} main(args : String[]) : void
+  }
+}
+
+package "negocio.vehiculos" {
+  class Automovil {
+    - carroceria : TipoCarroceria
+    - cantidadPuertas : Integer
+    - transmisionAutomatica : Boolean
+    --
+    + obtenerTipoVehiculo() : String
+    + obtenerDetalleCarroceriaOTipo() : String
+    + calcularGastoAdministrativo() : Double
+    + aRegistroArchivo() : String
+    + toString() : String
+  }
+  class Camioneta {
+    - carroceria : TipoCarroceria
+    - capacidadCargaKg : Double
+    - traccion4x4 : Boolean
+    --
+    + obtenerTipoVehiculo() : String
+    + obtenerDetalleCarroceriaOTipo() : String
+    + calcularGastoAdministrativo() : Double
+    + aRegistroArchivo() : String
+    + toString() : String
+  }
+  class Motocicleta {
+    - tipoMotocicleta : TipoMotocicleta
+    - cilindradaCc : Integer
+    --
+    + obtenerTipoVehiculo() : String
+    + obtenerDetalleCarroceriaOTipo() : String
+    + calcularGastoAdministrativo() : Double
+    + aRegistroArchivo() : String
+    + toString() : String
+  }
+}
+
+package "negocio.servicios" {
+  class ArchivoClientesPersistidor {
+    - {static} ENCABEZADO_CSV : String
+    - rutaArchivo : String
+    --
+    + guardarTodos(elementos : List<Cliente>) : void
+    + cargarTodos() : List<Cliente>
+    + exportarTexto(rutaDestino : String, contenido : String) : void
+    - reemplazarArchivo(origen : File, destino : File, etiqueta : String) : void
+    - asegurarDirectorioPadre(archivo : File) : void
+  }
+  class ArchivoVehiculosPersistidor {
+    - {static} ENCABEZADO_CSV : String
+    - rutaArchivo : String
+    --
+    + guardarTodos(elementos : List<Vehiculo>) : void
+    + cargarTodos() : List<Vehiculo>
+    + exportarTexto(rutaDestino : String, contenido : String) : void
+    - parsearLinea(linea : String, numeroLinea : Integer) : Vehiculo
+    - reemplazarArchivo(origen : File, destino : File, etiqueta : String) : void
+    - asegurarDirectorioPadre(archivo : File) : void
+  }
+  class ArchivoVentasPersistidor {
+    - {static} ENCABEZADO_CSV : String
+    - rutaArchivo : String
+    --
+    + guardarTodos(elementos : List<Venta>) : void
+    + cargarTodos() : List<Venta>
+    + exportarTexto(rutaDestino : String, contenido : String) : void
+    - reemplazarArchivo(origen : File, destino : File, etiqueta : String) : void
+    - asegurarDirectorioPadre(archivo : File) : void
+  }
+  class GestorConcesionaria {
+    - nombreConcesionaria : String
+    - inventario : List<Vehiculo>
+    - clientes : List<Cliente>
+    - ventas : List<Venta>
+    - persistidor : IPersistibleArchivo<Vehiculo>
+    - persistidorClientes : IPersistibleArchivo<Cliente>
+    - persistidorVentas : IPersistibleArchivo<Venta>
+    - cargaFallida : boolean
+    --
+    - {static} rutaHermana(persistidor : IPersistibleArchivo<Vehiculo>, nombreArchivo : String) : String
+    + registrarVehiculo(vehiculo : Vehiculo) : void
+    + buscarPorCodigo(codigo : String) : Vehiculo
+    + eliminarPorCodigo(codigo : String) : Vehiculo
+    + listarTodos() : List<Vehiculo>
+    + filtrarPorCondicion(condicion : CondicionVehiculo) : List<Vehiculo>
+    + filtrarPorMarca(marca : Marca) : List<Vehiculo>
+    + registrarCliente(cliente : Cliente) : void
+    + buscarClientePorDni(dni : String) : Cliente
+    + listarClientes() : List<Cliente>
+    + registrarVenta(codigoVehiculo : String, dniCliente : String) : Venta
+    + listarVentas() : List<Venta>
+    + listarVentasDeCliente(dni : String) : List<Venta>
+    - siguienteIdVenta() : String
+    - construirDescripcionVehiculo(vehiculo : Vehiculo) : String
+    + filtrarPorTipoVehiculo(tipoVehiculo : String) : List<Vehiculo>
+    + generarInformeDirectivos() : String
+    + guardarEnArchivo() : void
+    + cargarDesdeArchivo() : void
+    - validarSinDuplicados(vehiculos : List<Vehiculo>, clientes : List<Cliente>, ventas : List<Venta>) : void
+    + exportarInformeDirectivos(rutaDestino : String) : void
+    + inicializarInventarioConDatosDePruebaSiNoExisteArchivo() : Boolean
+    - asegurarClientesDeDemostracion() : void
+    + cargarLoteDemostracion() : void
+    + cargarClientesDemostracion() : void
+  }
+}
+
+package "negocio.consola" {
+  class MenuConsola {
+    - {static} RUTA_REPORTE_DIRECTIVOS : String
+    - gestor : GestorConcesionaria
+    - validador : ValidadorDataEntry
+    --
+    + iniciar() : void
+    - mostrarBannerBienvenida() : void
+    - inicializarDatosDesdeArchivo() : void
+    - mostrarOpcionesMenuPrincipal() : void
+    - mostrarInformeDirectivosEnConsola() : void
+    - listarInventarioDetallado() : void
+    - registrarNuevoVehiculoInteractivo() : void
+    - buscarVehiculoPorCodigoInteractivo() : void
+    - filtrarVehiculosInteractivo() : void
+    - modificarVehiculoInteractivo() : void
+    - eliminarVehiculoInteractivo() : void
+    - registrarClienteInteractivo() : void
+    - listarClientesInteractivo() : void
+    - registrarVentaInteractiva() : void
+    - listarVentasInteractivo() : void
+    - exportarInformeDirectivosAArchivo() : void
+    - recargarInventarioDesdeArchivo() : void
+    - guardarAlSalir() : void
+  }
+  class ValidadorDataEntry {
+    - scanner : Scanner
+    --
+    + leerTextoObligatorio(mensajePrompt : String) : String
+    + leerEnteroEnRango(mensajePrompt : String, minimo : Integer, maximo : Integer) : Integer
+    + leerDecimalEnRango(mensajePrompt : String, minimo : Double, maximo : Double) : Double
+    + leerConfirmacionSiNo(mensajePrompt : String) : Boolean
+    + seleccionarMarca() : Marca
+    + seleccionarColor() : Color
+    + seleccionarCondicion() : CondicionVehiculo
+    + seleccionarCarroceriaCompatible(esParaAutomovil : Boolean) : TipoCarroceria
+    + seleccionarTipoMotocicleta() : TipoMotocicleta
+  }
+}
+
+' ---- Relaciones ----
+ConcesionariaException <|-- ClienteDuplicadoException
+ConcesionariaException <|-- ClienteNoEncontradoException
+ConcesionariaException <|-- DatosClienteInvalidosException
+ConcesionariaException <|-- DatosVehiculoInvalidosException
+ConcesionariaException <|-- PersistenciaArchivoException
+ConcesionariaException <|-- VehiculoDuplicadoException
+ConcesionariaException <|-- VehiculoNoEncontradoException
+ConcesionariaException <|-- VentaInvalidaException
+Vehiculo <|-- Automovil
+Vehiculo <|-- Camioneta
+Vehiculo <|-- Motocicleta
+Exception <|-- ConcesionariaException
+IDescriptibleDirectivo <|.. Vehiculo
+IPersistibleArchivo <|.. ArchivoClientesPersistidor
+IPersistibleArchivo <|.. ArchivoVehiculosPersistidor
+IPersistibleArchivo <|.. ArchivoVentasPersistidor
+IGestionConcesionaria <|.. GestorConcesionaria
+Automovil o-- TipoCarroceria : carroceria
+Camioneta o-- TipoCarroceria : carroceria
+GestorConcesionaria o-- Cliente : clientes 0..*
+GestorConcesionaria o-- IPersistibleArchivo : persistidor, persistidorClientes, persistidorVentas
+GestorConcesionaria o-- Vehiculo : inventario 0..*
+GestorConcesionaria o-- Venta : ventas 0..*
+MenuConsola o-- GestorConcesionaria : gestor
+MenuConsola o-- ValidadorDataEntry : validador
+Motocicleta o-- TipoMotocicleta : tipoMotocicleta
+Vehiculo o-- Color : color
+Vehiculo o-- CondicionVehiculo : condicion
+Vehiculo o-- Marca : marca
+Main ..> ArchivoVehiculosPersistidor : «crea»
+Main ..> GestorConcesionaria : «crea»
+Main ..> MenuConsola : «crea»
+ArchivoVehiculosPersistidor ..> Automovil : «crea»
+ArchivoVehiculosPersistidor ..> Camioneta : «crea»
+ArchivoVehiculosPersistidor ..> Motocicleta : «crea»
+
+class Exception <<java.lang>>
+
+legend right
+  Diagrama de clases UML del TFI.
+  Se muestran atributos, constantes y operaciones de cada tipo.
+  La referencia completa con constructores y accesores está en docs/api.
+endlegend
+@enduml

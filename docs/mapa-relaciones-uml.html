@@ -161,7 +161,7 @@
         <h2>Mapa general</h2>
         <p>Las flechas cruzan la frontera entre capas: todo lo que <b>negocio</b> implementa o utiliza nace como contrato o modelo en <b>diseno</b>.</p>
       </div>
-      <span class="pill">Vista completa · 16 tipos centrales</span>
+      <span class="pill">Vista completa · 20 tipos centrales</span>
     </div>
 
     <div class="panel">
@@ -238,24 +238,53 @@
             <path class="edge dependency" d="M930 330 H870" marker-end="url(#open)"/>
             <text class="elabel" x="900" y="320" text-anchor="middle">dniCliente</text>
 
-            <!-- Vehiculo usa las enumeraciones -->
-            <path class="edge" d="M320 380 H280" marker-end="url(#open)"/>
-            <text class="elabel" x="300" y="370" text-anchor="middle">tipos</text>
+            <!-- Vehiculo usa las enumeraciones (una caja por enum) -->
+            <path class="edge" d="M320 238 H282" marker-end="url(#open)"/>
+            <path class="edge" d="M320 277 H282" marker-end="url(#open)"/>
+            <path class="edge" d="M320 343 H282" marker-end="url(#open)"/>
+            <path class="edge" d="M320 409 H282" marker-end="url(#open)"/>
+            <path class="edge" d="M320 475 H282" marker-end="url(#open)"/>
+            <text class="elabel" x="301" y="230" text-anchor="middle">tipos</text>
           </g>
 
           <!-- ===== DISEÑO ===== -->
-          <foreignObject x="40" y="240" width="240" height="260">
+          <foreignObject x="40" y="180" width="240" height="62">
             <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
               <div class="tag">«enum» · diseno</div>
-              <div class="title">Tipos del dominio</div>
-              <div class="body">
-                <div class="m"><b>Marca</b> · catálogo comercial</div>
-                <div class="m"><b>Color</b> · descripción visible</div>
-                <div class="m"><b>CondicionVehiculo</b></div>
-                <div class="m"><b>TipoCarroceria</b></div>
-                <div class="m"><b>TipoMotocicleta</b></div>
-                <div class="note">Tipan los atributos de <b>Vehiculo</b> y de sus tres subclases. Reemplazan literales por valores cerrados.</div>
-              </div>
+              <div class="title">Marca</div>
+              <div class="body"><div class="m">TOYOTA · FORD · VOLKSWAGEN · … (14)</div></div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="40" y="246" width="240" height="62">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">«enum» · diseno</div>
+              <div class="title">Color</div>
+              <div class="body"><div class="m">BLANCO · NEGRO · GRIS · … (8)</div></div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="40" y="312" width="240" height="62">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">«enum» · diseno</div>
+              <div class="title">CondicionVehiculo</div>
+              <div class="body"><div class="m">NUEVO · USADO</div></div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="40" y="378" width="240" height="62">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">«enum» · diseno</div>
+              <div class="title">TipoCarroceria</div>
+              <div class="body"><div class="m">SEDAN · SUV · PICKUP · … (8)</div></div>
+            </div>
+          </foreignObject>
+
+          <foreignObject x="40" y="444" width="240" height="62">
+            <div xmlns="http://www.w3.org/1999/xhtml" class="node diseno compact">
+              <div class="tag">«enum» · diseno</div>
+              <div class="title">TipoMotocicleta</div>
+              <div class="body"><div class="m">STREET · SCOOTER · … (7)</div></div>
             </div>
           </foreignObject>
 
@@ -470,6 +499,23 @@
         </svg>
       </div>
       <p class="map-hint">El diagrama mide 1540 px de ancho. Si tu pantalla es más angosta, desplazalo horizontalmente o usá <b>Ctrl + rueda</b> para hacer zoom.</p>
+    </div>
+  </section>
+
+  <!-- ================= DIAGRAMA DE CLASES UML COMPLETO ================= -->
+  <section class="block" id="clases">
+    <div class="block-head">
+      <div>
+        <h2>Diagrama de clases UML completo</h2>
+        <p>Las <b>30 clases, interfaces, enumeraciones y excepciones</b> del proyecto, cada una como una caja UML independiente con sus atributos, constantes y operaciones. Se genera automáticamente desde <code>src/</code> con <code>tools/generar-uml.py</code>.</p>
+      </div>
+      <a class="pill" href="uml/clases.svg" target="_blank" rel="noopener">Abrir SVG a tamaño completo</a>
+    </div>
+    <div class="panel">
+      <div class="map-frame" style="padding:14px">
+        <img src="uml/clases.svg" alt="Diagrama de clases UML completo del TFI: 30 cajas agrupadas por paquete con herencia, interfaces, composición y dependencias.">
+      </div>
+      <p class="map-hint">El diagrama es ancho (varias pantallas). Desplazalo horizontalmente o abrí el SVG en una pestaña nueva para hacer zoom. La referencia con constructores y accesores está en <a href="api/index.html">docs/api</a>.</p>
     </div>
   </section>
 

@@ -64,6 +64,7 @@ java -cp out negocio.Main
 | Ejecutar las pruebas automatizadas | `javac -d out (Get-ChildItem src -Recurse -Filter *.java).FullName test/ConcesionariaTest.java && java -cp out ConcesionariaTest` |
 | Generar documentación Javadoc | `javadoc -encoding UTF-8 -charset UTF-8 -d docs/javadoc -quiet (Get-ChildItem src -Recurse -Filter *.java).FullName` |
 | Regenerar la referencia de la API en HTML | `python3 tools/generar-docs-api.py` |
+| Regenerar el diagrama UML completo (30 cajas) | `python3 tools/generar-uml.py --render ruta/al/plantuml.jar` |
 
 ---
 
@@ -99,7 +100,9 @@ En palabras simples: `diseno` define **qué es** cada cosa y **qué reglas** cum
 | [`ayuda.md`](ayuda.md) | Guía de uso paso a paso para quien ejecuta el programa (menú, valores válidos, errores, archivos de datos). |
 | [`docs/api/index.html`](docs/api/index.html) | Referencia navegable de la API: clases, métodos, campos y relaciones, generada con `tools/generar-docs-api.py`. |
 | [`docs/javadoc/index.html`](docs/javadoc/index.html) | Javadoc oficial del código fuente, generado con el comando indicado en la sección 3. |
-| [`docs/mapa-relaciones-uml.html`](docs/mapa-relaciones-uml.html) | Mapa UML de relaciones entre las capas `diseno` y `negocio`. |
+| [`docs/mapa-relaciones-uml.html`](docs/mapa-relaciones-uml.html) | Mapa UML de relaciones entre las capas `diseno` y `negocio`, más el diagrama de clases completo con las 30 cajas. |
+| [`docs/uml/clases.svg`](docs/uml/clases.svg) | Diagrama de clases UML completo: una caja por clase, interfaz, enumeración y excepción, agrupadas por paquete. |
+| [`docs/uml/clases.puml`](docs/uml/clases.puml) | Fuente PlantUML del diagrama completo, por si se quiere editar o volver a renderizar. |
 | [`explicacion/index.html`](explicacion/index.html) | Recorrido interactivo de la arquitectura (diseño vs. negocio, jerarquía y flujo). |
 | [`INFORME_IAG.md`](INFORME_IAG.md) | Informe de uso de IAG y reflexión crítica solicitado por la cátedra. |
 
@@ -110,3 +113,5 @@ python3 tools/generar-docs-api.py
 ```
 
 El script no necesita dependencias externas: solo lee `src/**/*.java` y reescribe `docs/api/` (`index.html`, `relaciones.html`, `arbol-jerarquia.html`, `indice-general.html` y una página por tipo). Para comprobar si la documentación está al día **sin** reescribirla: `python3 tools/generar-docs-api.py --check`.
+
+El **diagrama de clases UML completo** (`docs/uml/clases.svg`) también se genera desde `src/` con `tools/generar-uml.py`: dibuja cada tipo como una caja independiente, con sus constantes, atributos y operaciones. El SVG ya está incluido en el repositorio, así que no hace falta regenerarlo para entregar; solo si cambiás las clases. Para volver a renderizarlo necesitás Python y el JAR de [PlantUML](https://plantuml.com/download): `python3 tools/generar-uml.py --render ruta/al/plantuml.jar`.
